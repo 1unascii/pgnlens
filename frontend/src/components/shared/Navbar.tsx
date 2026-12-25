@@ -1,6 +1,6 @@
 import { Outlet, Link } from 'react-router-dom'
 import { useState, useEffect } from 'react'
-import { FaSun, FaMoon, FaBookOpen } from 'react-icons/fa'
+import { FaSun, FaMoon, FaBookOpen, FaProjectDiagram, FaGraduationCap } from 'react-icons/fa'
 import { GiCrossedSwords } from 'react-icons/gi'
 import authHeaders from '../../utils/authHeaders'
 
@@ -83,6 +83,14 @@ function Navbar() {
                     <Link to="/practice" className="font-semibold hover:underline flex items-center gap-1.5">
                         <FaBookOpen />
                         Practice
+                    </Link>
+                    <Link to="/tutorials" className="font-semibold hover:underline flex items-center gap-1.5">
+                        <FaGraduationCap />
+                        Tutorials
+                    </Link>
+                    <Link to="/openings/network" className="font-semibold hover:underline flex items-center gap-1.5">
+                        <FaProjectDiagram />
+                        Network
                     </Link>
                     <Link to="/play" className="font-semibold hover:underline flex items-center gap-1.5">
                         <GiCrossedSwords />
