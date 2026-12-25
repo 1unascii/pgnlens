@@ -1,0 +1,58 @@
+// Tiny read-only board drawn straight from a FEN.
+// The network page can show dozens of positions at once, so this is
+// a plain CSS grid with piece images instead of a full react-chessboard.
+
+interface MiniBoardProps {
+    fen: string
+    size?: number
+    pieceTheme?: string
+}
+
+function MiniBoard({ fen, size = 96, pieceTheme = 'monarchy' }: MiniBoardProps) {
+    // Expand the FEN board field into 64 squares, a8 first
+    const squares: (string | null)[] = []
+    for (const rank of fen.split(' ')[0].split('/')) {
+        for (const char of rank) {
+            if (/\d/.test(char)) {
+                for (let i = 0; i < Number(char); i++) squares.push(null)
+            } else {
+                squares.push(char)
+            }
+        }
+    }
+
+    return (
+        <div
+            data-testid="mini-board"
+            style={{
+                width: size,
+                height: size,
+                display: 'grid',
+                gridTemplateColumns: 'repeat(8, 1fr)',
+                gridTemplateRows: 'repeat(8, 1fr)',
+            }}
+        >
+            {squares.map((piece, index) => {
+                const isDark = (Math.floor(index / 8) + index) % 2 === 1
+                // FEN uses uppercase for White: 'N' -> 'wN', 'n' -> 'bN'
+                const code = piece
+                    ? (piece === piece.toUpperCase() ? 'w' : 'b') + piece.toUpperCase()
+                    : null
+                return (
+                    <div key={index} style={{ backgroundColor: isDark ? '#999' : '#ddd' }}>
+                        {code && (
+                            <img
+                                src={`/piece/${pieceTheme}/${code}.webp`}
+                                alt={code}
+                                style={{ width: '100%', height: '100%' }}
+                                draggable={false}
+                            />
+                        )}
+                    </div>
+                )
+            })}
+        </div>
+    )
+}
+
+export default MiniBoard
