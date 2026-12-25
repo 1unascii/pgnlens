@@ -10,6 +10,7 @@ from .models import Game, Report, ReportGame, LiveGame
 from .serializers import GameSerializer, GameCardSerializer, ReportSerializer, PGNUploadSerializer
 from .pgn_parser import parse_pgn
 from .stockfish_analyzer import analyze_all_moves
+from .opening_network import get_network as get_opening_network
 from django.db import transaction
 from django.contrib.auth.models import User
 from allauth.account.models import EmailConfirmation, EmailAddress
@@ -366,3 +367,43 @@ def lichess_explorer(request):
         return Response({'moves': [], 'opening': None})
 
     return Response(response.json())
+
+@api_view(['GET'])
+@permission_classes([AllowAny])
+def opening_network(request):
+    """Look up one position in the opening network and return it with
+    its neighbors grouped by relation type: parents, children, siblings,
+    transpositions and theme links (same sacrifice / same idea).
+
+    Find the position with one of:
+        ?name=Scotch Gambit
+        ?moves=1. e4 e5 2. Nf3 Nc6 3. d4 exd4 4. Bc4
+        ?fen=<FEN>  (move counters are ignored)
+    With no parameters it returns the starting position.
+    """
+    network = get_opening_network()
+    name = request.query_params.get('name', '').strip()
+    moves = request.query_params.get('moves', '').strip()
+    fen = request.query_params.get('fen', '').strip()
+
+    other_matches = []
+    if name:
+        keys = network.search_names(name)
+        if not keys:
+            return Response({'detail': f'No opening named "{name}"'}, status=status.HTTP_404_NOT_FOUND)
+        key = keys[0]
+        # Let the caller pick a different match if the first isn't it
+        other_matches = [network.summary(k) for k in keys[1:11]]
+    elif moves:
+        key = network.key_for_moves(moves)
+    elif fen:
+        key = network.key_for_fen(fen)
+    else:
+        key = network.key_for_moves('')
+
+    if key is None:
+        return Response({'detail': 'Position is not in the opening network'}, status=status.HTTP_404_NOT_FOUND)
+
+    data = network.describe(key)
+    data['other_matches'] = other_matches
+    return Response(data)
