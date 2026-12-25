@@ -7,31 +7,10 @@ import SidePanel from '../components/openingview/SidePanel'
 import type { BookMove } from '../components/openingview/SidePanel'
 import playSound from '../utils/playSound'
 import { makePieceSet, getCapturedPieces } from '../utils/chessHelpers'
+import CheckmateOverlay from '../components/shared/CheckmateOverlay'
 
 // Cache API responses so we don't re-fetch the same position
 const bookMoveCache = new Map<string, { moves: BookMove[], opening?: { name: string } }>()
-
-// ── Components ──
-
-// "Checkmate" text positioned over the king square on the board
-function CheckmateOverlay({ square, orientation }: { square: string, orientation: 'white' | 'black' }) {
-    const squareSize = 768 / 8
-    const file = square.charCodeAt(0) - 97
-    const rank = parseInt(square[1]) - 1
-    const x = orientation === 'white' ? file * squareSize + squareSize / 2 : (7 - file) * squareSize + squareSize / 2
-    const y = orientation === 'white' ? (7 - rank) * squareSize + squareSize / 2 : rank * squareSize + squareSize / 2
-    return (
-        <div style={{ position: 'absolute', left: x, top: y, transform: 'translate(-50%, -50%)', zIndex: 10, pointerEvents: 'none' }}>
-            <span style={{
-                fontFamily: "'UnifrakturMaguntia', cursive", fontSize: '3rem', color: 'white',
-                whiteSpace: 'nowrap', textShadow: '2px 2px 4px rgba(0,0,0,0.7)',
-                animation: 'textFadeOut 3s ease-out forwards',
-            }}>
-                Checkmate
-            </span>
-        </div>
-    )
-}
 
 // Main component — opening practice board with book moves and engine fallback
 function OpeningView() {
