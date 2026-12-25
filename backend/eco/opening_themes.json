@@ -1,0 +1,64 @@
+{
+  "name_overrides": {
+    "Smith-Morra Gambit": "1. e4 c5 2. d4 cxd4 3. c3",
+    "Scotch Gambit": "1. e4 e5 2. Nf3 Nc6 3. d4 exd4 4. Bc4",
+    "Danish Gambit": "1. e4 e5 2. d4 exd4 3. c3",
+    "Goring Gambit": "1. e4 e5 2. Nf3 Nc6 3. d4 exd4 4. c3",
+    "Fried Liver": "1. e4 e5 2. Nf3 Nc6 3. Bc4 Nf6 4. Ng5 d5 5. exd5 Nxd5 6. Nxf7",
+    "Legal's Trap": "1. e4 e5 2. Nf3 d6 3. Bc4 Bg4 4. Nc3 g6 5. Nxe5 Bxd1 6. Bxf7+ Ke7 7. Nd5#"
+  },
+  "extra_lines": [
+    {
+      "moves": "1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. Bxf7+ Kxf7 5. Nxe5+ Nxe5 6. d4 Bxd4 7. Qxd4",
+      "note": "Jerome Gambit main idea. The ECO lines stop right after 4.Bxf7+, too short to label; this line lets the material count see that White stays down."
+    },
+    {
+      "name": "Legal's Trap",
+      "moves": "1. e4 e5 2. Nf3 d6 3. Bc4 Bg4 4. Nc3 g6 5. Nxe5 Bxd1 6. Bxf7+ Ke7 7. Nd5#",
+      "note": "Not in the ECO data. Classic trap: queen 'sacrifice', then Bxf7+ and Nd5 mate."
+    },
+    {
+      "moves": "1. e4 e5 2. Nf3 Nc6 3. d4 exd4 4. Bc4 Bc5 5. c3 Nf6",
+      "note": "Scotch Gambit 4...Bc5 5.c3 Nf6 reaches the Giuoco Piano (3.Bc4 Bc5 4.c3 Nf6 5.d4 exd4)."
+    },
+    {
+      "moves": "1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. d4 exd4",
+      "note": "Italian move order into the Scotch Gambit 4...Bc5 position."
+    },
+    {
+      "moves": "1. e4 c5 2. c3 Nf6 3. d4 cxd4",
+      "note": "Alapin move order into Smith-Morra Gambit Declined 3...Nf6."
+    }
+  ],
+  "themes": {
+    "f7_sacrifice": {
+      "label": "f7 / f2 strike",
+      "description": "A bishop or knight takes the pawn on f7 (or f2 for Black) right next to the enemy king, usually giving up the piece to drag the king out. Jerome Gambit (Bxf7+), Fried Liver (Nxf7), Lolli Gambit, Legal's Trap, and Black's mirror image in the Traxler (...Bxf2+).",
+      "auto": true,
+      "members": [
+        {
+          "moves": "1. e4 e5 2. Nf3 Nc6 3. Bc4 Nf6 4. Ng5 d5 5. exd5 Nxd5 6. d4",
+          "via": "threat",
+          "note": "Lolli Attack: doesn't take on f7, it opens the center to support the Nxf7 / Bxd5 pressure on f7."
+        }
+      ]
+    },
+    "pawn_gambit": {
+      "label": "Same pawn given up",
+      "description": "A pawn is captured and its owner doesn't take back. Families are keyed by WHICH pawn went: Smith-Morra, Danish, Goring and the Scotch Gambit all give up White's d-pawn on d4. Inside a family, the move played instead of recapturing is the sub-group: c3 offers a second pawn (Smith-Morra, Danish, Goring), Bc4 develops toward f7 (Scotch Gambit). Each one is labeled gambit, temporary (material comes back later) or unclear.",
+      "auto": true
+    },
+    "bc4_gambit_bishop": {
+      "label": "Pawn sacrificed, bishop on c4 aims at f7",
+      "description": "Hand-picked bridge across pawn families and into the f7 family (the pawn families group by which pawn is given up; this one groups by where the bishop goes): a pawn is given up for fast development and the light-squared bishop lands on c4, staring at f7, the same square the Jerome Gambit bishop sacrifices itself on.",
+      "auto": false,
+      "members": [
+        {"moves": "1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. b4", "via": "Bc4", "note": "Evans Gambit: b-pawn for tempo on the c5 bishop."},
+        {"moves": "1. e4 e5 2. Nf3 Nc6 3. d4 exd4 4. Bc4", "via": "Bc4", "note": "Scotch Gambit."},
+        {"moves": "1. e4 e5 2. Nf3 Nc6 3. d4 exd4 4. c3 dxc3 5. Bc4", "via": "Bc4", "note": "Goring Gambit, double pawn sacrifice."},
+        {"moves": "1. e4 e5 2. d4 exd4 3. c3 dxc3 4. Bc4", "via": "Bc4", "note": "Danish Gambit with 4.Bc4."},
+        {"moves": "1. e4 c5 2. d4 cxd4 3. c3 dxc3 4. Nxc3 Nc6 5. Nf3 d6 6. Bc4", "via": "Bc4", "note": "Smith-Morra Accepted, classical setup with Bc4."}
+      ]
+    }
+  }
+}
