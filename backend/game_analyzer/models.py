@@ -61,7 +61,6 @@ class Report(models.Model):
         return self.report_name
 
 class LiveGame(models.Model):
-    """A real-time chess game between two players."""
     id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
     white_player = models.ForeignKey(User, on_delete=models.CASCADE, related_name='white_games')
     black_player = models.ForeignKey(User, on_delete=models.SET_NULL, null=True, blank=True, related_name='black_games')
