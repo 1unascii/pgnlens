@@ -1,0 +1,466 @@
+{
+  "courses": [
+    {
+      "id": "italian",
+      "name": "Italian Game",
+      "side": "white",
+      "about": "Quick development, a bishop aimed at f7, and a slow build-up in the centre with c3 and d3 (or d4). Easy to learn, and the plans stay the same from line to line.",
+      "lines": [
+        {
+          "id": "giuoco-pianissimo",
+          "name": "Giuoco Pianissimo: 3...Bc5",
+          "moves": [
+            ["e4", "Take the centre and open lines for the queen and the light-squared bishop."],
+            ["e5", "Black stakes an equal claim to the centre."],
+            ["Nf3", "Develop with a threat: the knight attacks e5."],
+            ["Nc6", "Black defends e5 and develops."],
+            ["Bc4", "The Italian bishop: it eyes f7, the weakest square in Black's camp (only the king guards it)."],
+            ["Bc5", "Black copies: the bishop points at f2."],
+            ["c3", "Prepares d4 to build a big centre, and gives the bishop a retreat square on c2 later."],
+            ["Nf6", "Black develops and hits e4."],
+            ["d3", "The calm Pianissimo: defend e4 and keep a solid centre. White aims for a slow kingside build-up rather than an early fight."],
+            ["d6", ""],
+            ["O-O", "King to safety before anything else."],
+            ["O-O", ""],
+            ["Re1", "The rook backs up e4 and gets ready for a later d4 break."],
+            ["a6", "Black makes room for the bishop on a7, away from a pawn attack."],
+            ["a4", "Gains space on the queenside and stops ...b5 chasing the Italian bishop."],
+            ["Ba7", ""],
+            ["h3", "Takes g4 away from Black's bishop and knight. Next White plays Nbd2-f1-g3, the standard knight route."]
+          ]
+        },
+        {
+          "id": "two-knights-d3",
+          "name": "Two Knights: 3...Nf6 4.d3",
+          "moves": [
+            ["e4", ""],
+            ["e5", ""],
+            ["Nf3", ""],
+            ["Nc6", ""],
+            ["Bc4", ""],
+            ["Nf6", "The Two Knights: Black counterattacks e4 straight away."],
+            ["d3", "Simply defend e4. This avoids the sharp theory of 4.Ng5 and keeps the same Italian plans."],
+            ["Be7", "A modest set-up: Black keeps the bishop behind the pawns."],
+            ["O-O", ""],
+            ["O-O", ""],
+            ["Re1", "Same idea as always: the rook supports e4 and a later d4."],
+            ["d6", ""],
+            ["c3", "Now d4 is ready when the time is right, and the bishop can drop back to c2 or b3."]
+          ]
+        },
+        {
+          "id": "hungarian",
+          "name": "Hungarian Defence: 3...Be7",
+          "moves": [
+            ["e4", ""],
+            ["e5", ""],
+            ["Nf3", ""],
+            ["Nc6", ""],
+            ["Bc4", ""],
+            ["Be7", "The Hungarian: very solid, but passive. Black isn't putting any pressure on White's centre."],
+            ["d4", "Against a passive set-up, take the centre at once."],
+            ["d6", "Black holds e5."],
+            ["Nc3", "Develop and add another guard to e4."],
+            ["Nf6", ""],
+            ["h3", "A useful pause: no ...Bg4 pin on the f3 knight."],
+            ["O-O", ""],
+            ["O-O", "White has more space and easier development: a comfortable edge."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "london",
+      "name": "London System",
+      "side": "white",
+      "about": "The same set-up against almost anything: d4, Bf4, e3, Nf3, c3, Nbd2 and Bd3. Little theory to learn, a solid position and clear plans.",
+      "lines": [
+        {
+          "id": "main-setup",
+          "name": "Main set-up against ...d5 and ...e6",
+          "moves": [
+            ["d4", "Take the centre with the queen's pawn."],
+            ["d5", ""],
+            ["Bf4", "The London bishop comes out before e3, so it isn't shut in behind the pawns."],
+            ["Nf6", ""],
+            ["e3", "Supports d4 and opens the way for the other bishop."],
+            ["e6", ""],
+            ["Nf3", "Develop and cover e5."],
+            ["c5", "Black's main counter: pressure on d4."],
+            ["c3", "Builds the London pyramid: c3, d4 and e3 make a rock-solid chain."],
+            ["Nc6", ""],
+            ["Nbd2", "The knight goes to d2, not c3, so the c3 pawn stays in place. It can jump to e5 or f3 later."],
+            ["Bd6", "Black offers to trade off White's good bishop."],
+            ["Bg3", "Keep the bishop. If Black takes on g3, White recaptures with the h-pawn and gets a half-open h-file."],
+            ["O-O", ""],
+            ["Bd3", "The last piece of the set-up. The bishop aims at h7, and Ne5 with Qf3 or f4 can follow."]
+          ]
+        },
+        {
+          "id": "vs-kings-indian",
+          "name": "Against ...g6 (King's Indian set-up)",
+          "moves": [
+            ["d4", ""],
+            ["Nf6", ""],
+            ["Bf4", "Same move as always."],
+            ["g6", "Black plans to fianchetto the bishop on g7."],
+            ["e3", ""],
+            ["Bg7", ""],
+            ["Nf3", ""],
+            ["O-O", ""],
+            ["Be2", "Against ...g6 the bishop goes to e2, not d3. Black's ...e5 break would hit a bishop on d3 with tempo, and there's no h7 target to aim at."],
+            ["d6", "Black prepares ...e5."],
+            ["h3", "Gives the f4 bishop a retreat on h2, so ...Nh5 can't trade it off."],
+            ["Nbd7", ""],
+            ["O-O", "Solid and flexible. Next come c4 or c3 depending on Black's set-up."]
+          ]
+        },
+        {
+          "id": "vs-qb6",
+          "name": "Against early ...c5 and ...Qb6",
+          "moves": [
+            ["d4", ""],
+            ["d5", ""],
+            ["Bf4", ""],
+            ["c5", "An aggressive answer: hit d4 at once."],
+            ["e3", "Hold d4."],
+            ["Nc6", ""],
+            ["c3", "The pyramid again: d4 is now very solid."],
+            ["Qb6", "The key idea: with the bishop gone from c1, the b2 pawn has no defender."],
+            ["Qb3", "Meet the queen with the queen. If Black trades on b3, White recaptures toward the centre with the a-pawn and gets an open a-file."],
+            ["c4", "Black gains space and avoids the trade."],
+            ["Qc2", "The queen steps back safely. b2 is covered again, and White will undermine c4 with b3 or e4 later."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "caro-kann",
+      "name": "Caro-Kann Defence",
+      "side": "black",
+      "about": "A solid answer to 1.e4. Black supports ...d5 with ...c6, gets the light-squared bishop out before ...e6, and gets a sound pawn structure with few weaknesses.",
+      "lines": [
+        {
+          "id": "advance",
+          "name": "Advance Variation: 3.e5",
+          "moves": [
+            ["e4", ""],
+            ["c6", "Prepares ...d5 with a pawn to back it up."],
+            ["d4", ""],
+            ["d5", "Challenge the centre."],
+            ["e5", "The Advance: White grabs space and locks the centre."],
+            ["Bf5", "The big Caro-Kann idea: develop this bishop before ...e6 shuts it in."],
+            ["Nf3", ""],
+            ["e6", "Now ...e6 is fine: the bishop is already outside the pawn chain."],
+            ["Be2", ""],
+            ["c5", "Strike at the base of the d4 pawn. In closed centres, attack the chain from the side."],
+            ["O-O", ""],
+            ["Nc6", "Black piles up on d4. Next come ...Nge7 or ...cxd4 and ...Nge7-g6 depending on White's play."]
+          ]
+        },
+        {
+          "id": "classical",
+          "name": "Classical: 3.Nc3 dxe4 4.Nxe4 Bf5",
+          "moves": [
+            ["e4", ""],
+            ["c6", ""],
+            ["d4", ""],
+            ["d5", ""],
+            ["Nc3", ""],
+            ["dxe4", "Trade off White's centre pawn."],
+            ["Nxe4", ""],
+            ["Bf5", "Develop with tempo: the bishop hits the e4 knight."],
+            ["Ng3", "The knight retreats and attacks the bishop."],
+            ["Bg6", "Keep the bishop on the long diagonal."],
+            ["h4", "White threatens h5 to trap or chase the bishop."],
+            ["h6", "Make room: if h5, the bishop drops back to h7."],
+            ["Nf3", ""],
+            ["Nd7", "Cover e5 so a knight can't jump in there."],
+            ["h5", ""],
+            ["Bh7", "The bishop is safe on h7 and still on the good diagonal."],
+            ["Bd3", "White offers a trade of light-squared bishops."],
+            ["Bxd3", ""],
+            ["Qxd3", ""],
+            ["e6", "A sound, solid position. Black finishes with ...Ngf6, ...Be7 or ...Qc7, and often castles queenside."]
+          ]
+        },
+        {
+          "id": "exchange",
+          "name": "Exchange Variation: 3.exd5",
+          "moves": [
+            ["e4", ""],
+            ["c6", ""],
+            ["d4", ""],
+            ["d5", ""],
+            ["exd5", "The Exchange: a symmetrical pawn structure."],
+            ["cxd5", "Take back with the c-pawn: Black keeps a pawn in the centre and gets the open c-file."],
+            ["Bd3", ""],
+            ["Nc6", "Develop and pressure d4."],
+            ["c3", ""],
+            ["Nf6", ""],
+            ["Bf4", ""],
+            ["Bg4", "Develop the bishop actively, before ...e6. It hits the white queen on d1."],
+            ["Qb3", "White hits b7 and d5."],
+            ["Qd7", "Covers b7 along the rank. Black follows with ...e6, ...Bd6 and a minority attack with ...b5-b4."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "qgd",
+      "name": "Queen's Gambit Declined",
+      "side": "black",
+      "about": "A classical answer to 1.d4 and 2.c4: hold the centre with ...d5 and ...e6, develop calmly, and free the position later with ...c5 or ...e5.",
+      "lines": [
+        {
+          "id": "orthodox",
+          "name": "Orthodox: 4.Bg5 with ...h6 and ...b6",
+          "moves": [
+            ["d4", ""],
+            ["d5", "Claim the centre."],
+            ["c4", "The Queen's Gambit: White offers a pawn to pull Black's d-pawn away."],
+            ["e6", "Decline it: the d5 pawn is held firmly."],
+            ["Nc3", ""],
+            ["Nf6", ""],
+            ["Bg5", "White pins the knight against the queen."],
+            ["Be7", "Break the pin calmly."],
+            ["e3", ""],
+            ["O-O", ""],
+            ["Nf3", ""],
+            ["h6", "Ask the bishop a question."],
+            ["Bh4", ""],
+            ["b6", "The Tartakower set-up: the bishop goes to b7, and ...c5 frees Black's game."]
+          ]
+        },
+        {
+          "id": "exchange",
+          "name": "Exchange: 4.cxd5",
+          "moves": [
+            ["d4", ""],
+            ["d5", ""],
+            ["c4", ""],
+            ["e6", ""],
+            ["Nc3", ""],
+            ["Nf6", ""],
+            ["cxd5", "The Exchange: White fixes the pawn structure."],
+            ["exd5", "Take back with the e-pawn. Black's light-squared bishop is now free."],
+            ["Bg5", ""],
+            ["c6", "Supports d5 and gives the queen a path to c7 or b6."],
+            ["e3", ""],
+            ["Be7", ""],
+            ["Bd3", ""],
+            ["Nbd7", ""],
+            ["Qc2", ""],
+            ["O-O", "A solid position. Black plays ...Re8, ...Nf8 and ...Ne6 or ...Ng6, and can aim for the kingside."]
+          ]
+        },
+        {
+          "id": "catalan",
+          "name": "Against the Catalan: 3.Nf3 and 4.g3",
+          "moves": [
+            ["d4", ""],
+            ["Nf6", ""],
+            ["c4", ""],
+            ["e6", ""],
+            ["Nf3", ""],
+            ["d5", ""],
+            ["g3", "The Catalan: White's bishop goes to g2 to press on the long diagonal."],
+            ["Be7", "Simple development."],
+            ["Bg2", ""],
+            ["O-O", ""],
+            ["O-O", ""],
+            ["dxc4", "Take the pawn. White will spend time winning it back, and Black uses that time to free the game with ...c5 or ...b5."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "stafford",
+      "name": "Stafford Gambit",
+      "side": "black",
+      "about": "A tricky gambit against 1.e4 e5 2.Nf3. Black gives a pawn after 2...Nf6 3.Nxe5 Nc6 for quick development and attacks on f2. It's full of traps that catch unprepared opponents. Learn the traps, and the calm line for when White plays well.",
+      "lines": [
+        {
+          "id": "declined-nf3",
+          "name": "4.Nf3 (White declines)",
+          "moves": [
+            ["e4", "White takes the centre."],
+            ["e5", "Meet e4 with e5."],
+            ["Nf3", "White attacks the e5 pawn."],
+            ["Nf6", "Hit back at e4 instead of defending e5."],
+            ["Nxe5", "White takes the pawn."],
+            ["Nc6", "The Stafford Gambit: Black offers a knight trade."],
+            ["Nf3", "White says no and retreats, keeping the extra pawn for now."],
+            ["Nxe4", "Take back the e4 pawn. The material is level, and Black has an easy, active game. This is why most players take on c6."]
+          ]
+        },
+        {
+          "id": "bg5-trap",
+          "name": "5.d3 Bc5 6.Bg5?? (the queen sacrifice)",
+          "moves": [
+            ["e4", "White takes the centre."],
+            ["e5", "Meet e4 with e5."],
+            ["Nf3", "White attacks the e5 pawn."],
+            ["Nf6", "Hit back at e4 instead of defending e5."],
+            ["Nxe5", "White takes the pawn."],
+            ["Nc6", "The Stafford Gambit! Black offers the e5 knight a trade and gives up a pawn for fast development."],
+            ["Nxc6", "White's most common reply: take the knight."],
+            ["dxc6", "Take back toward the edge on purpose: the d-file opens for the queen and the c8 bishop is free. Black is a pawn down but every piece comes out fast, and f2 becomes the target."],
+            ["d3", "White defends e4 with a pawn."],
+            ["Bc5", "The bishop takes the c5-g1 diagonal, aiming straight at f2."],
+            ["Bg5", "A natural-looking pin on the knight. It loses at once."],
+            ["Nxe4", "Give up the queen! The knight leaves, and Bxf2+ is coming."],
+            ["Bxd8", "White takes the queen. (6.dxe4 Qxd1+ 7.Kxd1 Bxf2 wins a pawn back with a nice position for Black.)"],
+            ["Bxf2+", "Check. The king can't take because the e4 knight guards f2."],
+            ["Ke2", "The only move."],
+            ["Bg4#", "Checkmate! The two bishops and the e4 knight cover every square around the king."]
+          ]
+        },
+        {
+          "id": "e5-push",
+          "name": "5.e5 Ne4 6.d3 Bc5!",
+          "moves": [
+            ["e4", "White takes the centre."],
+            ["e5", "Meet e4 with e5."],
+            ["Nf3", "White attacks the e5 pawn."],
+            ["Nf6", "Hit back at e4 instead of defending e5."],
+            ["Nxe5", "White takes the pawn."],
+            ["Nc6", "The Stafford Gambit! Black offers the e5 knight a trade and gives up a pawn for fast development."],
+            ["Nxc6", "White's most common reply: take the knight."],
+            ["dxc6", "Take back toward the edge on purpose: the d-file opens for the queen and the c8 bishop is free. Black is a pawn down but every piece comes out fast, and f2 becomes the target."],
+            ["e5", "White chases the knight."],
+            ["Ne4", "Jump to the centre. The knight looks trapped, but it isn't."],
+            ["d3", "White attacks the knight."],
+            ["Bc5", "Ignore it! If White takes the knight, the d-file opens and Bxf2+ follows."],
+            ["dxe4", "White takes the knight."],
+            ["Bxf2+", "Check. After Kxf2, Qxd1 wins the queen right away."],
+            ["Ke2", "The king steps up instead."],
+            ["Bg4+", "Another check, along the g4-e2 diagonal."],
+            ["Kxf2", "White takes the bishop."],
+            ["Qxd1", "Black wins White's queen for a bishop and a knight."]
+          ]
+        },
+        {
+          "id": "bc4-attack",
+          "name": "5.Nc3 Bc5 6.Bc4? (the h-file attack)",
+          "moves": [
+            ["e4", "White takes the centre."],
+            ["e5", "Meet e4 with e5."],
+            ["Nf3", "White attacks the e5 pawn."],
+            ["Nf6", "Hit back at e4 instead of defending e5."],
+            ["Nxe5", "White takes the pawn."],
+            ["Nc6", "The Stafford Gambit! Black offers the e5 knight a trade and gives up a pawn for fast development."],
+            ["Nxc6", "White's most common reply: take the knight."],
+            ["dxc6", "Take back toward the edge on purpose: the d-file opens for the queen and the c8 bishop is free. Black is a pawn down but every piece comes out fast, and f2 becomes the target."],
+            ["Nc3", "White develops and guards e4."],
+            ["Bc5", "Aim at f2 again."],
+            ["Bc4", "White copies, but this leaves the kingside thin."],
+            ["Ng4", "Two pieces now hit f2."],
+            ["O-O", "White castles to cover f2 with the rook."],
+            ["Qh4", "The queen joins: Qxh2# is threatened."],
+            ["h3", "White kicks the knight and stops the mate."],
+            ["h5", "Leave the knight there! If hxg4, then hxg4 opens the h-file for the rook."],
+            ["hxg4", "White takes the knight."],
+            ["hxg4", "Now Qh1# or Qh2# is threatened down the open h-file. White has to give back material, and Black's attack keeps going."]
+          ]
+        },
+        {
+          "id": "be2-h5",
+          "name": "5.Nc3 Bc5 6.Be2 h5 (the h-pawn trap)",
+          "moves": [
+            ["e4", "White takes the centre."],
+            ["e5", "Meet e4 with e5."],
+            ["Nf3", "White attacks the e5 pawn."],
+            ["Nf6", "Hit back at e4 instead of defending e5."],
+            ["Nxe5", "White takes the pawn."],
+            ["Nc6", "The Stafford Gambit! Black offers the e5 knight a trade and gives up a pawn for fast development."],
+            ["Nxc6", "White's most common reply: take the knight."],
+            ["dxc6", "Take back toward the edge on purpose: the d-file opens for the queen and the c8 bishop is free. Black is a pawn down but every piece comes out fast, and f2 becomes the target."],
+            ["Nc3", "White develops and guards e4."],
+            ["Bc5", "Aim at f2."],
+            ["Be2", "A quiet move that stops ...Bg4 ideas."],
+            ["h5", "The key Stafford move: it gets ready for ...Ng4, and the h-pawn backs it up so the knight can't be chased off cheaply."],
+            ["O-O", "White castles into it."],
+            ["Ng4", "The knight jumps in, eyeing f2 and h2."],
+            ["h3", "White kicks the knight. This looks normal, but it's a mistake."],
+            ["Qd6", "Leave the knight hanging! The queen goes toward h2."],
+            ["hxg4", "White takes the knight."],
+            ["hxg4", "The h-file is open, and Qh2# is threatened (the rook on h8 guards the queen). White's only defences give back lots of material."]
+          ]
+        },
+        {
+          "id": "d3-ng4",
+          "name": "5.Nc3 Bc5 6.d3 Ng4",
+          "moves": [
+            ["e4", "White takes the centre."],
+            ["e5", "Meet e4 with e5."],
+            ["Nf3", "White attacks the e5 pawn."],
+            ["Nf6", "Hit back at e4 instead of defending e5."],
+            ["Nxe5", "White takes the pawn."],
+            ["Nc6", "The Stafford Gambit! Black offers the e5 knight a trade and gives up a pawn for fast development."],
+            ["Nxc6", "White's most common reply: take the knight."],
+            ["dxc6", "Take back toward the edge on purpose: the d-file opens for the queen and the c8 bishop is free. Black is a pawn down but every piece comes out fast, and f2 becomes the target."],
+            ["Nc3", "White develops and guards e4."],
+            ["Bc5", "Aim at f2."],
+            ["d3", "White plays solidly but lets the knight into g4."],
+            ["Ng4", "Two pieces now hit f2."],
+            ["Be3", "White blocks the bishop's diagonal."],
+            ["Nxe3", "Take the blocker."],
+            ["fxe3", "White takes back, but this leaves e3 weak."],
+            ["Bxe3", "Black wins the pawn back with a strong bishop. The white king can no longer castle short safely."]
+          ]
+        },
+        {
+          "id": "d4",
+          "name": "5.d4 Nxe4 6.Bd3 Qh4",
+          "moves": [
+            ["e4", "White takes the centre."],
+            ["e5", "Meet e4 with e5."],
+            ["Nf3", "White attacks the e5 pawn."],
+            ["Nf6", "Hit back at e4 instead of defending e5."],
+            ["Nxe5", "White takes the pawn."],
+            ["Nc6", "The Stafford Gambit! Black offers the e5 knight a trade and gives up a pawn for fast development."],
+            ["Nxc6", "White's most common reply: take the knight."],
+            ["dxc6", "Take back toward the edge on purpose: the d-file opens for the queen and the c8 bishop is free. Black is a pawn down but every piece comes out fast, and f2 becomes the target."],
+            ["d4", "White grabs the centre and leaves e4 hanging."],
+            ["Nxe4", "Take it back. The material is level again."],
+            ["Bd3", "White attacks the knight."],
+            ["Qh4", "Guard the knight with the queen, and aim at the kingside."],
+            ["O-O", "White castles."],
+            ["Bd6", "Now Qxh2# is threatened, with the queen backed up by the bishop."],
+            ["g3", "White blocks the bishop, but this loosens the king."],
+            ["Nxg3", "A sacrifice that rips open the king."],
+            ["fxg3", "White takes the knight."],
+            ["Bxg3", "Another piece goes in."],
+            ["hxg3", "White takes the bishop."],
+            ["Qxg3+", "Check."],
+            ["Kh1", "The only move."],
+            ["Qh3+", "Keep checking."],
+            ["Kg1", "The only move."],
+            ["Qg3+", "Black has at least a draw by repeated checks. Against a stronger opponent, take the draw. If White plays 8.h3 or 8.Re1 instead of g3, just keep developing."]
+          ]
+        },
+        {
+          "id": "solid-h3",
+          "name": "5.Nc3 Bc5 6.h3 (White plays it safe)",
+          "moves": [
+            ["e4", "White takes the centre."],
+            ["e5", "Meet e4 with e5."],
+            ["Nf3", "White attacks the e5 pawn."],
+            ["Nf6", "Hit back at e4 instead of defending e5."],
+            ["Nxe5", "White takes the pawn."],
+            ["Nc6", "The Stafford Gambit! Black offers the e5 knight a trade and gives up a pawn for fast development."],
+            ["Nxc6", "White's most common reply: take the knight."],
+            ["dxc6", "Take back toward the edge on purpose: the d-file opens for the queen and the c8 bishop is free. Black is a pawn down but every piece comes out fast, and f2 becomes the target."],
+            ["Nc3", "White develops and guards e4."],
+            ["Bc5", "Aim at f2."],
+            ["h3", "The careful reply: it takes away g4 from the knight and the bishop, which kills most of the traps."],
+            ["O-O", "No tricks now. Get the king safe."],
+            ["d3", "White develops normally."],
+            ["Re8", "Play like a normal game. The rook goes to the open e-file and Black's pieces are active. Black is a pawn down but has easy development and play against the white king."]
+          ]
+        }
+      ]
+    }
+  ]
+}
