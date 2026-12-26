@@ -1,6 +1,6 @@
 import { useRef } from 'react'
 import { Chessboard } from 'react-chessboard'
-import { makePieceSet } from '../../utils/chessHelpers'
+import { boardPieces } from '../../utils/chessHelpers'
 
 interface OpeningLine {
     fen: string
@@ -45,7 +45,7 @@ function OpeningLineScroller({ lines, onLineClick }: OpeningLineScrollerProps) {
                         <div className="w-36 h-36 mb-1">
                             <Chessboard options={{
                                 position: line.fen,
-                                pieces: makePieceSet('monarchy', 'webp'),
+                                pieces: boardPieces,
                                 darkSquareStyle: { backgroundColor: '#999' },
                                 lightSquareStyle: { backgroundColor: '#ddd' },
                                 boardOrientation: line.fen.split(' ')[1] === 'w' ? 'black' : 'white',

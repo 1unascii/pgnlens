@@ -7,7 +7,7 @@ import EvalBar from '../components/gameview/EvalBar'
 import PlayerBar from '../components/gameview/PlayerBar'
 import SidePanel from '../components/gameview/SidePanel'
 import playSound from '../utils/playSound'
-import { makePieceSet, getCapturedPieces } from '../utils/chessHelpers'
+import { boardPieces, getCapturedPieces } from '../utils/chessHelpers'
 
 function GameView() {
     const { id } = useParams()
@@ -207,10 +207,10 @@ function GameView() {
                     <PlayerBar name={opponentName} elo={opponentElo} capturedPieces={playerMissingPieces} />
                     <div className="flex gap-2">
                         <EvalBar centipawns={currentEval} orientation={boardOrientation} />
-                        <div className="w-[768px] [image-rendering:pixelated]">
+                        <div className="w-[768px]">
                             <Chessboard options={{
                                 position: FENpositions[currentMoveIndex],
-                                pieces: makePieceSet('monarchy', 'webp'),
+                                pieces: boardPieces,
                                 darkSquareStyle: { backgroundColor: '#999' },
                                 lightSquareStyle: { backgroundColor: '#ddd' },
                                 boardOrientation: boardOrientation,

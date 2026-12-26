@@ -6,7 +6,7 @@ import PlayerBar from '../components/gameview/PlayerBar'
 import SidePanel from '../components/openingview/SidePanel'
 import type { BookMove } from '../components/openingview/SidePanel'
 import playSound from '../utils/playSound'
-import { makePieceSet, getCapturedPieces } from '../utils/chessHelpers'
+import { boardPieces, getCapturedPieces } from '../utils/chessHelpers'
 import CheckmateOverlay from '../components/shared/CheckmateOverlay'
 
 // Cache API responses so we don't re-fetch the same position
@@ -363,12 +363,12 @@ function OpeningView() {
                         capturedPieces={opponentCaptured}
                     />
 
-                <div className="w-[768px] [image-rendering:pixelated] relative">
+                <div className="w-[768px] relative">
                     <Chessboard options={{
                         position: fen,
                         onPieceDrop: onDrop,
                         boardOrientation: playerColor,
-                        pieces: makePieceSet('monarchy', 'webp'),
+                        pieces: boardPieces,
                         darkSquareStyle: { backgroundColor: '#999' },
                         lightSquareStyle: { backgroundColor: '#ddd' },
                         squareStyles: {

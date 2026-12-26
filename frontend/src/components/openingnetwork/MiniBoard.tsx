@@ -1,3 +1,5 @@
+import { fenPieceCode, pieceImage } from '../../utils/chessHelpers'
+
 // Tiny read-only board drawn straight from a FEN.
 // The network page can show dozens of positions at once, so this is
 // a plain CSS grid with piece images instead of a full react-chessboard.
@@ -8,7 +10,7 @@ interface MiniBoardProps {
     pieceTheme?: string
 }
 
-function MiniBoard({ fen, size = 96, pieceTheme = 'monarchy' }: MiniBoardProps) {
+function MiniBoard({ fen, size = 96, pieceTheme }: MiniBoardProps) {
     // Expand the FEN board field into 64 squares, a8 first
     const squares: (string | null)[] = []
     for (const rank of fen.split(' ')[0].split('/')) {
@@ -36,13 +38,13 @@ function MiniBoard({ fen, size = 96, pieceTheme = 'monarchy' }: MiniBoardProps) 
                 const isDark = (Math.floor(index / 8) + index) % 2 === 1
                 // FEN uses uppercase for White: 'N' -> 'wN', 'n' -> 'bN'
                 const code = piece
-                    ? (piece === piece.toUpperCase() ? 'w' : 'b') + piece.toUpperCase()
+                    ? fenPieceCode(piece)
                     : null
                 return (
                     <div key={index} style={{ backgroundColor: isDark ? '#999' : '#ddd' }}>
                         {code && (
                             <img
-                                src={`/piece/${pieceTheme}/${code}.webp`}
+                                src={pieceImage(code, pieceTheme)}
                                 alt={code}
                                 style={{ width: '100%', height: '100%' }}
                                 draggable={false}

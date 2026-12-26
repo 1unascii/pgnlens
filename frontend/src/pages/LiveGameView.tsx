@@ -4,7 +4,7 @@ import { Chess } from 'chess.js'
 import { Chessboard } from 'react-chessboard'
 import PlayerBar from '../components/gameview/PlayerBar'
 import playSound from '../utils/playSound'
-import { makePieceSet, getCapturedPieces } from '../utils/chessHelpers'
+import { boardPieces, getCapturedPieces } from '../utils/chessHelpers'
 
 // Piece values for material score
 const PIECE_VALUES: Record<string, number> = {
@@ -336,12 +336,12 @@ function LiveGameView() {
                     </div>
 
                     {/* Board */}
-                    <div className="w-[768px] [image-rendering:pixelated]">
+                    <div className="w-[768px]">
                         <Chessboard options={{
                             position: fen,
                             onPieceDrop: onDrop,
                             boardOrientation: myColor,
-                            pieces: makePieceSet('monarchy', 'webp'),
+                            pieces: boardPieces,
                             darkSquareStyle: { backgroundColor: '#999' },
                             lightSquareStyle: { backgroundColor: '#ddd' },
                             squareStyles: activeCheckSquare ? {

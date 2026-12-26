@@ -83,3 +83,21 @@ def test_filter_by_nonexistent_report():
     response = client.get('/api/games/?report=99999')
     assert response.status_code == 200
     assert len(response.data) == 0
+
+@pytest.mark.django_db
+def test_opening_moves_for_tutorial_matching(
+    authenticated_client, report_with_games
+):
+    client = APIClient()
+    response = client.get(
+        f'/api/games/?report={report_with_games}&opening=1'
+    )
+    assert response.status_code == 200
+    game = response.data[0]
+    # Just the first moves, flattened into plies (UCI), not the full analysis
+    assert 'moves' not in game
+    assert game['opening_moves'] == [
+        'e2e4', 'e7e5', 'g1f3', 'b8c6', 'f1b5', 'a7a6'
+    ]
+    assert game['white_player'] == 'Alice'
+    assert game['result'] == '1-0'

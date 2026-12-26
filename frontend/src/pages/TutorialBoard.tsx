@@ -3,7 +3,7 @@ import { useParams, useNavigate, useSearchParams } from 'react-router-dom'
 import { Chess } from 'chess.js'
 import { Chessboard } from 'react-chessboard'
 import playSound from '../utils/playSound'
-import { makePieceSet } from '../utils/chessHelpers'
+import { boardPieces } from '../utils/chessHelpers'
 import CheckmateOverlay from '../components/shared/CheckmateOverlay'
 import {
     loadCourses, dueLines, lineKey, isLearnerMove, recordLearned, recordPractice, daysUntil, nextToTrain, soonestDue,
@@ -260,13 +260,13 @@ function LineRun({ item, mode, fixedMode, onMode, onAgain, next }: LineRunProps)
                      style={{ animation: 'checkmateFlash 2s ease-out forwards' }} />
             )}
 
-            <div style={{ width: BOARD_PX, height: BOARD_PX }} className="[image-rendering:pixelated] shrink-0 relative">
+            <div style={{ width: BOARD_PX, height: BOARD_PX }} className="shrink-0 relative">
                 <Chessboard options={{
                     position: fen,
                     onPieceDrop: onDrop,
                     boardOrientation: side,
                     allowDragging: yourTurn,
-                    pieces: makePieceSet('monarchy', 'webp'),
+                    pieces: boardPieces,
                     darkSquareStyle: { backgroundColor: '#999' },
                     lightSquareStyle: { backgroundColor: '#ddd' },
                     squareStyles: {
