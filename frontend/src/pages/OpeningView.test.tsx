@@ -85,9 +85,9 @@ describe('eval bar', () => {
         renderAt(practiceLink({ moves: ['e4', 'e5'] }))    // a move or two, so the graph has something to draw
         await screen.findByTestId('board')
         expect(screen.queryByText('0.5')).not.toBeInTheDocument()
-        fireEvent.click(screen.getByLabelText('Show eval bar and graph'))
+        fireEvent.click(screen.getByLabelText('Show eval bar'))
         expect(await screen.findByText('0.5')).toBeInTheDocument()
-        expect(document.querySelector('svg[viewBox="0 0 300 80"]')).not.toBeNull()   // the eval graph
+        expect(document.querySelector('svg[viewBox="0 0 300 80"]')).toBeNull()   // no eval graph off a real game
         expect(localStorage.getItem('practiceEvalBar')).toBe('on')
     })
 })

@@ -51,7 +51,6 @@ interface SidePanelProps {
     setEngineDepth: (depth: number) => void
     showEval?: boolean
     onToggleEval?: () => void
-    evalGraph?: React.ReactNode   // shown under the move history and buttons
     bookMoves: BookMove[]
     moveList: string[]
     onToggleColor: () => void
@@ -69,7 +68,7 @@ function SidePanel({
     currentOpeningName, isBookExhausted, playerColor, isWhiteTurn,
     engineDepth, setEngineDepth, bookMoves, moveList,
     onToggleColor, onPlayBookMove, onUndoLastMove, onResetBoard, startPly = 0, strengthNote,
-    setHoveredMove, showEval = false, onToggleEval, evalGraph,
+    setHoveredMove, showEval = false, onToggleEval,
 }: SidePanelProps) {
     return (
         <div className="flex-shrink-0 flex flex-col gap-2 w-full lg:w-[250px]">
@@ -101,7 +100,7 @@ function SidePanel({
             {onToggleEval && (
                 <label className="text-sm flex items-center gap-2 cursor-pointer">
                     <input type="checkbox" checked={showEval} onChange={onToggleEval} />
-                    Show eval bar and graph
+                    Show eval bar
                 </label>
             )}
 
@@ -180,9 +179,6 @@ function SidePanel({
                     Reset
                 </button>
             </div>
-
-            {/* Eval graph (with the eval bar switched on) */}
-            {evalGraph && <div className="rounded overflow-hidden">{evalGraph}</div>}
         </div>
     )
 }

@@ -16,15 +16,16 @@ export function useReportMatches(courses: TutorialCourse[]) {
     // A remembered report that has since been deleted falls back to all of them
     const effectiveId = data && reportId !== 'all' && !data.reports.some(r => r.id === reportId) ? 'all' : reportId
 
+    const games = useMemo(() => (data ? gamesFor(data, effectiveId) : null), [data, effectiveId])
     const matches = useMemo<Record<string, CourseMatch> | null>(() => {
-        if (!data || courses.length === 0) return null
-        return matchAll(courses, gamesFor(data, effectiveId))
-    }, [data, courses, effectiveId])
+        if (!games || courses.length === 0) return null
+        return matchAll(courses, games)
+    }, [games, courses])
 
     function pick(id: number | 'all') {
         chooseReport(id)
         setReportId(id)
     }
 
-    return { data, reportId: effectiveId, pick, matches }
+    return { data, reportId: effectiveId, pick, matches, games }
 }

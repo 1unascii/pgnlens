@@ -63,7 +63,9 @@ class GameOpeningSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = Game
-        fields = ['id', 'white_player', 'black_player', 'result', 'opening_moves']
+        # The opening's names too, for "your openings with no course yet"
+        fields = ['id', 'white_player', 'black_player', 'result', 'opening_moves',
+                  'opening_family', 'opening_line', 'opening_category']
 
     def get_opening_moves(self, game):
         # Moves are stored in pairs ({white_move, black_move}, as UCI); flatten them into plies

@@ -1,10 +1,17 @@
-import { Outlet, Link } from 'react-router-dom'
+import { Outlet, Link, useLocation } from 'react-router-dom'
 import { useState, useEffect } from 'react'
 import { FaSun, FaMoon, FaBookOpen, FaProjectDiagram, FaGraduationCap } from 'react-icons/fa'
 import { GiCrossedSwords } from 'react-icons/gi'
 import authHeaders from '../../utils/authHeaders'
+import { sectionOf } from '../../utils/navSections'
+
+const TAB = 'font-semibold flex items-center gap-1.5 rounded px-2 py-1'
+const ACTIVE = 'bg-blue-100 text-blue-800 dark:bg-blue-900/70 dark:text-blue-100'
+const IDLE = 'hover:bg-gray-100 dark:hover:bg-gray-800'
 
 function Navbar() {
+    const section = sectionOf(useLocation().pathname)
+    const tabClass = (tab: string) => `${TAB} ${section === tab ? ACTIVE : IDLE}`
     const [darkMode, setDarkMode] = useState(() => {
         return localStorage.getItem('theme') === 'dark'
     })
@@ -56,8 +63,8 @@ function Navbar() {
                             bg-white dark:bg-gray-900 text-black dark:text-white
                             border-gray-200 dark:border-gray-700">
                 {/* Left side — main navigation */}
-                <div className="flex flex-wrap items-center gap-x-4 gap-y-2 sm:gap-x-6">
-                    <Link to="/reports" className="font-semibold hover:underline flex items-center gap-1.5">
+                <div className="flex flex-wrap items-center gap-x-2 gap-y-2 sm:gap-x-3">
+                    <Link to="/reports" className={tabClass('/reports')} aria-current={section === '/reports' ? 'page' : undefined}>
                         <svg viewBox="0 0 76 76" width="18" height="18">
                             <rect x="2" y="2" width="56" height="56" rx="4" fill="#1a1a2e"/>
                             <rect x="4" y="4" width="13" height="13" fill="#f0d9b5"/>
@@ -81,19 +88,19 @@ function Navbar() {
                         </svg>
                         Analyze
                     </Link>
-                    <Link to="/practice" className="font-semibold hover:underline flex items-center gap-1.5">
+                    <Link to="/practice" className={tabClass('/practice')} aria-current={section === '/practice' ? 'page' : undefined}>
                         <FaBookOpen />
                         Practice
                     </Link>
-                    <Link to="/tutorials" className="font-semibold hover:underline flex items-center gap-1.5">
+                    <Link to="/tutorials" className={tabClass('/tutorials')} aria-current={section === '/tutorials' ? 'page' : undefined}>
                         <FaGraduationCap />
                         Tutorials
                     </Link>
-                    <Link to="/openings/network" className="font-semibold hover:underline flex items-center gap-1.5">
+                    <Link to="/openings/network" className={tabClass('/openings/network')} aria-current={section === '/openings/network' ? 'page' : undefined}>
                         <FaProjectDiagram />
                         Network
                     </Link>
-                    <Link to="/play" className="font-semibold hover:underline flex items-center gap-1.5">
+                    <Link to="/play" className={tabClass('/play')} aria-current={section === '/play' ? 'page' : undefined}>
                         <GiCrossedSwords />
                         Live Arena
                     </Link>
@@ -126,7 +133,8 @@ function Navbar() {
                             >
                                 Logout
                             </button>
-                            <Link to="/profile" className="hover:underline">
+                            <Link to="/profile" className={`rounded px-2 py-1 ${section === '/profile' ? ACTIVE : IDLE}`}
+                                  aria-current={section === '/profile' ? 'page' : undefined}>
                                 Profile
                             </Link>
                         </>

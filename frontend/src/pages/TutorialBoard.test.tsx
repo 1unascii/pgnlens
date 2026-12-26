@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest'
-import { render, screen, fireEvent, waitFor } from '@testing-library/react'
+import { render, screen, fireEvent } from '@testing-library/react'
 import { MemoryRouter, Routes, Route } from 'react-router-dom'
 import TutorialBoard from './TutorialBoard'
 
@@ -86,10 +86,9 @@ describe('TutorialBoard eval bar', () => {
         renderBoard()
         await screen.findByTestId('board')
         expect(screen.queryByText('0.5')).not.toBeInTheDocument()
-        fireEvent.click(screen.getByLabelText('Show eval bar and graph'))
+        fireEvent.click(screen.getByLabelText('Show eval bar'))
         expect(await screen.findByText('0.5')).toBeInTheDocument()
-        // the eval graph, once White's first move is on the board
-        await waitFor(() => expect(document.querySelector('svg[viewBox="0 0 300 80"]')).not.toBeNull(), { timeout: 2000 })
+        expect(document.querySelector('svg[viewBox="0 0 300 80"]')).toBeNull()   // just the bar: a line isn't a game
         expect(localStorage.getItem('tutorialEvalBar')).toBe('on')
     })
 })

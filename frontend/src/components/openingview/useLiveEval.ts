@@ -18,7 +18,6 @@ export function parseScore(line: string, whiteToMove: boolean): number | null {
 
 export interface LiveEval {
     centipawns: number | null                      // the position on the board, for the eval bar
-    evalOf: (fen: string) => number | null         // any position's eval if known, for the graph
 }
 
 // Shallow searches aren't worth remembering
@@ -30,7 +29,6 @@ const STORE_FROM_DEPTH = 10
 // in the eval cache (from an analysed game, or worked out before) aren't searched again.
 export function useLiveEval(fen: string, enabled: boolean): LiveEval {
     const [centipawns, setCentipawns] = useState<number | null>(null)
-    const [evals, setEvals] = useState<Record<string, number>>({})
     const worker = useRef<Worker | null>(null)
     const searching = useRef(false)      // a search is running (it ends with "bestmove")
     const pending = useRef<string | null>(null)   // the position to search once it stops
@@ -53,7 +51,6 @@ export function useLiveEval(fen: string, enabled: boolean): LiveEval {
             const score = parseScore(line, position.split(' ')[1] === 'w')
             if (score !== null) {
                 setCentipawns(score)
-                setEvals(known => ({ ...known, [position]: score }))   // deeper lines replace shallower
                 const depth = Number(line.match(/\bdepth (\d+)/)?.[1])
                 if (depth >= STORE_FROM_DEPTH) storeEval(position, score, depth)
             }
@@ -98,31 +95,10 @@ export function useLiveEval(fen: string, enabled: boolean): LiveEval {
         }
     }, [fen, enabled, knownEnough])
 
-    if (!enabled) return { centipawns: null, evalOf: () => null }
-    return {
-        centipawns: knownEnough ? known.cp : centipawns,
-        evalOf: (position: string) => evals[position] ?? cachedEval(position)?.cp ?? null,
-    }
+    if (!enabled) return { centipawns: null }
+    return { centipawns: knownEnough ? known.cp : centipawns }
 }
 
-// The rows EvalGraph draws (one per move number, White's then Black's), from the positions
-// after each move (positions[0] is the start) and a lookup of the evals known for them
-export function graphMoves(positions: string[], evalOfPosition: (fen: string) => number | null) {
-    const rows: { white_move: string, white_eval: number | null, black_move: string, black_eval: number | null }[] = []
-    const evalOf = (i: number) => (i < positions.length ? evalOfPosition(positions[i]) : null)
-    let i = 1
-    if (positions.length > 1 && positions[0].split(' ')[1] === 'b') {   // Black moves first (a position from a FEN)
-        rows.push({ white_move: '', white_eval: null, black_move: 'x', black_eval: evalOf(1) })
-        i = 2
-    }
-    for (; i < positions.length; i += 2) {
-        rows.push({
-            white_move: 'x', white_eval: evalOf(i),
-            black_move: i + 1 < positions.length ? 'x' : '', black_eval: evalOf(i + 1),
-        })
-    }
-    return rows
-}
 
 // Whether an eval bar is shown, remembered in this browser under the given key
 export function useEvalBarSetting(key: string): [boolean, () => void] {

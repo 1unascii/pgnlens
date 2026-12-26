@@ -8,8 +8,7 @@ import CheckmateOverlay from '../components/shared/CheckmateOverlay'
 import PlayPositionButton from '../components/shared/PlayPositionButton'
 import PieceSetMenu from '../components/shared/PieceSetMenu'
 import EvalBar from '../components/gameview/EvalBar'
-import { graphMoves, useEvalBarSetting, useLiveEval } from '../components/openingview/useLiveEval'
-import EvalGraph from '../components/gameview/EvalGraph'
+import { useEvalBarSetting, useLiveEval } from '../components/openingview/useLiveEval'
 import { useBoardSize } from '../components/shared/useBoardSize'
 import {
     loadCourses, dueLines, lineKey, isLearnerMove, recordLearned, recordPractice, daysUntil, nextToTrain, soonestDue,
@@ -21,7 +20,7 @@ interface Item { course: TutorialCourse, line: TutorialLine }
 
 const OPPONENT_DELAY_MS = 600
 const HINT_AFTER_MISSES = 2
-const BOARD_PX = 600            // the most it grows to; smaller on phones (useBoardSize)
+const BOARD_PX = 768            // full size, as on every board; smaller on phones (useBoardSize)
 
 const modeFrom = (value: string | null): Mode => (value === 'practice' ? 'practice' : 'learn')
 
@@ -197,10 +196,8 @@ function LineRun({ item, mode, fixedMode, onMode, onAgain, next }: LineRunProps)
     const shown = useMemo(() => (viewing ? positionAt(moves, view) : live), [moves, view, viewing, live])
     // Optional eval bar, for the position on the board (also when you've stepped back)
     const [showEval, toggleEval] = useEvalBarSetting('tutorialEvalBar')
-    const { centipawns: liveEval, evalOf } = useLiveEval(shown.fen, showEval)
+    const { centipawns: liveEval } = useLiveEval(shown.fen, showEval)
     const boardPx = useBoardSize(BOARD_PX, { evalBar: showEval, sidePanel: 340 })
-    // The positions after each move played (positions[0] is the start), for the eval graph
-    const positions = useMemo(() => Array.from({ length: ply + 1 }, (_, i) => positionAt(moves, i).fen), [moves, ply])
     const fen = live.fen
     const { lastMove, checkSquare, mate } = shown
 
@@ -405,7 +402,7 @@ function LineRun({ item, mode, fixedMode, onMode, onAgain, next }: LineRunProps)
                     <button onClick={() => goTo(ply)} disabled={!viewing} className={navButton} title="Back to where you are (End)">⏭</button>
                     <label className="text-sm flex items-center gap-2 cursor-pointer ml-2">
                         <input type="checkbox" checked={showEval} onChange={toggleEval} />
-                        Show eval bar and graph
+                        Show eval bar
                     </label>
                     <PieceSetMenu className="ml-2" />
                     {/* Play on from the position on the board, as your side */}
@@ -436,13 +433,6 @@ function LineRun({ item, mode, fixedMode, onMode, onAgain, next }: LineRunProps)
                         </div>
                     ))}
                 </div>
-
-                {/* The eval through the line (with the eval bar on); click it to step to a move */}
-                {showEval && (
-                    <div className="rounded overflow-hidden">
-                        <EvalGraph moves={graphMoves(positions, evalOf)} currentMoveIndex={shownPly} orientation={side} onMoveClick={goTo} />
-                    </div>
-                )}
 
                 {mode === 'practice' && !done && <p className="text-xs text-gray-500">Mistakes this run: {mistakes}</p>}
             </div>

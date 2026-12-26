@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { graphMoves, parseScore } from './useLiveEval'
+import { parseScore } from './useLiveEval'
 
 describe('parseScore', () => {
     it('reads centipawns for White', () => {
@@ -24,26 +24,5 @@ describe('parseScore', () => {
     it('ignores lines without a score', () => {
         expect(parseScore('bestmove e2e4', true)).toBeNull()
         expect(parseScore('info string NNUE enabled', true)).toBeNull()
-    })
-})
-
-describe('graphMoves', () => {
-    const start = 'S w'
-    const lookup = (evals: Record<string, number>) => (fen: string) => evals[fen] ?? null
-    it("pairs each move's eval by move number", () => {
-        expect(graphMoves([start, 'A b', 'B w', 'C b'], lookup({ 'A b': 30, 'B w': 20 }))).toEqual([
-            { white_move: 'x', white_eval: 30, black_move: 'x', black_eval: 20 },
-            { white_move: 'x', white_eval: null, black_move: '', black_eval: null },
-        ])
-    })
-
-    it('starts with a Black move when Black is to move', () => {
-        expect(graphMoves(['S b', 'A w'], lookup({ 'A w': -40 }))).toEqual([
-            { white_move: '', white_eval: null, black_move: 'x', black_eval: -40 },
-        ])
-    })
-
-    it('has no rows before a move is made', () => {
-        expect(graphMoves([start], lookup({}))).toEqual([])
     })
 })

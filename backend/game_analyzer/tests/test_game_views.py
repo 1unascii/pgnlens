@@ -101,6 +101,10 @@ def test_opening_moves_for_tutorial_matching(
     ]
     assert game['white_player'] == 'Alice'
     assert game['result'] == '1-0'
+    # and the opening's names, for the openings that have no course yet
+    assert game['opening_family'] == 'Ruy Lopez'
+    assert game['opening_category'] == 'Open Game'
+    assert game['opening_line'].startswith('Ruy Lopez')
 
 
 @pytest.mark.django_db

@@ -1,0 +1,21 @@
+[
+ {"id": "italian", "name": "Italian Game", "side": "white", "root": ["e4", "e5", "Nf3", "Nc6", "Bc4"]},
+ {"id": "london", "name": "London System", "side": "white", "root": ["d4"],
+  "allowed": ["Bf4", "e3", "Nf3", "c3", "Nd2", "Nbd2", "Bd3", "h3", "O-O", "Bg3", "Be2", "Qb3", "Qc2", "Ne5", "a4", "Ngf3", "Qe2", "dxc5", "Bxb8", "Bxf6", "Bxe5", "Nxe5", "exd4", "cxd4", "Qxb7", "Qxb3", "axb3", "Bxc4", "Bxd3", "Qxd3", "Bxg6", "hxg3", "Qxd4", "Bxd6", "Qxc2", "Nxd2", "Kxd2", "Re1", "Rc1", "Qa4", "b4", "Bb5", "Bh2", "Ndf3", "c4", "Nxc4", "dxe5"]},
+ {"id": "caro-kann", "name": "Caro-Kann Defence", "side": "black", "root": ["e4", "c6"]},
+ {"id": "qgd", "name": "Queen's Gambit Declined", "side": "black", "root": ["d4", "d5", "c4", "e6"]},
+ {"id": "stafford", "name": "Stafford Gambit", "side": "black", "root": ["e4", "e5", "Nf3", "Nf6", "Nxe5", "Nc6"]},
+
+ {"id": "scotch", "name": "Scotch Game", "side": "white", "root": ["e4", "e5", "Nf3", "Nc6", "d4"]},
+ {"id": "petrov-black", "name": "Petrov's Defence", "side": "black", "root": ["e4", "e5", "Nf3", "Nf6"], "exclude": ["Nxe5"]},
+ {"id": "englund", "name": "Englund Gambit", "side": "black", "root": ["d4", "e5"]},
+ {"id": "philidor-white", "name": "Against the Philidor", "side": "white", "root": ["e4", "e5", "Nf3", "d6", "d4"]},
+ {"id": "petrov-white", "name": "Against the Petrov", "side": "white", "root": ["e4", "e5", "Nf3", "Nf6", "d4"]},
+ {"id": "scandinavian-white", "name": "Against the Scandinavian (2.Nf3)", "side": "white", "root": ["e4", "d5", "Nf3"]},
+ {"id": "bishops-black", "name": "Against the Bishop's Opening", "side": "black", "root": ["e4", "e5", "Bc4", "Nf6"]},
+ {"id": "sicilian-white", "name": "Against the Sicilian (2.Nf3)", "side": "white", "root": ["e4", "c5", "Nf3"]},
+ {"id": "pirc-white", "name": "Against the Pirc (2.Nf3)", "side": "white", "root": ["e4", "d6", "Nf3"]},
+ {"id": "french-white", "name": "Against the French (2.Nf3)", "side": "white", "root": ["e4", "e6", "Nf3"]},
+ {"id": "caro-white", "name": "Against the Caro-Kann (2.Nf3)", "side": "white", "root": ["e4", "c6", "Nf3"]},
+ {"id": "vienna-black", "name": "Against the Vienna", "side": "black", "root": ["e4", "e5", "Nc3", "Nf6"]}
+]

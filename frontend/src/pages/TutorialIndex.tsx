@@ -1,14 +1,31 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useMemo } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { Chessboard } from 'react-chessboard'
 import { usePieceSet } from '../utils/usePieceSet'
 import { loadCourses, loadProgress, statusOf, lineKey, dueLines, finalFen } from '../utils/tutorialProgress'
 import type { TutorialCourse } from '../utils/tutorialProgress'
-import { recommend } from '../utils/tutorialRecommend'
+import { recommend, courseCategory, uncoveredOpenings, CATEGORY_ORDER } from '../utils/tutorialRecommend'
+import type { Recommendation } from '../utils/tutorialRecommend'
+import TutorialFilters from '../components/tutorials/TutorialFilters'
+import type { Filters } from '../components/tutorials/TutorialFilters'
+import RecommendedCourse from '../components/tutorials/RecommendedCourse'
+import UncoveredOpenings from '../components/tutorials/UncoveredOpenings'
 import { useReportMatches } from '../components/tutorials/useReportMatches'
 import ReportPicker from '../components/tutorials/ReportPicker'
 
-const STATUS_NOTE = { new: 'not learned yet', due: 'due for review', learning: 'learning', mastered: 'mastered' }
+const FILTERS_KEY = 'tutorialFilters'
+
+function loadFilters(): Filters {
+    try {
+        const saved = JSON.parse(localStorage.getItem(FILTERS_KEY) || 'null')
+        if (saved && typeof saved.side === 'string' && typeof saved.category === 'string') return saved
+    } catch {
+        // nothing saved
+    }
+    return { side: 'all', category: 'all' }
+}
+
+const COURSES_RECOMMENDED = 4      // courses in the recommendations, each with its best lines
 
 // Opening tutorials: one card per course, with how many lines are learned and due
 function TutorialIndex() {
@@ -21,14 +38,38 @@ function TutorialIndex() {
         loadCourses().then(setCourses).catch(() => setError(true))
     }, [])
 
-    const { data, reportId, pick, matches } = useReportMatches(courses)
+    const { data, reportId, pick, matches, games } = useReportMatches(courses)
+
+    // Both colours and all openings, or narrowed to one; remembered in this browser
+    const [filters, setFiltersState] = useState<Filters>(loadFilters)
+    function setFilters(next: Filters) {
+        setFiltersState(next)
+        try { localStorage.setItem(FILTERS_KEY, JSON.stringify(next)) } catch { /* not saved */ }
+    }
+    const fits = (side: string, category: string) =>
+        (filters.side === 'all' || filters.side === side) && (filters.category === 'all' || filters.category === category)
+
+    const uncovered = useMemo(() => (games ? uncoveredOpenings(courses, games) : []), [courses, games])
 
     if (error) return <div className="p-8">Couldn't load the tutorials.</div>
 
     const progress = loadProgress()
     const due = dueLines(courses)
-    const recs = matches ? recommend(courses, matches).slice(0, 5) : []
-    const recommendedCourses = new Set(recs.slice(0, 3).map(r => r.course.id))
+    // Recommended lines grouped by course, best course first, so one big course can't
+    // crowd out the rest
+    const recs = matches ? recommend(courses, matches).filter(r => fits(r.course.side, courseCategory(r.course))) : []
+    const byCourse: Recommendation[][] = []
+    for (const r of recs) {
+        const group = byCourse.find(g => g[0].course.id === r.course.id)
+        if (group) group.push(r)
+        else byCourse.push([r])
+    }
+    const recommendedGroups = byCourse.slice(0, COURSES_RECOMMENDED)
+    const recommendedCourses = new Set(recommendedGroups.map(g => g[0].course.id))
+    const shownCourses = courses.filter(c => fits(c.side, courseCategory(c)))
+    const shownUncovered = uncovered.filter(o => fits(o.side, o.category))
+    const categories = CATEGORY_ORDER.filter(c =>
+        courses.some(course => courseCategory(course) === c) || uncovered.some(o => o.category === c))
 
     return (
         <div className="max-w-7xl mx-auto p-8">
@@ -47,58 +88,32 @@ function TutorialIndex() {
                 {due.length > 0 ? `Review due lines (${due.length})` : 'Nothing due for review'}
             </button>
 
-            {/* Recommended from your reports: the lines your games reach, worst-played first */}
+            <TutorialFilters filters={filters} categories={categories} onChange={setFilters} />
+
+            {/* Recommended from your reports: the lines your games reach, worst-played first,
+                grouped by course */}
             <div className="mb-6 border rounded p-4">
                 <div className="flex flex-wrap items-baseline justify-between gap-2 mb-2">
                     <h2 className="text-lg font-bold">Recommended from your games</h2>
                     <ReportPicker data={data} reportId={reportId} pick={pick} />
                 </div>
-                {matches && recs.length === 0 && (
+                {matches && recommendedGroups.length === 0 && (
                     <p className="text-sm text-gray-500">
-                        None of these games reach the openings these courses cover yet.
+                        {filters.side === 'all' && filters.category === 'all'
+                            ? 'None of these games reach the openings these courses cover yet.'
+                            : 'None of these games reach a course with these filters.'}
                     </p>
                 )}
-                <div className="flex flex-col gap-2">
-                    {recs.map(r => {
-                        const path = `/tutorials/${r.course.id}/${r.line.id}`
-                        return (
-                            <div key={`${r.course.id}/${r.line.id}`} className="flex flex-wrap items-center gap-3 border-t pt-2 first:border-t-0 first:pt-0">
-                                <div className="flex-1 min-w-64">
-                                    <p className="font-semibold">
-                                        <span
-                                            onClick={() => navigate(`/tutorials/${r.course.id}`)}
-                                            className="cursor-pointer hover:underline"
-                                        >{r.course.name}</span>
-                                        <span className="text-gray-400"> · </span>
-                                        {r.line.name}
-                                        <span className="ml-2 text-xs font-normal text-gray-400">({STATUS_NOTE[r.status]})</span>
-                                    </p>
-                                    <p className="text-xs text-gray-500">{r.reason}</p>
-                                </div>
-                                <button
-                                    onClick={() => navigate(`${path}?mode=learn`)}
-                                    className={`rounded px-3 py-1 font-semibold ${r.status === 'new'
-                                        ? 'bg-blue-500 text-white hover:bg-blue-600'
-                                        : 'border hover:bg-gray-100 dark:hover:bg-gray-700'}`}
-                                >
-                                    Learn
-                                </button>
-                                <button
-                                    onClick={() => navigate(`${path}?mode=practice`)}
-                                    className={`rounded px-3 py-1 font-semibold ${r.status !== 'new'
-                                        ? 'bg-blue-500 text-white hover:bg-blue-600'
-                                        : 'border hover:bg-gray-100 dark:hover:bg-gray-700'}`}
-                                >
-                                    Practice
-                                </button>
-                            </div>
-                        )
-                    })}
+                <div className="flex flex-col gap-3">
+                    {recommendedGroups.map(group => <RecommendedCourse key={group[0].course.id} recs={group} />)}
                 </div>
             </div>
 
+            <UncoveredOpenings openings={shownUncovered} />
+
+            {shownCourses.length === 0 && <p className="text-sm text-gray-500">No courses with these filters yet.</p>}
             <div className="flex flex-wrap gap-4">
-                {courses.map(course => {
+                {shownCourses.map(course => {
                     const statuses = course.lines.map(l => statusOf(progress[lineKey(course.id, l.id)]))
                     const learned = statuses.filter(s => s !== 'new').length
                     const dueHere = statuses.filter(s => s === 'due').length
@@ -129,7 +144,7 @@ function TutorialIndex() {
                                 )}
                             </p>
                             <p className="text-xs text-gray-400 mb-2">
-                                As {course.side} · {course.lines.length} lines
+                                As {course.side} · {courseCategory(course)} · {course.lines.length} lines
                             </p>
                             <div className="h-2 rounded bg-gray-200 dark:bg-gray-600 overflow-hidden mb-1">
                                 <div className="h-full bg-blue-500" style={{ width: `${(learned / course.lines.length) * 100}%` }} />

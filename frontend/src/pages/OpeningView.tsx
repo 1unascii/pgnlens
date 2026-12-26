@@ -12,8 +12,7 @@ import { usePieceSet } from '../utils/usePieceSet'
 import CheckmateOverlay from '../components/shared/CheckmateOverlay'
 import { DEFAULT_DEPTH, depthForElo, loadMyRating } from '../utils/engineStrength'
 import EvalBar from '../components/gameview/EvalBar'
-import { graphMoves, useEvalBarSetting, useLiveEval } from '../components/openingview/useLiveEval'
-import EvalGraph from '../components/gameview/EvalGraph'
+import { useEvalBarSetting, useLiveEval } from '../components/openingview/useLiveEval'
 import { useBoardSize } from '../components/shared/useBoardSize'
 import type { MyRating } from '../utils/engineStrength'
 
@@ -61,13 +60,8 @@ function OpeningView() {
 
     // The eval bar is optional; your choice is remembered in this browser
     const [showEval, toggleEval] = useEvalBarSetting('practiceEvalBar')
-    const { centipawns: liveEval, evalOf } = useLiveEval(fen, showEval)
+    const { centipawns: liveEval } = useLiveEval(fen, showEval)
     const boardPx = useBoardSize(768, { evalBar: showEval, sidePanel: 270 })   // smaller on phones
-    // The positions after each move so far, for the eval graph (positions[0] is the start)
-    const positions = useMemo(() => {
-        const history = chess.history({ verbose: true })
-        return history.length > 0 ? [history[0].before, ...history.map(move => move.after)] : [fen]
-    }, [chess, fen])
 
     // Where to start: the position in the URL, or an opening line from openings.json (fetched below)
     const positionStart = useMemo<Start | null>(() => {
@@ -509,9 +503,6 @@ function OpeningView() {
                     setEngineDepth={setEngineDepth}
                     showEval={showEval}
                     onToggleEval={toggleEval}
-                    evalGraph={showEval && (
-                        <EvalGraph moves={graphMoves(positions, evalOf)} currentMoveIndex={positions.length - 1} orientation={playerColor} />
-                    )}
                     bookMoves={bookMoves}
                     moveList={moveList}
                     startPly={startPly}

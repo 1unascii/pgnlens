@@ -1,6 +1,6 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { Chess } from 'chess.js'
-import { matchCourse, recommend, toPlayerGame, gamesFor, describeLine, moveLabel } from './tutorialRecommend'
+import { matchCourse, recommend, toPlayerGame, gamesFor, describeLine, moveLabel, courseCategory, uncoveredOpenings } from './tutorialRecommend'
 import type { PlayerGame } from './tutorialRecommend'
 import { recordLearned, recordPractice, lineKey } from './tutorialProgress'
 import type { TutorialCourse } from './tutorialProgress'
@@ -137,5 +137,34 @@ describe('report games', () => {
     it('labels moves for White and Black', () => {
         expect(moveLabel(6, 'c3')).toBe('4.c3')
         expect(moveLabel(5, 'Nf6')).toBe('3...Nf6')
+    })
+})
+
+describe('categories and openings with no course', () => {
+    it('puts a course in the category of its first two moves', () => {
+        expect(courseCategory(italian)).toBe('Open Game')
+        const caro: TutorialCourse = { id: 'caro', name: 'Caro', side: 'black', about: '', lines: [line('a', 'e4 c6 d4 d5')] }
+        expect(courseCategory(caro)).toBe('Semi-Open Game')
+        const london: TutorialCourse = { id: 'london', name: 'London', side: 'white', about: '', lines: [line('a', 'd4 d5 Bf4')] }
+        expect(courseCategory(london)).toBe('Closed Game')
+    })
+
+    it('groups the games no course covers by opening and colour', () => {
+        const named = (g: PlayerGame, family: string, gameLine: string, category = 'Open Game'): PlayerGame => ({ ...g, family, line: gameLine, category })
+        const games = [
+            named(game(1, 'e4 e5 Nf3 Nc6 Bc4 Bc5'), 'Italian Game', 'Italian Game: Giuoco Piano'),        // the course covers it
+            named(game(2, 'd4 e5 dxe5 Nc6', 'black', 'loss'), 'Englund Gambit', 'Englund Gambit', 'Semi-Closed Game'),
+            named(game(3, 'd4 e5 dxe5 Nc6 Nf3 Qe7', 'black', 'win'), 'Englund Gambit', 'Englund Gambit Complex', 'Semi-Closed Game'),
+            named(game(4, 'd4 e5 d5', 'black', 'draw'), 'Englund Gambit', 'Englund Gambit', 'Semi-Closed Game'),
+            named(game(5, 'e4 e5 Nf3 Nc6 Nc3'), 'Three Knights Opening', 'Three Knights Opening'),
+            named(game(6, 'e4'), 'No moves played', ''),                                                      // nothing to teach
+        ]
+        const open = uncoveredOpenings([italian], games)
+        expect(open.map(o => `${o.family}/${o.side}/${o.games}`)).toEqual(['Englund Gambit/black/3', 'Three Knights Opening/white/1'])
+        const englund = open[0]
+        expect([englund.wins, englund.losses, englund.draws]).toEqual([1, 1, 1])
+        expect(englund.commonLine).toBe('Englund Gambit')
+        expect(englund.category).toBe('Semi-Closed Game')
+        expect(englund.moves).toEqual(['d2d4', 'e7e5'])           // what all three games share
     })
 })

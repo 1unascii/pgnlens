@@ -2,6 +2,7 @@ import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { render, screen } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom'
 import Navbar from './Navbar'
+import { sectionOf } from '../../utils/navSections'
 
 // Mock localStorage since the threads pool doesn't provide it
 const mockStorage: Record<string, string> = {}
@@ -59,5 +60,27 @@ describe('Navbar', () => {
         )
         const buttons = screen.getAllByRole('button')
         expect(buttons.length).toBeGreaterThanOrEqual(1)
+    })
+})
+
+describe('Navbar tab shading', () => {
+    it('shades the tab for the section you are in', () => {
+        render(
+            <MemoryRouter initialEntries={['/tutorials/caro-kann/advance']}>
+                <Navbar />
+            </MemoryRouter>
+        )
+        expect(screen.getByText('Tutorials').closest('a')).toHaveAttribute('aria-current', 'page')
+        expect(screen.getByText('Practice').closest('a')).not.toHaveAttribute('aria-current')
+    })
+
+    it('knows which tab each page belongs to', () => {
+        expect(sectionOf('/games/12')).toBe('/reports')
+        expect(sectionOf('/reports/create')).toBe('/reports')
+        expect(sectionOf('/practice/position')).toBe('/practice')
+        expect(sectionOf('/openings/network')).toBe('/openings/network')
+        expect(sectionOf('/play/abc')).toBe('/play')
+        expect(sectionOf('/login')).toBeNull()
+        expect(sectionOf('/playground')).toBeNull()
     })
 })
