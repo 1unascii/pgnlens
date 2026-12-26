@@ -3,6 +3,7 @@ import { useRef } from 'react'
 interface EvalBarProps {
     centipawns: number | null
     orientation: 'white' | 'black'
+    height?: number      // px; matches the board beside it
 }
 
 function evalToPercent(centipawns: number): number {
@@ -11,7 +12,7 @@ function evalToPercent(centipawns: number): number {
     )
 }
 
-function EvalBar({ centipawns, orientation }: EvalBarProps) {
+function EvalBar({ centipawns, orientation, height = 768 }: EvalBarProps) {
     // Remember the last known eval so the bar doesn't reset when data is temporarily null
     const lastEval = useRef(0)
     if (centipawns !== null) lastEval.current = centipawns
@@ -41,8 +42,8 @@ function EvalBar({ centipawns, orientation }: EvalBarProps) {
     const showOnBottom = !showOnTop
 
     return (
-        <div className="w-10 h-[768px] flex flex-col
-            border rounded overflow-hidden">
+        <div className="w-10 flex flex-col shrink-0
+            border rounded overflow-hidden" style={{ height }}>
             <div
                 className={`${topColor} flex items-start
                     justify-center ${topTextColor}

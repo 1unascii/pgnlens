@@ -3,8 +3,11 @@ import { useParams } from 'react-router-dom'
 import { Chess } from 'chess.js'
 import { Chessboard } from 'react-chessboard'
 import PlayerBar from '../components/gameview/PlayerBar'
+import PieceSetMenu from '../components/shared/PieceSetMenu'
+import { useBoardSize } from '../components/shared/useBoardSize'
 import playSound from '../utils/playSound'
-import { boardPieces, getCapturedPieces } from '../utils/chessHelpers'
+import { getCapturedPieces, materialAdvantage } from '../utils/chessHelpers'
+import { usePieceSet } from '../utils/usePieceSet'
 
 // Piece values for material score
 const PIECE_VALUES: Record<string, number> = {
@@ -47,6 +50,8 @@ function ClockDisplay({ time, isActive, status, isDaily }: {
 }
 
 function LiveGameView() {
+    const pieceSet = usePieceSet()
+    const boardPx = useBoardSize(768, { sidePanel: 270 })   // smaller on phones; no eval in a live game
     const { gameId } = useParams()
     const [chess] = useState(new Chess())
     const [fen, setFen] = useState(chess.fen())
@@ -300,6 +305,8 @@ function LiveGameView() {
     const bottomPlayer = myColor === 'white' ? white : (black || 'waiting...')
     const topCaptured = myColor === 'white' ? whiteCaptured : blackCaptured
     const bottomCaptured = myColor === 'white' ? blackCaptured : whiteCaptured
+    // Your material lead in points (negative when the opponent is ahead)
+    const myLead = materialAdvantage(fen) * (myColor === 'white' ? 1 : -1)
     const bottomAdvantage = myColor === 'white' ? materialScore : -materialScore
 
     // Clock display values based on board orientation
@@ -321,13 +328,14 @@ function LiveGameView() {
     }
 
     return (
-        <div className="max-w-4xl mx-auto p-4">
-            <div className="flex gap-4">
+        <div className="max-w-6xl mx-auto p-2 sm:p-4">
+            {/* Side panel beside the board on wide screens, under it on phones */}
+            <div className="flex flex-col lg:flex-row gap-4">
                 <div>
                     {/* Top player bar + clock */}
                     <div className="flex items-center justify-between">
                         <div className="flex items-center gap-2">
-                            <PlayerBar name={topPlayer} elo={null} capturedPieces={topCaptured} />
+                            <PlayerBar name={topPlayer} elo={null} capturedPieces={topCaptured} advantage={-myLead} />
                             {bottomAdvantage < 0 && (
                                 <span className="text-xs text-gray-400">+{Math.abs(bottomAdvantage)}</span>
                             )}
@@ -336,12 +344,12 @@ function LiveGameView() {
                     </div>
 
                     {/* Board */}
-                    <div className="w-[768px]">
+                    <div style={{ width: boardPx }}>
                         <Chessboard options={{
                             position: fen,
                             onPieceDrop: onDrop,
                             boardOrientation: myColor,
-                            pieces: boardPieces,
+                            pieces: pieceSet,
                             darkSquareStyle: { backgroundColor: '#999' },
                             lightSquareStyle: { backgroundColor: '#ddd' },
                             squareStyles: activeCheckSquare ? {
@@ -357,7 +365,8 @@ function LiveGameView() {
                     {/* Bottom player bar + clock */}
                     <div className="flex items-center justify-between">
                         <div className="flex items-center gap-2">
-                            <PlayerBar name={bottomPlayer} elo={null} capturedPieces={bottomCaptured} />
+                            <PlayerBar name={bottomPlayer} elo={null} capturedPieces={bottomCaptured} advantage={myLead} />
+                            <PieceSetMenu className="mr-3" />
                             {bottomAdvantage > 0 && (
                                 <span className="text-xs text-gray-400">+{bottomAdvantage}</span>
                             )}
@@ -367,7 +376,7 @@ function LiveGameView() {
                 </div>
 
                 {/* Right panel */}
-                <div className="flex-shrink-0 flex flex-col gap-2 bg-gray-900 text-white rounded-lg p-4" style={{ width: 250 }}>
+                <div className="flex-shrink-0 flex flex-col gap-2 bg-gray-900 text-white rounded-lg p-4 w-full lg:w-[250px]">
                     <p className="text-sm text-gray-500">
                         Status: {status}
                     </p>

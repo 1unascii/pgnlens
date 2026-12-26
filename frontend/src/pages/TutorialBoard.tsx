@@ -3,8 +3,14 @@ import { useParams, useNavigate, useSearchParams } from 'react-router-dom'
 import { Chess } from 'chess.js'
 import { Chessboard } from 'react-chessboard'
 import playSound from '../utils/playSound'
-import { boardPieces } from '../utils/chessHelpers'
+import { usePieceSet } from '../utils/usePieceSet'
 import CheckmateOverlay from '../components/shared/CheckmateOverlay'
+import PlayPositionButton from '../components/shared/PlayPositionButton'
+import PieceSetMenu from '../components/shared/PieceSetMenu'
+import EvalBar from '../components/gameview/EvalBar'
+import { graphMoves, useEvalBarSetting, useLiveEval } from '../components/openingview/useLiveEval'
+import EvalGraph from '../components/gameview/EvalGraph'
+import { useBoardSize } from '../components/shared/useBoardSize'
 import {
     loadCourses, dueLines, lineKey, isLearnerMove, recordLearned, recordPractice, daysUntil, nextToTrain, soonestDue,
 } from '../utils/tutorialProgress'
@@ -15,12 +21,26 @@ interface Item { course: TutorialCourse, line: TutorialLine }
 
 const OPPONENT_DELAY_MS = 600
 const HINT_AFTER_MISSES = 2
-const BOARD_PX = 600
+const BOARD_PX = 600            // the most it grows to; smaller on phones (useBoardSize)
 
 const modeFrom = (value: string | null): Mode => (value === 'practice' ? 'practice' : 'learn')
 
 // SAN without check and mate marks, so "Bb5+" and "Bb5" compare equal
 const bare = (san: string) => san.replace(/[+#]/g, '')
+
+// The position after the first `ply` moves of a line, where the last one went, and a king in check
+function positionAt(moves: TutorialLine['moves'], ply: number) {
+    const chess = new Chess()
+    let last: { from: string, to: string } | null = null
+    for (const [san] of moves.slice(0, ply)) {
+        const m = chess.move(san)
+        last = { from: m.from, to: m.to }
+    }
+    const king = chess.isCheck()
+        ? chess.board().flat().find(sq => sq && sq.type === 'k' && sq.color === chess.turn())?.square ?? null
+        : null
+    return { fen: chess.fen(), lastMove: last, checkSquare: king, mate: chess.isCheckmate() }
+}
 
 function soundFor(san: string, captured: boolean, check: boolean) {
     playSound(san.startsWith('O-O') ? 'Castle' : captured ? 'Capture' : 'Move', check)
@@ -159,6 +179,7 @@ interface LineRunProps {
 
 // One run through a line, from the first move to the last
 function LineRun({ item, mode, fixedMode, onMode, onAgain, next }: LineRunProps) {
+    const pieceSet = usePieceSet()
     const moves = item.line.moves
     const side = item.course.side
     const [ply, setPly] = useState(0)                     // how many moves of the line have been played
@@ -166,24 +187,44 @@ function LineRun({ item, mode, fixedMode, onMode, onAgain, next }: LineRunProps)
     const [missesHere, setMissesHere] = useState(0)       // wrong tries on the current move
     const [wrongSquare, setWrongSquare] = useState<string | null>(null)
     const [nextReviewDays, setNextReviewDays] = useState<number | null>(null)
+    // Looking back through the moves played: how many of them the board shows (null = the live position)
+    const [view, setView] = useState<number | null>(null)
     const logRef = useRef<HTMLDivElement>(null)
 
-    // The position after the moves played so far, where the last one went, and a king in check
-    const { fen, lastMove, checkSquare, mate } = useMemo(() => {
-        const chess = new Chess()
-        let last: { from: string, to: string } | null = null
-        for (const [san] of moves.slice(0, ply)) {
-            const m = chess.move(san)
-            last = { from: m.from, to: m.to }
-        }
-        const king = chess.isCheck()
-            ? chess.board().flat().find(sq => sq && sq.type === 'k' && sq.color === chess.turn())?.square ?? null
-            : null
-        return { fen: chess.fen(), lastMove: last, checkSquare: king, mate: chess.isCheckmate() }
-    }, [moves, ply])
+    // The live position (where the line has got to) and the one on the board, which differ while looking back
+    const live = useMemo(() => positionAt(moves, ply), [moves, ply])
+    const viewing = view !== null && view < ply
+    const shown = useMemo(() => (viewing ? positionAt(moves, view) : live), [moves, view, viewing, live])
+    // Optional eval bar, for the position on the board (also when you've stepped back)
+    const [showEval, toggleEval] = useEvalBarSetting('tutorialEvalBar')
+    const { centipawns: liveEval, evalOf } = useLiveEval(shown.fen, showEval)
+    const boardPx = useBoardSize(BOARD_PX, { evalBar: showEval, sidePanel: 340 })
+    // The positions after each move played (positions[0] is the start), for the eval graph
+    const positions = useMemo(() => Array.from({ length: ply + 1 }, (_, i) => positionAt(moves, i).fen), [moves, ply])
+    const fen = live.fen
+    const { lastMove, checkSquare, mate } = shown
 
     const done = ply >= moves.length
-    const yourTurn = !done && isLearnerMove(ply, side)
+    const yourTurn = !done && !viewing && isLearnerMove(ply, side)
+
+    // Step through the moves played; going forward stops at the live position
+    function goTo(n: number) {
+        const clamped = Math.max(0, Math.min(n, ply))
+        setView(clamped >= ply ? null : clamped)
+    }
+    const shownPly = viewing ? view : ply
+
+    useEffect(() => {
+        function onKey(e: KeyboardEvent) {
+            if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return
+            if (e.key === 'ArrowLeft') { e.preventDefault(); goTo(shownPly - 1) }
+            else if (e.key === 'ArrowRight') { e.preventDefault(); goTo(shownPly + 1) }
+            else if (e.key === 'Home') { e.preventDefault(); goTo(0) }
+            else if (e.key === 'End') { e.preventDefault(); goTo(ply) }
+        }
+        window.addEventListener('keydown', onKey)
+        return () => window.removeEventListener('keydown', onKey)
+    })
     const expected = done ? undefined : moves[ply][0]
 
     // The line's last move played: record the run (learned, or practised with this many mistakes)
@@ -193,9 +234,9 @@ function LineRun({ item, mode, fixedMode, onMode, onAgain, next }: LineRunProps)
         else setNextReviewDays(daysUntil(recordPractice(key, totalMistakes).due))
     }
 
-    // The opponent's moves play themselves
+    // The opponent's moves play themselves (waiting while you look back)
     useEffect(() => {
-        if (done || yourTurn || !expected) return
+        if (done || viewing || isLearnerMove(ply, side) || !expected) return
         const timer = setTimeout(() => {
             const chess = new Chess(fen)
             const m = chess.move(expected)
@@ -206,10 +247,14 @@ function LineRun({ item, mode, fixedMode, onMode, onAgain, next }: LineRunProps)
         return () => clearTimeout(timer)
     })
 
-    // Keep the newest note in view
+    // Keep the newest note in view (or the one being looked at)
     useEffect(() => {
-        logRef.current?.scrollTo({ top: logRef.current.scrollHeight, behavior: 'smooth' })
-    }, [ply])
+        const log = logRef.current
+        if (!log) return
+        const current = viewing ? log.querySelector<HTMLElement>(`[data-ply="${view - 1}"]`) : null
+        if (current) current.scrollIntoView({ block: 'nearest', behavior: 'smooth' })
+        else log.scrollTo({ top: log.scrollHeight, behavior: 'smooth' })
+    }, [ply, view, viewing])
 
     function onDrop({ sourceSquare, targetSquare }: { sourceSquare: string, targetSquare: string | null }): boolean {
         if (!targetSquare || !yourTurn || !expected) return false
@@ -242,6 +287,7 @@ function LineRun({ item, mode, fixedMode, onMode, onAgain, next }: LineRunProps)
         arrow = { from: m.from, to: m.to }
     }
     const nextNote = yourTurn && mode === 'learn' ? moves[ply][1] : ''
+    const navButton = 'border rounded px-3 py-1 font-mono disabled:opacity-40 enabled:hover:bg-gray-100 dark:enabled:hover:bg-gray-700'
 
     // Moves played so far, with their notes
     const played = moves.slice(0, ply).map(([san, note], i) => ({
@@ -252,21 +298,25 @@ function LineRun({ item, mode, fixedMode, onMode, onAgain, next }: LineRunProps)
     const primary = `${button} bg-blue-500 text-white border-blue-500`
 
     return (
-        // items-start: the board keeps its own height when the panel beside it grows
-        <div className="flex gap-4 items-start">
+        // items-start: the board keeps its own height when the panel beside it grows.
+        // The panel is beside the board on wide screens, under it on phones.
+        <div className="flex flex-col lg:flex-row gap-4 items-start">
             {/* Screen flash on checkmate (as in the opening trainer) */}
-            {mate && (
+            {mate && !viewing && (
                 <div className="fixed inset-0 bg-red-500/40 z-50 pointer-events-none"
                      style={{ animation: 'checkmateFlash 2s ease-out forwards' }} />
             )}
 
-            <div style={{ width: BOARD_PX, height: BOARD_PX }} className="shrink-0 relative">
+            <div className="shrink-0">
+            <div className="flex gap-2">
+            {showEval && <EvalBar centipawns={liveEval} orientation={side} height={boardPx} />}
+            <div style={{ width: boardPx, height: boardPx }} className="shrink-0 relative">
                 <Chessboard options={{
-                    position: fen,
+                    position: shown.fen,
                     onPieceDrop: onDrop,
                     boardOrientation: side,
                     allowDragging: yourTurn,
-                    pieces: boardPieces,
+                    pieces: pieceSet,
                     darkSquareStyle: { backgroundColor: '#999' },
                     lightSquareStyle: { backgroundColor: '#ddd' },
                     squareStyles: {
@@ -284,7 +334,9 @@ function LineRun({ item, mode, fixedMode, onMode, onAgain, next }: LineRunProps)
                     },
                     arrows: arrow ? [{ startSquare: arrow.from, endSquare: arrow.to, color: 'rgba(34, 197, 94, 0.8)' }] : [],
                 }} />
-                {mate && checkSquare && <CheckmateOverlay square={checkSquare} orientation={side} boardPx={BOARD_PX} />}
+                {mate && !viewing && checkSquare && <CheckmateOverlay square={checkSquare} orientation={side} boardPx={boardPx} />}
+            </div>
+            </div>
             </div>
 
             <div className="flex-1 flex flex-col gap-3 min-w-0">
@@ -302,7 +354,16 @@ function LineRun({ item, mode, fixedMode, onMode, onAgain, next }: LineRunProps)
 
                 {/* What to do now */}
                 <div className="border rounded p-3 min-h-24">
-                    {done ? (
+                    {viewing ? (
+                        <>
+                            <p className="font-semibold mb-1">
+                                {view === 0 ? 'Looking at the starting position' : `Looking back at ${played[view - 1].label}`}
+                            </p>
+                            <p className="text-sm text-gray-500">
+                                Use ▶ or → to step forward, or ⏭ to go back to {done ? 'the end of the line' : 'where you are'}.
+                            </p>
+                        </>
+                    ) : done ? (
                         <>
                             <p className="font-semibold mb-1">Line complete</p>
                             {mode === 'learn' ? (
@@ -336,16 +397,52 @@ function LineRun({ item, mode, fixedMode, onMode, onAgain, next }: LineRunProps)
                     )}
                 </div>
 
+                {/* Step back and forward through the moves played (← → keys too) */}
+                <div className="flex flex-wrap items-center gap-2">
+                    <button onClick={() => goTo(0)} disabled={shownPly === 0} className={navButton} title="First move (Home)">⏮</button>
+                    <button onClick={() => goTo(shownPly - 1)} disabled={shownPly === 0} className={navButton} title="Back (←)">◀</button>
+                    <button onClick={() => goTo(shownPly + 1)} disabled={!viewing} className={navButton} title="Forward (→)">▶</button>
+                    <button onClick={() => goTo(ply)} disabled={!viewing} className={navButton} title="Back to where you are (End)">⏭</button>
+                    <label className="text-sm flex items-center gap-2 cursor-pointer ml-2">
+                        <input type="checkbox" checked={showEval} onChange={toggleEval} />
+                        Show eval bar and graph
+                    </label>
+                    <PieceSetMenu className="ml-2" />
+                    {/* Play on from the position on the board, as your side */}
+                    <PlayPositionButton
+                        from={{
+                            moves: moves.slice(0, shownPly).map(([san]) => san),
+                            fen: shown.fen,
+                            side,
+                            title: `${item.course.name}: ${item.line.name}${shownPly > 0 ? `, after ${played[shownPly - 1].label}` : ''}`,
+                        }}
+                        className="ml-auto"
+                    />
+                </div>
+
                 {/* The line so far, with the notes */}
-                <div ref={logRef} className="border rounded p-3 overflow-y-auto" style={{ maxHeight: BOARD_PX - 200 }}>
+                <div ref={logRef} className="border rounded p-3 overflow-y-auto" style={{ maxHeight: Math.max(240, boardPx - 200) }}>
                     {played.length === 0 && <p className="text-sm text-gray-500">The moves and notes appear here.</p>}
                     {played.map((m, i) => (
-                        <div key={i} className="mb-2">
+                        <div
+                            key={i}
+                            data-ply={i}
+                            onClick={() => goTo(i + 1)}
+                            className={`mb-2 rounded px-1 cursor-pointer hover:bg-gray-100 dark:hover:bg-gray-700 ${
+                                i === shownPly - 1 ? 'bg-yellow-100 dark:bg-yellow-900/40' : ''}`}
+                        >
                             <span className={`font-mono text-sm font-semibold ${m.yours ? 'text-blue-600 dark:text-blue-400' : ''}`}>{m.label}</span>
                             {m.note && <p className="text-sm">{m.note}</p>}
                         </div>
                     ))}
                 </div>
+
+                {/* The eval through the line (with the eval bar on); click it to step to a move */}
+                {showEval && (
+                    <div className="rounded overflow-hidden">
+                        <EvalGraph moves={graphMoves(positions, evalOf)} currentMoveIndex={shownPly} orientation={side} onMoveClick={goTo} />
+                    </div>
+                )}
 
                 {mode === 'practice' && !done && <p className="text-xs text-gray-500">Mistakes this run: {mistakes}</p>}
             </div>

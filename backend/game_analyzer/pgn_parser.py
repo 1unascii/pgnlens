@@ -109,10 +109,29 @@ def parse_pgn(pgn_file):
         game.opening_line = opening["opening_line"]
         game.opening_family = opening["opening_family"]
         game.fen_matches_array = [match["name"] for match in fen_matches]
+        if not fen_matches:
+            # No named opening reached: say why rather than leaving it blank ("Unknown" in reports)
+            label = no_opening_label(pgn_game, board)
+            game.opening_line = game.opening_line or label
+            game.opening_family = game.opening_family or label
+            game.opening_category = game.opening_category or label
         game.save()
         games.append(game)
         
     return games         
+
+NO_MOVES = "No moves played"
+CUSTOM_START = "Custom starting position"
+UNNAMED = "Unnamed opening"
+
+def no_opening_label(pgn_game, board):
+    """Why a game has no named opening: no moves at all (e.g. a draw agreed before
+    the first move), a game set up from another position, or moves no ECO line names."""
+    if not board.move_stack:
+        return NO_MOVES
+    if pgn_game.board().fen() != chess.STARTING_FEN:
+        return CUSTOM_START
+    return UNNAMED
 
 def get_fen_matches(board):
     """
@@ -129,7 +148,8 @@ def get_fen_matches(board):
         ]
     """
     fen_matches = []
-    replay_board = chess.Board()
+    # From the game's own starting position (a set-up game doesn't start from the usual one)
+    replay_board = board.root()
     for move in board.move_stack:
         replay_board.push(move)
         fen = replay_board.fen()

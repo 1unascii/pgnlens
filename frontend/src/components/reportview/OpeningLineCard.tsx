@@ -32,7 +32,7 @@ import GameCard from './GameCard'
                   </div>
               </div>
               {isExpanded && gameCards && (
-                  <div className="mt-2 space-y-2">
+                  <div className={`mt-2 flex flex-wrap gap-3 ${gameCardVariant === 'childOfChild' ? 'ml-8' : 'ml-4'}`}>
                       {gameCards
                           .filter(game => game.opening_line === name)
                           .map(game => (

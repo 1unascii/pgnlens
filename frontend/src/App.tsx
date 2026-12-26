@@ -41,6 +41,7 @@ function App() {
                     <Route path="/play" element={<GameLobby />} />
                     <Route path="/practice" element={<OpeningIndex />} />
                     <Route path="/practice/board/:family/:line" element={<OpeningView />} />
+                    <Route path="/practice/position" element={<OpeningView />} />
                     <Route path="/openings/network" element={<OpeningNetwork />} />
                     <Route path="/tutorials" element={<TutorialIndex />} />
                     <Route path="/tutorials/review" element={<TutorialBoard />} />

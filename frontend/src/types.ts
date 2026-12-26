@@ -72,4 +72,5 @@ export interface GameCardData {
     termination: string
     opening_line: string
     opening_family: string
+    preview?: { fen: string, move: string }   // one move past the named opening, e.g. "6. Bg5"
 }

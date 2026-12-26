@@ -4,7 +4,7 @@ interface EvalGraphProps {
     moves: { white_eval: number | null, black_eval: number | null, white_move: string, black_move: string }[]
     currentMoveIndex: number
     orientation: 'white' | 'black'
-    onMoveClick: (halfMove: number) => void
+    onMoveClick?: (halfMove: number) => void     // without it the graph is just to look at
 }
 
 // Convert centipawns to a Y position (0-100). 50 = equal.
@@ -54,11 +54,11 @@ function EvalGraph({ moves, currentMoveIndex, orientation, onMoveClick }: EvalGr
         const rect = event.currentTarget.getBoundingClientRect()
         const ratio = (event.clientX - rect.left) / rect.width
         const targetMove = Math.round(ratio * totalHalfMoves)
-        onMoveClick(Math.max(0, Math.min(totalHalfMoves, targetMove)))
+        onMoveClick?.(Math.max(0, Math.min(totalHalfMoves, targetMove)))
     }
 
     return (
-        <svg viewBox={`0 0 ${width} ${height}`} className="w-full h-20 cursor-pointer" onClick={handleClick}>
+        <svg viewBox={`0 0 ${width} ${height}`} className={`w-full h-20 ${onMoveClick ? 'cursor-pointer' : ''}`} onClick={handleClick}>
             <rect width={width} height={height} fill="#1f2937" />                           {/* background (black's area) */}
             <path d={whiteFill} fill="white" />                                             {/* white's area (above eval line) */}
             <line x1="0" y1={height/2} x2={width} y2={height/2} stroke="#4b5563" strokeWidth="0.5" /> {/* centerline (equal) */}

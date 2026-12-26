@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { Chessboard } from 'react-chessboard'
-import { boardPieces } from '../utils/chessHelpers'
+import { usePieceSet } from '../utils/usePieceSet'
 import { loadCourses, loadProgress, statusOf, lineKey, dueLines, finalFen } from '../utils/tutorialProgress'
 import type { TutorialCourse } from '../utils/tutorialProgress'
 import { recommend } from '../utils/tutorialRecommend'
@@ -12,6 +12,7 @@ const STATUS_NOTE = { new: 'not learned yet', due: 'due for review', learning: '
 
 // Opening tutorials: one card per course, with how many lines are learned and due
 function TutorialIndex() {
+    const pieceSet = usePieceSet()
     const navigate = useNavigate()
     const [courses, setCourses] = useState<TutorialCourse[]>([])
     const [error, setError] = useState(false)
@@ -111,7 +112,7 @@ function TutorialIndex() {
                             <div className="w-58 h-58 mb-2">
                                 <Chessboard options={{
                                     position: finalFen(course.lines[0]),
-                                    pieces: boardPieces,
+                                    pieces: pieceSet,
                                     darkSquareStyle: { backgroundColor: '#999' },
                                     lightSquareStyle: { backgroundColor: '#ddd' },
                                     boardOrientation: course.side,

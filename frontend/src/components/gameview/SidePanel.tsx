@@ -22,6 +22,7 @@ interface SidePanelProps {
     openingFamily: string          // e.g. "Sicilian Defense"
     openingMatch: string | null    // current ECO opening name or null
     orientation: 'white' | 'black' // board orientation — flips the eval graph
+    topMoves?: React.ReactNode     // Stockfish's best moves in the position on the board
     onMoveClick: (halfMove: number) => void
     onStart: () => void
     onBack: () => void
@@ -31,7 +32,7 @@ interface SidePanelProps {
 
 // Right-side panel showing move classification, move list, opening info, game result, and nav buttons.
 function SidePanel({ classification, currentEval, moves, currentMoveIndex, totalHalfMoves,
-    result, termination, openingFamily, openingMatch, orientation, onMoveClick,
+    result, termination, openingFamily, openingMatch, orientation, topMoves, onMoveClick,
     onStart, onBack, onForward, onEnd }: SidePanelProps) {
 
     // Format eval as +1.20 or -0.50
@@ -45,7 +46,7 @@ function SidePanel({ classification, currentEval, moves, currentMoveIndex, total
         : openingMatch || openingFamily || 'Unknown opening'
 
     return (
-        <div className="w-[350px] flex flex-col gap-2 bg-gray-900 text-white rounded-lg p-4">
+        <div className="w-full lg:w-[350px] flex flex-col gap-2 bg-gray-900 text-white rounded-lg p-4">
             {/* Game info — result, opening family, opening line at top */}
             <div className="text-sm border-b border-gray-700 pb-2">
                 <p className="font-semibold">{result} — {termination}</p>
@@ -66,6 +67,8 @@ function SidePanel({ classification, currentEval, moves, currentMoveIndex, total
                     <span className="text-gray-500">Analyzing...</span>
                 )}
             </div>
+
+            {topMoves}
 
             {/* Move counter */}
             <div className="text-sm text-gray-400">Move {currentMoveIndex} / {totalHalfMoves}</div>

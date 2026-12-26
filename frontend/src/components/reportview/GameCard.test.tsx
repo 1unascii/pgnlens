@@ -68,4 +68,33 @@ describe('GameCard', () => {
         const link = screen.getByRole('link')
         expect(link).toHaveAttribute('href', '/games/1?color=black')
     })
+
+    it('shows a thumbnail one move past the opening, from the player\'s side', () => {
+        const fen = 'r1bqk2r/1pppbppp/p1n2n2/4p3/B3P3/5N1P/PPPP1PP1/RNBQ1RK1 b kq - 0 6'
+        render(
+            <MemoryRouter>
+                <GameCard game={{ ...sampleGame, preview: { fen, move: '6. h3' } }} playerName="Opponent" />
+            </MemoryRouter>
+        )
+        expect(screen.getByText('after 6. h3')).toBeInTheDocument()
+        // Playing Black: the board is turned round, so White's king (g1) is near the top-left
+        const squares = screen.getByTestId('mini-board').children
+        expect(squares[1].querySelector('img')).toHaveAttribute('alt', 'wK')
+    })
+
+    it('has a green border for a win and red for a loss', () => {
+        const { rerender } = render(
+            <MemoryRouter>
+                <GameCard game={sampleGame} playerName="TestPlayer" />
+            </MemoryRouter>
+        )
+        expect(screen.getByRole('link').firstElementChild).toHaveClass('border-green-500')
+        rerender(
+            <MemoryRouter>
+                <GameCard game={sampleGame} playerName="Opponent" />
+            </MemoryRouter>
+        )
+        expect(screen.getByRole('link').firstElementChild).toHaveClass('border-red-500')
+    })
 })
+

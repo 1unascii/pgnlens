@@ -25,4 +25,16 @@ describe('PlayerBar', () => {
         expect(screen.getByAltText('wP')).toHaveAttribute('src', '/piece/damask/wP.svg')
         expect(screen.getByAltText('bN')).toHaveAttribute('src', '/piece/damask/bN.svg')
     })
+
+    it('shows the material lead when ahead', () => {
+        render(<PlayerBar name="Magnus" elo={null} capturedPieces={['p', 'p']} advantage={2} />)
+        expect(screen.getByText('+2')).toHaveAttribute('title', 'Up 2 points of material')
+    })
+
+    it('shows no lead when level or behind', () => {
+        const { rerender } = render(<PlayerBar name="Magnus" elo={null} capturedPieces={[]} advantage={0} />)
+        expect(screen.queryByText(/^\+/)).not.toBeInTheDocument()
+        rerender(<PlayerBar name="Magnus" elo={null} capturedPieces={[]} advantage={-3} />)
+        expect(screen.queryByText(/^\+/)).not.toBeInTheDocument()
+    })
 })

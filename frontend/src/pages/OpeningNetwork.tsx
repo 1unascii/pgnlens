@@ -1,5 +1,6 @@
 import { useState, useEffect, useLayoutEffect, useRef, useCallback } from 'react'
 import MiniBoard from '../components/openingnetwork/MiniBoard'
+import PlayPositionButton from '../components/shared/PlayPositionButton'
 import {
     buildNeighbors,
     filterByOutcome,
@@ -270,6 +271,15 @@ function OpeningNetwork() {
                             {parentData && (
                                 <div className="text-xs text-gray-500 dark:text-gray-400 mb-2">
                                     Relatives of <span className="font-semibold">{parentData.node.label}</span>
+                                    {' '}·{' '}
+                                    <PlayPositionButton
+                                        from={{
+                                            moves: parentData.node.moves ? parentData.node.moves.split(/\s+/) : [],
+                                            fen: parentData.node.fen,
+                                            title: parentData.node.label,
+                                        }}
+                                        className="ml-1 align-middle"
+                                    />
                                     {parentData.themes.length > 0 && (
                                         <span>
                                             {' '}· families:{' '}

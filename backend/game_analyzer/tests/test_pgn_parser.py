@@ -244,3 +244,28 @@ def test_fen_matches_array_grows():
     assert isinstance(fen_matches, list)
     assert len(fen_matches) >= 2
     assert fen_matches[-1]["name"] == result["opening_line"]
+
+
+# Games that reach no named opening get a label saying why, not a blank ("Unknown")
+import io
+import pytest
+from game_analyzer.pgn_parser import parse_pgn, NO_MOVES, CUSTOM_START
+
+HEADERS = ('[Event "Live Chess"]\n[Site "Chess.com"]\n[Date "2026.11.27"]\n[Round "-"]\n'
+           '[White "Alice"]\n[Black "Bob"]\n[Result "1/2-1/2"]\n[WhiteElo "1500"]\n[BlackElo "1500"]\n'
+           '[TimeControl "900+10"]\n[Termination "Game drawn by agreement"]\n')
+
+
+@pytest.mark.django_db
+def test_no_moves_played():
+    game = parse_pgn(io.BytesIO((HEADERS + '\n1/2-1/2\n').encode()))[0]
+    assert game.opening_family == NO_MOVES
+    assert game.opening_line == NO_MOVES
+    assert game.opening_category == NO_MOVES
+
+
+@pytest.mark.django_db
+def test_custom_starting_position():
+    pgn = (HEADERS + '[SetUp "1"]\n[FEN "4k3/8/8/8/8/8/4P3/4K3 w - - 0 1"]\n\n1. e4 Kd7 1/2-1/2\n')
+    game = parse_pgn(io.BytesIO(pgn.encode()))[0]
+    assert game.opening_family == CUSTOM_START

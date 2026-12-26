@@ -1,12 +1,33 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest'
-import { render, screen } from '@testing-library/react'
+import { render, screen, fireEvent, waitFor } from '@testing-library/react'
+import { Chess } from 'chess.js'
 import { MemoryRouter, Route, Routes } from 'react-router-dom'
 import GameView from './GameView'
+import { cachedEval, clearEvalCache } from '../utils/evalCache'
 
 // Mock chessboard since it needs canvas/WebGL
 vi.mock('react-chessboard', () => ({
-    Chessboard: () => <div data-testid="chessboard">Chessboard</div>,
+    Chessboard: ({ options }: { options: { position: string } }) => <div data-testid="chessboard">{options.position}</div>,
 }))
+
+// A Stockfish that answers every search with three legal moves (e4, d4, Nf3 when it can),
+// scored +0.40, +0.30, +0.20 for the side to move
+class FakeStockfish {
+    onmessage: ((event: { data: string }) => void) | null = null
+    fen = new Chess().fen()
+    postMessage(command: string) {
+        if (command.startsWith('position fen ')) this.fen = command.slice('position fen '.length)
+        if (!command.startsWith('go')) return
+        const chess = new Chess(this.fen)
+        const legal = chess.moves({ verbose: true }).map(m => m.from + m.to + (m.promotion ?? ''))
+        const picks = [...['e2e4', 'd2d4', 'g1f3'].filter(m => legal.includes(m)), ...legal].slice(0, 3)
+        setTimeout(() => {
+            picks.forEach((uci, i) => this.onmessage?.({ data: `info depth 16 multipv ${i + 1} score cp ${40 - 10 * i} nodes 1 pv ${uci}` }))
+            this.onmessage?.({ data: `bestmove ${picks[0]}` })
+        }, 0)
+    }
+    terminate() {}
+}
 
 const mockGame = {
     id: 1,
@@ -44,6 +65,8 @@ const mockGame = {
 
 beforeEach(() => {
     vi.restoreAllMocks()
+    vi.stubGlobal('Worker', FakeStockfish)
+    clearEvalCache()
     // Mock fetch to return game data and eco.json
     // eco.json needs at least one entry so the FEN computation loop runs
     const mockEco: Record<string, { eco: string, name: string }> = {
@@ -66,9 +89,7 @@ beforeEach(() => {
         })
     })
     // Mock Audio
-    global.Audio = vi.fn().mockImplementation(() => ({
-        play: vi.fn().mockResolvedValue(undefined),
-    }))
+    vi.stubGlobal('Audio', class { play() { return Promise.resolve() } })
 })
 
 function renderGameView() {
@@ -104,5 +125,41 @@ describe('GameView', () => {
     it('renders the result and termination', async () => {
         renderGameView()
         expect(await screen.findByText(/1-0 — TestPlayer won by checkmate/)).toBeInTheDocument()
+    })
+
+    it("shows Stockfish's top three moves with their pieces", async () => {
+        renderGameView()
+        const best = await screen.findByTitle('Play e4')
+        expect(best.querySelector('img')).toHaveAttribute('alt', 'wP')
+        expect(screen.getByTitle('Play d4')).toBeInTheDocument()
+        expect(screen.getByTitle('Play Nf3').querySelector('img')).toHaveAttribute('alt', 'wN')
+        expect(screen.getByText('+0.40')).toBeInTheDocument()
+    })
+
+    it("playing the game's own next move just steps forward", async () => {
+        renderGameView()
+        fireEvent.click(await screen.findByTitle('Play e4'))
+        expect(await screen.findByText('Move 1 / 2')).toBeInTheDocument()
+        expect(screen.queryByText(/Exploring from/)).not.toBeInTheDocument()
+    })
+
+    it('playing another move explores it, and Back to game returns', async () => {
+        renderGameView()
+        fireEvent.click(await screen.findByTitle('Play d4'))
+        expect(await screen.findByText('Exploring from the start: 1. d4')).toBeInTheDocument()
+        expect(screen.getByTestId('chessboard').textContent).toBe('rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq - 0 1')
+        // keep exploring from there: Black's top move (the fake engine's first legal move)
+        fireEvent.click(await screen.findByTitle('Play Nc6'))
+        expect(await screen.findByText('Exploring from the start: 1. d4 Nc6')).toBeInTheDocument()
+        fireEvent.click(screen.getByText('↩ Back to game'))
+        expect(screen.getByTestId('chessboard').textContent).toBe(new Chess().fen())
+        expect(screen.queryByText(/Exploring from/)).not.toBeInTheDocument()
+    })
+
+    it("puts the game's evals in the eval cache for other boards", async () => {
+        renderGameView()
+        await screen.findByTestId('chessboard')
+        const afterE4 = 'rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - 0 1'
+        await waitFor(() => expect(cachedEval(afterE4)).toEqual({ cp: 30, depth: 22 }))
     })
 })

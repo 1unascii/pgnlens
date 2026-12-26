@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react'
 import authHeaders from '../utils/authHeaders'
+import PieceSetPicker from '../components/profile/PieceSetPicker'
 
 function Profile() {
     const [user, setUser] = useState<{ username: string, email: string } | null>(null)
@@ -15,9 +16,10 @@ function Profile() {
     if (!user) return <div>Loading...</div>
 
     return (
-        <div className="max-w-md mx-auto p-4">
+        <div className="max-w-3xl mx-auto p-4">
             <p><strong>Username:</strong> {user.username}</p>
             <p><strong>Email:</strong> {user.email}</p>
+            <PieceSetPicker />
         </div>
     )
 }

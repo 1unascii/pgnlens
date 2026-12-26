@@ -316,7 +316,7 @@ function ReportView() {
                                     <OpeningLineCard name={name} stats={stats} />
                                 </div>
                                 {expandedLine === name && (
-                                    <div className="mt-2 space-y-2">
+                                    <div className="mt-2 ml-4 flex flex-wrap gap-3">
                                         {filteredGameCards
                                             .filter(game => game.opening_line === name)
                                             .map(game => (

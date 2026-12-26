@@ -1,6 +1,6 @@
 # PGN Lens
 
-A chess analysis and practice tool. Upload PGN files to analyze your opening repertoire, practice openings against book moves and Stockfish, review games with move-by-move evaluation, and play live games against friends.
+A chess analysis and practice tool. Fetch your games by Chess.com username (or upload PGN files) to analyze your opening repertoire, practice openings against book moves and Stockfish (from any position: a game, a tutorial or the opening network), review games with move-by-move evaluation, and play live games against friends.
 
 Live site: https://pgnlens.com
 
@@ -97,12 +97,14 @@ Open http://localhost:5173
 |--------|-----|-------------|
 | GET | /api/games/ | List games |
 | GET | /api/games/?report=ID | Games for a report |
+| GET | /api/games/?report=ID&opening=1 | A report's games, first 40 moves only (for tutorial recommendations) |
 | GET | /api/games/ID/ | Game detail with moves |
 | GET | /api/reports/ | List reports (auth required) |
-| POST | /api/reports/ | Upload PGN + create report |
+| POST | /api/reports/ | Create a report: upload a PGN (`file`, `player_name`) or fetch from Chess.com (`chesscom_username`, `max_games`, `time_classes`) |
 | DELETE | /api/reports/ID/ | Delete a report |
 | GET | /api/games/ID/analyze/ | Run Stockfish analysis |
 | GET | /api/lichess-explorer/ | Lichess opening book proxy |
+| GET | /api/chesscom-rating/?username=X | A Chess.com player's current ratings (sets the practice engine's strength) |
 | POST | /api/auth/login/ | Login |
 | POST | /api/auth/registration/ | Register |
 | POST | /api/auth/verify-email/ | Verify email |

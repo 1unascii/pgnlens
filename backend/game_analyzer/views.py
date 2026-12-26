@@ -9,6 +9,8 @@ import requests
 from .models import Game, Report, ReportGame, LiveGame
 from .serializers import GameSerializer, GameCardSerializer, GameOpeningSerializer, ReportSerializer, PGNUploadSerializer
 from .pgn_parser import parse_pgn
+from .chesscom import fetch_games as fetch_chesscom_games, fetch_ratings as fetch_chesscom_ratings, ChessComError
+import io
 from .stockfish_analyzer import analyze_all_moves
 from .opening_network import get_network as get_opening_network
 from django.db import transaction
@@ -147,8 +149,28 @@ class ReportViewSet(viewsets.ModelViewSet):
         # Override create to handle PGN file upload instead of normal JSON create.
         # Wrapped in a transaction so if validation fails, all games are rolled back
         # automatically — no orphan games left in the database.
-        file = request.FILES['file']
+        # Either an uploaded PGN file, or a Chess.com username to fetch the games for
+        file = request.FILES.get('file')
+        chesscom_username = request.data.get('chesscom_username', '').strip()
         player_name = request.data.get('player_name', '').strip()
+        default_name = file.name if file else ''
+
+        if not file:
+            if not chesscom_username:
+                return Response({'detail': 'Upload a PGN file or enter a Chess.com username.'},
+                                status=status.HTTP_400_BAD_REQUEST)
+            try:
+                max_games = int(request.data.get('max_games', 250))
+            except (TypeError, ValueError):
+                max_games = 250
+            time_classes = [t for t in request.data.get('time_classes', '').split(',') if t]
+            try:
+                pgn_text, player_name = fetch_chesscom_games(chesscom_username, max_games, time_classes)
+            except ChessComError as e:
+                return Response({'detail': str(e)}, status=status.HTTP_400_BAD_REQUEST)
+            file = io.BytesIO(pgn_text.encode('utf-8'))
+            count = pgn_text.count('[Event ')
+            default_name = f'Chess.com: {player_name} (last {count} games)'
 
         try:
             with transaction.atomic():
@@ -170,7 +192,7 @@ class ReportViewSet(viewsets.ModelViewSet):
 
         # If the player name is found in the games, create the report.
         # Use provided report name, or fall back to the uploaded filename
-        report_name = request.data.get('report_name', '').strip() or file.name
+        report_name = request.data.get('report_name', '').strip() or default_name
         report = Report.objects.create(
             report_name=report_name,
             user=request.user,
@@ -341,6 +363,18 @@ def resend_verification_for_username(request):
         'masked_email': masked_email,
     })
 
+
+@api_view(['GET'])
+@permission_classes([AllowAny])
+def chesscom_rating(request):
+    """A Chess.com player's current ratings, for setting the practice engine's strength.
+    GET /api/chesscom-rating/?username=X -> {"username": "X", "ratings": {"rapid": 1234, ...}}"""
+    username = request.query_params.get('username', '')
+    try:
+        ratings = fetch_chesscom_ratings(username)
+    except ChessComError as e:
+        return Response({'detail': str(e)}, status=status.HTTP_400_BAD_REQUEST)
+    return Response({'username': username.strip(), 'ratings': ratings})
 
 @api_view(['GET'])
 @permission_classes([AllowAny])

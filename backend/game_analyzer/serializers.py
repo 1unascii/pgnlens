@@ -7,10 +7,53 @@ class GameSerializer(serializers.ModelSerializer):
         fields = '__all__'
 
 class GameCardSerializer(serializers.ModelSerializer):
+    # A thumbnail of the game: the position one move past its named opening, so games in
+    # the same opening don't all show the same board
+    preview = serializers.SerializerMethodField()
+
     class Meta:
         model = Game
         fields = ['id', 'white_player', 'black_player', 'date', 'result',
-                  'termination', 'opening_category','opening_line', 'opening_family']        
+                  'termination', 'opening_category','opening_line', 'opening_family', 'preview']
+
+    def get_preview(self, game):
+        return opening_preview(game.moves)
+
+
+PREVIEW_SCAN_PLIES = 40   # named openings end well before this
+
+def opening_preview(moves):
+    """The position one move after the last named (ECO) position the game reached:
+    {"fen": ..., "move": "6. Bg5"}. With no named position, the position after the
+    first move; with no moves, the starting position (move "")."""
+    import chess
+    from .pgn_parser import eco_lookup
+
+    board = chess.Board()
+    plies = []
+    for pair in moves or []:
+        for key in ('white_move', 'black_move'):
+            if pair.get(key):
+                plies.append(pair[key])
+
+    sans, fens, last_named = [], [board.fen()], 0
+    for i, uci in enumerate(plies[:PREVIEW_SCAN_PLIES]):
+        try:
+            move = chess.Move.from_uci(uci)
+            sans.append(board.san(move))
+            board.push(move)
+        except (ValueError, AssertionError):
+            break
+        fens.append(board.fen())
+        if board.fen() in eco_lookup:
+            last_named = i + 1
+    # One past the opening (or just the first move), as far as the game went
+    shown = min(last_named + 1, len(sans))
+    if shown == 0:
+        return {'fen': fens[0], 'move': ''}
+    number = (shown + 1) // 2
+    label = f"{number}. {sans[shown - 1]}" if shown % 2 == 1 else f"{number}... {sans[shown - 1]}"
+    return {'fen': fens[shown], 'move': label}
 
 class GameOpeningSerializer(serializers.ModelSerializer):
     """A game's first moves, for matching a report's games against the tutorial lines."""
@@ -41,4 +84,7 @@ class ReportSerializer(serializers.ModelSerializer):
 class PGNUploadSerializer(serializers.Serializer):
     player_name = serializers.CharField(required=False)
     report_name = serializers.CharField(required=False)
-    file = serializers.FileField()
+    file = serializers.FileField(required=False)
+    chesscom_username = serializers.CharField(required=False)
+    max_games = serializers.IntegerField(required=False)
+    time_classes = serializers.CharField(required=False)   # e.g. "blitz,rapid"

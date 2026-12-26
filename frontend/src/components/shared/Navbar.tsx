@@ -51,11 +51,12 @@ function Navbar() {
 
     return (
         <div>
-            <nav className="flex items-center justify-between px-6 py-3 border-b
+            {/* Wraps onto two lines on a phone instead of running off the screen */}
+            <nav className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 px-3 sm:px-6 py-3 border-b
                             bg-white dark:bg-gray-900 text-black dark:text-white
                             border-gray-200 dark:border-gray-700">
                 {/* Left side — main navigation */}
-                <div className="flex items-center gap-6">
+                <div className="flex flex-wrap items-center gap-x-4 gap-y-2 sm:gap-x-6">
                     <Link to="/reports" className="font-semibold hover:underline flex items-center gap-1.5">
                         <svg viewBox="0 0 76 76" width="18" height="18">
                             <rect x="2" y="2" width="56" height="56" rx="4" fill="#1a1a2e"/>

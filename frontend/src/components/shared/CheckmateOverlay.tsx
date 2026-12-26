@@ -10,11 +10,13 @@ function CheckmateOverlay({ square, orientation, boardPx = 768 }: { square: stri
             <span style={{
                 fontFamily: "'UnifrakturMaguntia', cursive", fontSize: '3rem', color: 'white',
                 whiteSpace: 'nowrap', textShadow: '2px 2px 4px rgba(0,0,0,0.7)',
-                // The blackletter font joins "ck" into one glyph that reads as "ct": keep the letters apart
-                fontVariantLigatures: 'none', fontFeatureSettings: '"liga" 0, "clig" 0, "dlig" 0, "hlig" 0',
+                // The blackletter font joins "ck" into one glyph that reads as "ct". Turning ligatures off
+                // isn't enough (it's a required ligature, which browsers always apply), so a zero-width
+                // non-joiner (U+200C) sits between the c and the k: no font joins letters across it.
+                fontVariantLigatures: 'none', fontFeatureSettings: '"liga" 0, "clig" 0, "dlig" 0, "hlig" 0, "rlig" 0, "calt" 0',
                 animation: 'textFadeOut 3s ease-out forwards',
             }}>
-                Checkmate
+                {'Chec\u200Ckmate'}
             </span>
         </div>
     )

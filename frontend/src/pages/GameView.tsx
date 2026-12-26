@@ -1,15 +1,24 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useMemo } from 'react'
 import { useParams, useSearchParams } from 'react-router-dom'
 import { Chess } from 'chess.js'
 import { Chessboard } from 'react-chessboard'
 import type { Game } from '../types'
 import EvalBar from '../components/gameview/EvalBar'
 import PlayerBar from '../components/gameview/PlayerBar'
+import PieceSetMenu from '../components/shared/PieceSetMenu'
+import { useBoardSize } from '../components/shared/useBoardSize'
 import SidePanel from '../components/gameview/SidePanel'
+import TopMoves from '../components/gameview/TopMoves'
+import { useTopMoves } from '../components/gameview/useTopMoves'
+import { storeEval } from '../utils/evalCache'
 import playSound from '../utils/playSound'
-import { boardPieces, getCapturedPieces } from '../utils/chessHelpers'
+import { getCapturedPieces, materialAdvantage } from '../utils/chessHelpers'
+import { usePieceSet } from '../utils/usePieceSet'
+import PlayPositionButton from '../components/shared/PlayPositionButton'
 
 function GameView() {
+    const pieceSet = usePieceSet()
+    const boardPx = useBoardSize(768, { evalBar: true, sidePanel: 370 })   // smaller on phones
     const { id } = useParams()
     const [searchParams] = useSearchParams()
     const boardOrientation = searchParams.get('color') === 'black' ? 'black' : 'white'
@@ -21,6 +30,7 @@ function GameView() {
     const opponentElo = playerColor === 'white' ? game?.black_elo : game?.white_elo
     const [currentMoveIndex, setCurrentMoveIndex] = useState(0)
     const [FENpositions, setFENPositions] = useState<string[]>([])
+    const [sanMoves, setSanMoves] = useState<string[]>([])   // the game's moves in SAN, for "Play this position vs Stockfish"
     const [moveSoundType, setMoveSoundType] = useState<('Move' | 'Capture' | 'Castle')[]>([])
     const [checkSquares, setCheckSquares] = useState<(string | null)[]>([])
     const [activeCheckSquare, setActiveCheckSquare] = useState<string | null>(null)
@@ -36,7 +46,14 @@ function GameView() {
             .then(data => setEcoLookup(data))
     }, [])
 
+    // Moves you've tried from the game's current position (UCI), by clicking a top move or
+    // dragging a piece. Going to any move of the game clears them.
+    const [explore, setExplore] = useState<string[]>([])
+    const [hoveredMove, setHoveredMove] = useState<string | null>(null)
+
     function goToMove(halfMove: number) {
+        setExplore([])
+        setHoveredMove(null)
         if (halfMove > 0 || currentMoveIndex > 0) {
             const goingBack = halfMove < currentMoveIndex
             const soundIndex = goingBack ? currentMoveIndex : halfMove
@@ -64,6 +81,7 @@ function GameView() {
   
         const chess = new Chess()
         const fenList = [chess.fen()]
+        const sans: string[] = []
         const soundTypes: ('Move' | 'Capture' | 'Castle')[] = ['Move']
         const checks: (string | null)[] = [null]
         const matches: { name: string, halfMove: number }[] = []
@@ -80,6 +98,7 @@ function GameView() {
                         })
                         halfMove++
                         fenList.push(chess.fen())
+                        sans.push(result.san)
                         soundTypes.push(
                             result.san.startsWith('O-O') ? 'Castle'
                             : result.captured ? 'Capture'
@@ -107,6 +126,7 @@ function GameView() {
             }
         }
         setFENPositions(fenList)
+        setSanMoves(sans)
         setMoveSoundType(soundTypes)
         setCheckSquares(checks)
         setFENMatches(matches)
@@ -159,7 +179,76 @@ function GameView() {
         return () => clearInterval(poll)
     }, [polling, game?.id])
 
-    if (!game || FENpositions.length === 0) return <div>Loading...</div>
+    // The game's evals go into the eval cache, so the practice board (or any board that
+    // reaches these positions) shows them without working them out again
+    useEffect(() => {
+        if (!game || FENpositions.length === 0) return
+        const depth = game.analysis_complete ? 22 : 8     // 1.5M nodes is about depth 22; the quick pass is depth 8
+        let ply = 0
+        for (const move of game.moves) {
+            for (const [played, score] of [[move.white_move, move.white_eval], [move.black_move, move.black_eval]] as const) {
+                if (!played) continue
+                ply++
+                if (score !== null && score !== undefined && FENpositions[ply]) storeEval(FENpositions[ply], score, depth)
+            }
+        }
+    }, [game, FENpositions])
+
+    // The position on the board: the game's, or where your exploring has got to
+    const gameFen = FENpositions[currentMoveIndex] ?? null
+    const explored = useMemo(() => {
+        if (!gameFen || explore.length === 0) return null
+        const chess = new Chess(gameFen)
+        const sans: string[] = []
+        const labels: string[] = []       // with move numbers, e.g. "15. Bxf6", "gxf6"
+        try {
+            for (const uci of explore) {
+                const white = chess.turn() === 'w'
+                const number = chess.moveNumber()
+                const move = chess.move({ from: uci.slice(0, 2), to: uci.slice(2, 4), promotion: uci[4] || undefined })
+                sans.push(move.san)
+                labels.push(white ? `${number}. ${move.san}` : labels.length === 0 ? `${number}... ${move.san}` : move.san)
+            }
+        } catch {
+            return null
+        }
+        return { fen: chess.fen(), sans, labels }
+    }, [gameFen, explore])
+    const shownFen = explored?.fen ?? gameFen
+    const topLines = useTopMoves(shownFen)
+
+    // Play a move on the board to explore it. The game's own next move just steps forward.
+    function exploreMove(uci: string) {
+        if (!shownFen) return
+        const chess = new Chess(shownFen)
+        let move
+        try {
+            move = chess.move({ from: uci.slice(0, 2), to: uci.slice(2, 4), promotion: uci[4] || undefined })
+        } catch {
+            return
+        }
+        if (explore.length === 0 && chess.fen() === FENpositions[currentMoveIndex + 1]) {
+            goToMove(currentMoveIndex + 1)
+            return
+        }
+        playSound(move.san.startsWith('O-O') ? 'Castle' : move.captured ? 'Capture' : 'Move', chess.isCheck())
+        setHoveredMove(null)
+        setExplore(moves => [...moves, move.from + move.to + (move.promotion ?? '')])
+    }
+
+    function onExploreDrop({ sourceSquare, targetSquare }: { sourceSquare: string, targetSquare: string | null }): boolean {
+        if (!targetSquare || !shownFen) return false
+        const chess = new Chess(shownFen)
+        try {
+            const move = chess.move({ from: sourceSquare, to: targetSquare, promotion: 'q' })
+            exploreMove(move.from + move.to + (move.promotion ?? ''))
+            return true
+        } catch {
+            return false
+        }
+    }
+
+    if (!game || FENpositions.length === 0 || !shownFen) return <div>Loading...</div>
 
     // Find the most recent opening match for this position
     const currentFENMatch = FENMatches
@@ -185,9 +274,25 @@ function GameView() {
     }
   
     
-    const { whiteCaptured, blackCaptured } = getCapturedPieces(
-        FENpositions[currentMoveIndex]
-    )
+    const { whiteCaptured, blackCaptured } = getCapturedPieces(shownFen)
+
+    // White's material lead in points (negative when Black is ahead)
+    const whiteLead = materialAdvantage(shownFen)
+
+    // While exploring, the bar shows Stockfish's eval of the explored position; before the
+    // game is analysed, its eval of the game position
+    const barEval = explored ? (topLines[0]?.cp ?? null) : (currentEval ?? topLines[0]?.cp ?? null)
+
+    // Arrows: the best move in green, the one you're pointing at in blue
+    const arrows = [
+        ...(topLines[0] ? [{ startSquare: topLines[0].uci.slice(0, 2), endSquare: topLines[0].uci.slice(2, 4), color: 'rgba(34, 197, 94, 0.75)' }] : []),
+        ...(hoveredMove && hoveredMove !== topLines[0]?.uci
+            ? [{ startSquare: hoveredMove.slice(0, 2), endSquare: hoveredMove.slice(2, 4), color: 'rgba(59, 130, 246, 0.75)' }] : []),
+    ]
+
+    // Where the exploring started, e.g. "14... Nf6" (or "the start")
+    const exploringFrom = currentMoveIndex === 0 ? 'the start'
+        : `${Math.floor((currentMoveIndex - 1) / 2) + 1}.${currentMoveIndex % 2 === 0 ? '..' : ''} ${sanMoves[currentMoveIndex - 1]}`
 
     //pieces captured BY the player (opponent's missing pieces)
     const opponentMissingPieces = playerColor === 'white'
@@ -200,17 +305,21 @@ function GameView() {
     : blackCaptured
 
     return (
-        <div className="bg-white dark:bg-gray-800 p-4">
-            <div className="flex gap-4">
+        <div className="bg-white dark:bg-gray-800 p-2 sm:p-4">
+            {/* Side panel beside the board on wide screens, under it on phones */}
+            <div className="flex flex-col lg:flex-row gap-4">
                 {/* Left column: opponent bar, eval bar + board, player bar */}
                 <div>
-                    <PlayerBar name={opponentName} elo={opponentElo} capturedPieces={playerMissingPieces} />
+                    <PlayerBar name={opponentName} elo={opponentElo} capturedPieces={playerMissingPieces}
+                        advantage={playerColor === 'white' ? -whiteLead : whiteLead} />
                     <div className="flex gap-2">
-                        <EvalBar centipawns={currentEval} orientation={boardOrientation} />
-                        <div className="w-[768px]">
+                        <EvalBar centipawns={barEval} orientation={boardOrientation} height={boardPx} />
+                        <div style={{ width: boardPx }}>
                             <Chessboard options={{
-                                position: FENpositions[currentMoveIndex],
-                                pieces: boardPieces,
+                                position: shownFen,
+                                onPieceDrop: onExploreDrop,       // drag a piece to explore a move
+                                arrows,
+                                pieces: pieceSet,
                                 darkSquareStyle: { backgroundColor: '#999' },
                                 lightSquareStyle: { backgroundColor: '#ddd' },
                                 boardOrientation: boardOrientation,
@@ -224,7 +333,20 @@ function GameView() {
                             }} />
                         </div>
                     </div>
-                    <PlayerBar name={playerName} elo={playerElo} capturedPieces={opponentMissingPieces} />
+                    <PlayerBar name={playerName} elo={playerElo} capturedPieces={opponentMissingPieces}
+                        advantage={playerColor === 'white' ? whiteLead : -whiteLead} />
+                    <PieceSetMenu className="mt-2 mr-3" />
+                    {/* Take over from this position against Stockfish, as the report's player */}
+                    <PlayPositionButton
+                        from={{
+                            moves: [...sanMoves.slice(0, currentMoveIndex), ...(explored?.sans ?? [])],
+                            fen: shownFen,
+                            side: boardOrientation,
+                            title: `${game.white_player} vs ${game.black_player}${currentMoveIndex > 0 ? `, after ${exploringFrom}` : ''}${
+                                explored ? ` then ${explored.labels.join(' ')}` : ''}`,
+                        }}
+                        className="mt-2"
+                    />
                 </div>
     
                 {/* Right column: classification, move list, opening, eval graph, nav */}
@@ -239,6 +361,17 @@ function GameView() {
                     openingFamily={game.opening_family}
                     openingMatch={currentFENMatch?.name ?? null}
                     orientation={boardOrientation}
+                    topMoves={
+                        <TopMoves
+                            fen={shownFen}
+                            lines={topLines}
+                            onPlay={exploreMove}
+                            onHover={setHoveredMove}
+                            exploring={explored?.labels ?? []}
+                            exploringFrom={exploringFrom}
+                            onBackToGame={() => goToMove(currentMoveIndex)}
+                        />
+                    }
                     onMoveClick={goToMove}
                     onStart={() => goToMove(0)}
                     onBack={() => goToMove(Math.max(0, currentMoveIndex - 1))}

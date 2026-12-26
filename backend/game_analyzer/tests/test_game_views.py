@@ -101,3 +101,33 @@ def test_opening_moves_for_tutorial_matching(
     ]
     assert game['white_player'] == 'Alice'
     assert game['result'] == '1-0'
+
+
+@pytest.mark.django_db
+def test_game_cards_have_a_preview_past_the_opening(
+    authenticated_client, report_with_games
+):
+    # The fixture game is 1. e4 e5 2. Nf3 Nc6 3. Bb5 a6: the Ruy Lopez: Morphy Defense is
+    # named after 3...a6, the game's last move, so the preview is that position
+    client = APIClient()
+    response = client.get(f'/api/games/?report={report_with_games}')
+    preview = response.data[0]['preview']
+    assert preview['move'] == '3... a6'
+    assert preview['fen'].startswith('r1bqkbnr/1ppp1ppp/p1n5/1B2p3/4P3/5N2/PPPP1PPP/RNBQK2R w')
+
+
+def test_preview_is_one_move_past_the_named_opening():
+    from game_analyzer.serializers import opening_preview
+    moves = [
+        {'white_move': 'e2e4', 'black_move': 'e7e5'},
+        {'white_move': 'g1f3', 'black_move': 'b8c6'},
+        {'white_move': 'f1b5', 'black_move': 'a7a6'},
+        {'white_move': 'b5a4', 'black_move': 'g8f6'},
+        {'white_move': 'e1g1', 'black_move': 'f8e7'},
+        {'white_move': 'h2h3', 'black_move': 'h7h6'},   # 6.h3 h6: past every named line
+        {'white_move': 'a2a3', 'black_move': 'a6a5'},
+    ]
+    preview = opening_preview(moves)
+    # The last named position comes before move 6; the preview is the move after it
+    assert preview['move'] == '6. h3'   # the Closed Ruy Lopez is named after 5...Be7
+    assert opening_preview([])['move'] == ''

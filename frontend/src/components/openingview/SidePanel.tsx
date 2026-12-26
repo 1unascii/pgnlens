@@ -1,4 +1,5 @@
 import { FaChessKing, FaChessQueen, FaChessRook, FaChessBishop, FaChessKnight, FaChessPawn } from 'react-icons/fa'
+import { ELO_LABELS } from '../../utils/engineStrength'
 
 // FontAwesome chess piece icons for the book moves list
 const PIECE_ICON_MAP: Record<string, Record<string, React.ReactNode>> = {
@@ -21,12 +22,6 @@ const PIECE_ICON_MAP: Record<string, Record<string, React.ReactNode>> = {
 }
 
 // Map Stockfish depth (1-20) to approximate ELO rating for the slider display
-const ELO_LABELS: Record<number, number> = {
-    1: 400, 2: 600, 3: 800, 4: 1000, 5: 1100, 6: 1200,
-    7: 1400, 8: 1500, 9: 1600, 10: 1800, 11: 1900, 12: 2000,
-    13: 2200, 14: 2300, 15: 2400, 16: 2500, 17: 2600, 18: 2700,
-    19: 2800, 20: 2900,
-}
 
 // Get the right piece icon for a move (looks at first letter of SAN notation)
 function getPieceIconForMove(san: string, isWhiteTurn: boolean): React.ReactNode {
@@ -54,12 +49,17 @@ interface SidePanelProps {
     isWhiteTurn: boolean
     engineDepth: number
     setEngineDepth: (depth: number) => void
+    showEval?: boolean
+    onToggleEval?: () => void
+    evalGraph?: React.ReactNode   // shown under the move history and buttons
     bookMoves: BookMove[]
     moveList: string[]
     onToggleColor: () => void
     onPlayBookMove: (uci: string) => void
     onUndoLastMove: () => void
     onResetBoard: () => void
+    strengthNote?: string      // e.g. "Set from your Chess.com rapid rating (1234)"
+    startPly?: number          // moves played before the list starts (practice from a FEN), for numbering
     hoveredMove: string | null
     setHoveredMove: (uci: string | null) => void
 }
@@ -68,11 +68,11 @@ interface SidePanelProps {
 function SidePanel({
     currentOpeningName, isBookExhausted, playerColor, isWhiteTurn,
     engineDepth, setEngineDepth, bookMoves, moveList,
-    onToggleColor, onPlayBookMove, onUndoLastMove, onResetBoard,
-    setHoveredMove,
+    onToggleColor, onPlayBookMove, onUndoLastMove, onResetBoard, startPly = 0, strengthNote,
+    setHoveredMove, showEval = false, onToggleEval, evalGraph,
 }: SidePanelProps) {
     return (
-        <div className="flex-shrink-0 flex flex-col gap-2" style={{ width: 250 }}>
+        <div className="flex-shrink-0 flex flex-col gap-2 w-full lg:w-[250px]">
             <p className="font-bold">{currentOpeningName || 'Starting Position'}</p>
             <p className="text-sm text-gray-400">
                 {isBookExhausted ? 'Engine' : 'Book'}
@@ -94,7 +94,15 @@ function SidePanel({
                         onChange={(e) => setEngineDepth(Number(e.target.value))}
                         className="w-full"
                     />
+                    {strengthNote && <p className="text-xs text-gray-400">{strengthNote}</p>}
                 </div>
+            )}
+
+            {onToggleEval && (
+                <label className="text-sm flex items-center gap-2 cursor-pointer">
+                    <input type="checkbox" checked={showEval} onChange={onToggleEval} />
+                    Show eval bar and graph
+                </label>
             )}
 
             {/* Book moves list */}
@@ -140,9 +148,13 @@ function SidePanel({
                 ) : (
                     moveList.map((move, i) => (
                         <span key={i}>
-                            {i % 2 === 0 && (
+                            {(startPly + i) % 2 === 0 ? (
                                 <span className="text-gray-400">
-                                    {Math.floor(i / 2) + 1}.{' '}
+                                    {Math.floor((startPly + i) / 2) + 1}.{' '}
+                                </span>
+                            ) : i === 0 && (
+                                <span className="text-gray-400">
+                                    {Math.floor(startPly / 2) + 1}...{' '}
                                 </span>
                             )}
                             {move}{' '}
@@ -168,6 +180,9 @@ function SidePanel({
                     Reset
                 </button>
             </div>
+
+            {/* Eval graph (with the eval bar switched on) */}
+            {evalGraph && <div className="rounded overflow-hidden">{evalGraph}</div>}
         </div>
     )
 }
