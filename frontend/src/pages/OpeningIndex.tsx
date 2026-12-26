@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { Chessboard } from 'react-chessboard'
-import { makePieceSet } from '../utils/chessHelpers'
+import { boardPieces } from '../utils/chessHelpers'
 import OpeningLineScroller from '../components/openingindex/OpeningLineScroller'
 
 interface OpeningLine {
@@ -95,7 +95,7 @@ function OpeningIndex() {
                                         <div className="w-36 h-36 mb-1">
                                             <Chessboard options={{
                                                 position: Object.values(family.lines)[0].fen,
-                                                pieces: makePieceSet('monarchy', 'webp'),
+                                                pieces: boardPieces,
                                                 darkSquareStyle: { backgroundColor: '#999' },
                                                 lightSquareStyle: { backgroundColor: '#ddd' },
                                                 boardOrientation: Object.values(family.lines)[0].fen.split(' ')[1] === 'w' ? 'black' : 'white',

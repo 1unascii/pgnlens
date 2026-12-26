@@ -1,14 +1,4 @@
-import { FaChessKing, FaChessQueen, FaChessRook, FaChessBishop, FaChessKnight, FaChessPawn } from 'react-icons/fa'
-
-// Maps piece codes (K, Q, etc.) to colored chess icons
-const pieceIconMap: Record<string, React.ReactNode> = {
-    K: <FaChessKing className="text-white" />,  Q: <FaChessQueen className="text-white" />,
-    R: <FaChessRook className="text-white" />,  B: <FaChessBishop className="text-white" />,
-    N: <FaChessKnight className="text-white" />, P: <FaChessPawn className="text-white" />,
-    k: <FaChessKing className="text-black" />,  q: <FaChessQueen className="text-black" />,
-    r: <FaChessRook className="text-black" />,  b: <FaChessBishop className="text-black" />,
-    n: <FaChessKnight className="text-black" />, p: <FaChessPawn className="text-black" />,
-}
+import { fenPieceCode, pieceImage } from '../../utils/chessHelpers'
 
 interface PlayerBarProps {
     name: string | undefined
@@ -24,7 +14,10 @@ function PlayerBar({ name, elo, capturedPieces }: PlayerBarProps) {
             <span className="font-semibold">{name}</span>
             {elo && <span className="text-sm text-gray-500">({elo})</span>}
             <div className="flex items-center gap-1">
-                {capturedPieces.map((piece, i) => <span key={i}>{pieceIconMap[piece]}</span>)}
+                {capturedPieces.map((piece, i) => (
+                    <img key={i} src={pieceImage(fenPieceCode(piece))} alt={fenPieceCode(piece)}
+                        width={18} height={18} draggable={false} />
+                ))}
             </div>
         </div>
     )

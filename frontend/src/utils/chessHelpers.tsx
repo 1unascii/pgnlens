@@ -3,17 +3,29 @@
 // All piece codes used by react-chessboard for custom piece images
 const PIECE_CODES = ['wK', 'wQ', 'wR', 'wB', 'wN', 'wP', 'bK', 'bQ', 'bR', 'bB', 'bN', 'bP']
 
+const DEFAULT_THEME = 'damask'
+
+export function pieceImage(code: string, theme = DEFAULT_THEME, extension = theme === 'monarchy' ? 'webp' : 'svg') {
+    return `/piece/${theme}/${code}.${extension}`
+}
+
+export function fenPieceCode(piece: string) {
+    return (piece === piece.toUpperCase() ? 'w' : 'b') + piece.toUpperCase()
+}
+
 // Build a custom piece set from image files in /piece/<theme>/
-export function makePieceSet(theme: string, extension = 'svg') {
+export function makePieceSet(theme = DEFAULT_THEME, extension?: string) {
     const pieceSet: Record<string, () => React.JSX.Element> = {}
     for (const code of PIECE_CODES) {
         pieceSet[code] = () => (
-            <img src={`/piece/${theme}/${code}.${extension}`} alt={code}
+            <img src={pieceImage(code, theme, extension)} alt={code}
                 style={{ width: '100%', height: '100%' }} />
         )
     }
     return pieceSet
 }
+
+export const boardPieces = makePieceSet()
 
 // Compare the current board to starting pieces to figure out what's been captured
 export function getCapturedPieces(fen: string) {

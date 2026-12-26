@@ -1,7 +1,10 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useMemo } from 'react'
 import { useParams, useNavigate } from 'react-router-dom'
 import { loadCourses, loadProgress, statusOf, lineKey, daysUntil } from '../utils/tutorialProgress'
 import type { TutorialCourse as Course, LineStatus } from '../utils/tutorialProgress'
+import { recommend, describeLine, moveLabel } from '../utils/tutorialRecommend'
+import { useReportMatches } from '../components/tutorials/useReportMatches'
+import ReportPicker from '../components/tutorials/ReportPicker'
 
 const STATUS_LABEL: Record<LineStatus, string> = {
     new: 'New',
@@ -29,10 +32,18 @@ function TutorialCourse() {
             .catch(() => setCourse(null))
     }, [courseId])
 
+    const courseList = useMemo(() => (course ? [course] : []), [course])
+    const { data, reportId, pick, matches } = useReportMatches(courseList)
+
     if (course === undefined) return <div className="p-8">Loading...</div>
     if (course === null) return <div className="p-8">No such course.</div>
 
     const progress = loadProgress()
+    const mine = matches?.[course.id]
+    // The top few lines worth working on, from your games
+    const recommended = new Set(
+        matches ? recommend([course], matches).slice(0, 3).map(r => r.line.id) : []
+    )
 
     return (
         <div className="max-w-4xl mx-auto p-8">
@@ -42,6 +53,16 @@ function TutorialCourse() {
             <h1 className="text-2xl font-bold">{course.name}</h1>
             <p className="text-xs text-gray-400 mb-2">You play {course.side}</p>
             <p className="mb-4">{course.about}</p>
+            <div className="mb-4 text-sm">
+                <ReportPicker data={data} reportId={reportId} pick={pick} />
+                {mine && (
+                    <p className="text-gray-500">
+                        {mine.games > 0
+                            ? `You reached this opening as ${course.side} in ${mine.games} games (${mine.wins}W ${mine.losses}L ${mine.draws}D).`
+                            : `None of these games reach this opening as ${course.side}.`}
+                    </p>
+                )}
+            </div>
             <button
                 onClick={() => navigate(`/tutorials/${course.id}/train`)}
                 className="mb-2 rounded px-5 py-2 bg-blue-500 text-white font-semibold hover:bg-blue-600"
@@ -58,8 +79,9 @@ function TutorialCourse() {
                     const p = progress[lineKey(course.id, line.id)]
                     const status = statusOf(p)
                     const path = `/tutorials/${course.id}/${line.id}`
+                    const m = mine?.lines[line.id]
                     return (
-                        <div key={line.id} className="flex items-center gap-3 border rounded p-3">
+                        <div key={line.id} className={`flex items-center gap-3 border rounded p-3 ${recommended.has(line.id) ? 'border-amber-400' : ''}`}>
                             <span className="text-gray-400 w-6">{i + 1}.</span>
                             <div className="flex-1">
                                 <p className="font-semibold">{line.name}</p>
@@ -67,7 +89,24 @@ function TutorialCourse() {
                                     {Math.ceil(line.moves.length / 2)} moves
                                     {p && p.practised > 0 && status !== 'due' ? ` · next review in ${daysUntil(p.due)} day${daysUntil(p.due) === 1 ? '' : 's'}` : ''}
                                 </p>
+                                {m && (
+                                    <p className="text-xs text-gray-500">
+                                        {describeLine(m)}
+                                        {m.deviations.length > 1 && (
+                                            <span className="block">
+                                                Also: {m.deviations.slice(1, 4).map(d =>
+                                                    `${moveLabel(d.ply, d.played)} for ${moveLabel(d.ply, d.expected)}${d.count > 1 ? ` (${d.count}×)` : ''}`
+                                                ).join(', ')}
+                                            </span>
+                                        )}
+                                    </p>
+                                )}
                             </div>
+                            {recommended.has(line.id) && (
+                                <span className="text-xs font-semibold rounded px-2 py-1 bg-amber-200 text-amber-900">
+                                    Recommended
+                                </span>
+                            )}
                             <span className={`text-xs font-semibold rounded px-2 py-1 ${STATUS_STYLE[status]}`}>
                                 {STATUS_LABEL[status]}
                             </span>

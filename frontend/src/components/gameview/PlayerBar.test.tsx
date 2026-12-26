@@ -19,11 +19,10 @@ describe('PlayerBar', () => {
     })
 
     it('renders captured pieces', () => {
-        const { container } = render(
-            <PlayerBar name="Magnus" elo={2850} capturedPieces={['P', 'N']} />
+        render(
+            <PlayerBar name="Magnus" elo={2850} capturedPieces={['P', 'n']} />
         )
-        // Should render 2 piece icons
-        const pieces = container.querySelectorAll('span > svg')
-        expect(pieces.length).toBe(2)
+        expect(screen.getByAltText('wP')).toHaveAttribute('src', '/piece/damask/wP.svg')
+        expect(screen.getByAltText('bN')).toHaveAttribute('src', '/piece/damask/bN.svg')
     })
 })

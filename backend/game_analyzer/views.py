@@ -7,7 +7,7 @@ from collections import defaultdict
 from django.conf import settings
 import requests
 from .models import Game, Report, ReportGame, LiveGame
-from .serializers import GameSerializer, GameCardSerializer, ReportSerializer, PGNUploadSerializer
+from .serializers import GameSerializer, GameCardSerializer, GameOpeningSerializer, ReportSerializer, PGNUploadSerializer
 from .pgn_parser import parse_pgn
 from .stockfish_analyzer import analyze_all_moves
 from .opening_network import get_network as get_opening_network
@@ -27,7 +27,10 @@ class GameViewSet(viewsets.ReadOnlyModelViewSet):
 
     def get_serializer_class(self):
         """Use GameCardSerializer when filtering by report (card display),
-        GameSerializer for individual game detail (move replay)."""
+        GameSerializer for individual game detail (move replay), and
+        GameOpeningSerializer (first moves only) for ?report=X&opening=1."""
+        if self.request.query_params.get('report') and self.request.query_params.get('opening'):
+            return GameOpeningSerializer
         if self.request.query_params.get('report'):
             return GameCardSerializer
         return GameSerializer
