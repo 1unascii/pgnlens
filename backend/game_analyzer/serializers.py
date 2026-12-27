@@ -1,5 +1,6 @@
 from rest_framework import serializers
 from .models import Game, Report
+from .pgn_parser import named_line
 
 class GameSerializer(serializers.ModelSerializer):
     class Meta:
@@ -60,12 +61,28 @@ class GameOpeningSerializer(serializers.ModelSerializer):
     OPENING_PLIES = 40
 
     opening_moves = serializers.SerializerMethodField()
+    # The game's opening line ("Scotch Game: Scotch Gambit") and the move that reaches it:
+    # a course only counts the game if it teaches the game that far
+    opening_variation = serializers.SerializerMethodField()
+    opening_ply = serializers.SerializerMethodField()
 
     class Meta:
         model = Game
-        # The opening's names too, for "your openings with no course yet"
+        # The opening's names too, for Openings report (tutorial_coverage)
         fields = ['id', 'white_player', 'black_player', 'result', 'opening_moves',
-                  'opening_family', 'opening_line', 'opening_category']
+                  'opening_family', 'opening_line', 'opening_category',
+                  'opening_variation', 'opening_ply']
+
+    def _named(self, game):
+        if not hasattr(game, '_named_line'):
+            game._named_line = named_line(self.get_opening_moves(game))
+        return game._named_line
+
+    def get_opening_variation(self, game):
+        return self._named(game)[0]
+
+    def get_opening_ply(self, game):
+        return self._named(game)[1]
 
     def get_opening_moves(self, game):
         # Moves are stored in pairs ({white_move, black_move}, as UCI); flatten them into plies

@@ -1,0 +1,181 @@
+{
+ "replace": {
+  "5": {
+   "moves": [
+    "e4",
+    "e5",
+    "Nf3",
+    "Nc6",
+    "d4",
+    "exd4",
+    "Nxd4",
+    "Qf6",
+    "Nxc6",
+    "Qxc6",
+    "Nc3",
+    "Bb4",
+    "Bd2",
+    "Bxc3",
+    "Bxc3",
+    "Qxe4+",
+    "Be2"
+   ]
+  },
+  "12": {
+   "moves": [
+    "e4",
+    "e5",
+    "Nf3",
+    "Nc6",
+    "d4",
+    "exd4",
+    "Nxd4",
+    "Qh4",
+    "Nc3",
+    "Bb4",
+    "Be2",
+    "Qxe4",
+    "Nb5",
+    "Bxc3+",
+    "bxc3",
+    "Kd8",
+    "O-O",
+    "Nf6",
+    "Bf3"
+   ]
+  },
+  "14": {
+   "moves": [
+    "e4",
+    "e5",
+    "Nf3",
+    "Nc6",
+    "d4",
+    "d6",
+    "dxe5",
+    "Bg4",
+    "exd6",
+    "Bxd6",
+    "Nc3",
+    "Qf6",
+    "Bb5",
+    "Ne7",
+    "Bg5",
+    "Qg6",
+    "Bxe7"
+   ]
+  },
+  "18": {
+   "moves": [
+    "e4",
+    "e5",
+    "Nf3",
+    "Nc6",
+    "d4",
+    "d5",
+    "Nxe5",
+    "dxe4",
+    "Bb5",
+    "Bd7",
+    "Nxd7",
+    "Qxd7",
+    "c3",
+    "f5",
+    "O-O"
+   ]
+  },
+  "21": {
+   "moves": [
+    "e4",
+    "e5",
+    "Nf3",
+    "Nc6",
+    "d4",
+    "f6",
+    "dxe5",
+    "fxe5",
+    "Bc4",
+    "Nf6",
+    "Ng5",
+    "d5",
+    "exd5",
+    "Na5",
+    "Bd3",
+    "Qxd5",
+    "O-O"
+   ]
+  },
+  "24": {
+   "moves": [
+    "e4",
+    "e5",
+    "Nf3",
+    "Nc6",
+    "d4",
+    "exd4",
+    "Nxd4",
+    "Bb4+",
+    "c3",
+    "Bc5",
+    "Be3",
+    "Bb6",
+    "Bc4",
+    "Nf6",
+    "Nd2",
+    "O-O",
+    "O-O",
+    "Re8",
+    "Re1"
+   ]
+  },
+  "9": {
+   "moves": [
+    "e4",
+    "e5",
+    "Nf3",
+    "Nc6",
+    "d4",
+    "Nf6",
+    "dxe5",
+    "Nxe4",
+    "Qe2",
+    "Nc5",
+    "Nc3"
+   ]
+  },
+  "7": {
+   "moves": [
+    "e4",
+    "e5",
+    "Nf3",
+    "Nc6",
+    "d4",
+    "exd4",
+    "Nxd4",
+    "Nxd4",
+    "Qxd4",
+    "Nf6",
+    "e5",
+    "Qe7",
+    "Be2",
+    "Ng8",
+    "O-O",
+    "d6",
+    "Bf4",
+    "dxe5",
+    "Bxe5"
+   ]
+  }
+ },
+ "names": {
+  "0": "Main line: 4...Nxd4 5.Qxd4 d6",
+  "5": "4...Qf6 5.Nxc6 Qxc6 6.Nc3",
+  "7": "4...Nxd4 5.Qxd4 Nf6 6.e5 Qe7",
+  "9": "3...Nf6 4.dxe5 Nxe4 5.Qe2",
+  "12": "Steinitz: 4...Qh4 5.Nc3 Bb4 6.Be2",
+  "14": "3...d6 4.dxe5 Bg4 5.exd6 Bxd6 6.Nc3",
+  "18": "3...d5 4.Nxe5",
+  "21": "3...f6 4.dxe5 fxe5 5.Bc4 Nf6 6.Ng5"
+ },
+ "about": "White opens the centre at once with 3.d4 and gets free, active pieces. You learn the main 4...Nxd4, 4...Bc5, 4...Nf6 and 4...Qh4 lines, and what to do when Black avoids 3...exd4."
+}

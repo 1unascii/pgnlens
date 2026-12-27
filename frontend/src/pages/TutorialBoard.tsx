@@ -7,6 +7,7 @@ import { usePieceSet } from '../utils/usePieceSet'
 import CheckmateOverlay from '../components/shared/CheckmateOverlay'
 import PlayPositionButton from '../components/shared/PlayPositionButton'
 import PieceSetMenu from '../components/shared/PieceSetMenu'
+import CapturedPieces from '../components/shared/CapturedPieces'
 import EvalBar from '../components/gameview/EvalBar'
 import { useEvalBarSetting, useLiveEval } from '../components/openingview/useLiveEval'
 import { useBoardSize } from '../components/shared/useBoardSize'
@@ -305,6 +306,10 @@ function LineRun({ item, mode, fixedMode, onMode, onAgain, next }: LineRunProps)
             )}
 
             <div className="shrink-0">
+            {/* The pieces each side has taken, as in a game: your opponent's above, yours below */}
+            <div className="h-7 flex items-center" style={{ paddingLeft: showEval ? 48 : 0 }}>
+                <CapturedPieces fen={shown.fen} side={side === 'white' ? 'black' : 'white'} />
+            </div>
             <div className="flex gap-2">
             {showEval && <EvalBar centipawns={liveEval} orientation={side} height={boardPx} />}
             <div style={{ width: boardPx, height: boardPx }} className="shrink-0 relative">
@@ -333,6 +338,9 @@ function LineRun({ item, mode, fixedMode, onMode, onAgain, next }: LineRunProps)
                 }} />
                 {mate && !viewing && checkSquare && <CheckmateOverlay square={checkSquare} orientation={side} boardPx={boardPx} />}
             </div>
+            </div>
+            <div className="h-7 flex items-center" style={{ paddingLeft: showEval ? 48 : 0 }}>
+                <CapturedPieces fen={shown.fen} side={side} />
             </div>
             </div>
 
@@ -404,17 +412,6 @@ function LineRun({ item, mode, fixedMode, onMode, onAgain, next }: LineRunProps)
                         <input type="checkbox" checked={showEval} onChange={toggleEval} />
                         Show eval bar
                     </label>
-                    <PieceSetMenu className="ml-2" />
-                    {/* Play on from the position on the board, as your side */}
-                    <PlayPositionButton
-                        from={{
-                            moves: moves.slice(0, shownPly).map(([san]) => san),
-                            fen: shown.fen,
-                            side,
-                            title: `${item.course.name}: ${item.line.name}${shownPly > 0 ? `, after ${played[shownPly - 1].label}` : ''}`,
-                        }}
-                        className="ml-auto"
-                    />
                 </div>
 
                 {/* The line so far, with the notes */}
@@ -432,6 +429,20 @@ function LineRun({ item, mode, fixedMode, onMode, onAgain, next }: LineRunProps)
                             {m.note && <p className="text-sm">{m.note}</p>}
                         </div>
                     ))}
+                </div>
+
+                {/* Piece set, and play on vs Stockfish, under the moves */}
+                <div className="flex flex-wrap items-center gap-2">
+                    <PieceSetMenu />
+                    {/* Play on from the position on the board, as your side */}
+                    <PlayPositionButton
+                        from={{
+                            moves: moves.slice(0, shownPly).map(([san]) => san),
+                            fen: shown.fen,
+                            side,
+                            title: `${item.course.name}: ${item.line.name}${shownPly > 0 ? `, after ${played[shownPly - 1].label}` : ''}`,
+                        }}
+                    />
                 </div>
 
                 {mode === 'practice' && !done && <p className="text-xs text-gray-500">Mistakes this run: {mistakes}</p>}

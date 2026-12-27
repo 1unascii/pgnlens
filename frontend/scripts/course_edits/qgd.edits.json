@@ -1,0 +1,84 @@
+{
+ "keep_old": [
+  "exchange",
+  "catalan"
+ ],
+ "drop": [
+  13,
+  16
+ ],
+ "replace": {
+  "9": {
+   "moves": [
+    "d4",
+    "d5",
+    "c4",
+    "e6",
+    "Nf3",
+    "Nf6",
+    "Nc3",
+    "Be7",
+    "Bf4",
+    "O-O",
+    "e3",
+    "b6",
+    "cxd5",
+    "Nxd5",
+    "Nxd5",
+    "Qxd5",
+    "Bd3",
+    "Ba6"
+   ]
+  },
+  "15": {
+   "moves": [
+    "d4",
+    "d5",
+    "c4",
+    "e6",
+    "Bf4",
+    "Nf6",
+    "e3",
+    "Bd6",
+    "Bg3",
+    "Bxg3",
+    "hxg3",
+    "c6",
+    "Nc3",
+    "Nbd7",
+    "Nf3",
+    "h6",
+    "Bd3",
+    "dxc4"
+   ]
+  }
+ },
+ "names": {
+  "1": "3.Nf3 Nf6 4.Nc3 Be7 5.Bg5 (transposes)",
+  "2": "Exchange: 4.cxd5 exd5 5.Bg5 Be7 with Nge2",
+  "3": "Exchange via 3.cxd5 exd5 4.Nc3 (transposes)",
+  "4": "Catalan: 3.Nf3 Nf6 4.g3 Be7 with ...dxc4",
+  "5": "3.e3 Nf6 4.Nf3: ...dxc4 and ...b5",
+  "6": "4.e3 Bb4: the Nimzo-style pin",
+  "7": "3.Nf3 Nf6 4.Bg5 (transposes)",
+  "8": "4.Bf4 Bd6 5.Bxd6 Qxd6 6.c5",
+  "9": "5.Bf4 O-O 6.e3 b6 7.cxd5",
+  "10": "Exchange: 4.cxd5 exd5 5.Nf3 c6 6.Bg5",
+  "11": "3.a3 Nf6 4.Nc3 with ...dxc4 and ...b5",
+  "12": "Catalan: 3.g3 Nf6 4.Bg2 (transposes)",
+  "14": "3.c5?! Nf6 4.Nc3 b6",
+  "15": "3.Bf4 Nf6 4.e3 Bd6 5.Bg3",
+  "17": "3.e3 Nf6 4.cxd5 exd5",
+  "18": "3.e3 Nf6 4.a3 c5 5.dxc5",
+  "19": "4.Bg5 Be7 5.cxd5 exd5 (transposes)",
+  "20": "Exchange: 5.Bf4 c6 6.e3 Bd6",
+  "21": "4.f3 Bb4 5.a3",
+  "22": "4.e3 Bb4 5.Bd2 O-O 6.Nf3 c5",
+  "23": "Exchange: 5.g3 c6 6.Bg2",
+  "24": "5.Bxf6 Bxf6 6.cxd5 exd5",
+  "0": "Orthodox: 4.Bg5 with ...h6 and ...b6"
+ },
+ "ids": {
+  "0": "orthodox"
+ }
+}

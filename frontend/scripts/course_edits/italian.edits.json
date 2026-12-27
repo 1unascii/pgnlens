@@ -1,0 +1,74 @@
+{
+ "drop": [
+  11,
+  18,
+  21
+ ],
+ "replace": {
+  "15": {
+   "moves": [
+    "e4",
+    "e5",
+    "Nf3",
+    "Nc6",
+    "Bc4",
+    "d6",
+    "d4",
+    "Bg4",
+    "dxe5",
+    "Nxe5",
+    "Nxe5",
+    "Bxd1",
+    "Bxf7+",
+    "Ke7",
+    "Bg5#"
+   ]
+  },
+  "20": {
+   "moves": [
+    "e4",
+    "e5",
+    "Nf3",
+    "Nc6",
+    "Bc4",
+    "Qf6",
+    "Nc3",
+    "Nge7",
+    "d3",
+    "h6",
+    "Be3",
+    "d6",
+    "h3"
+   ]
+  }
+ },
+ "names": {
+  "0": "Main line: 3...Bc5 4.c3 Nf6 5.d4",
+  "1": "Two Knights: 3...Nf6 4.d3 Bc5 with h3",
+  "2": "Against 3...h6",
+  "3": "Paris Defence: 3...d6 4.d4 exd4",
+  "4": "Hungarian Defence: 3...Be7 4.O-O",
+  "5": "Blackburne Shilling: 3...Nd4",
+  "6": "Classical: 4...d6 5.d4 exd4 6.cxd4 Bb6",
+  "7": "Rousseau Gambit: 3...f5",
+  "8": "Two Knights: 4.d3 Be7 5.O-O O-O",
+  "9": "Two Knights: 4.d3 h6",
+  "10": "Giuoco Pianissimo: 4.d3 Bc5 5.O-O O-O",
+  "12": "Classical: 4...d6 5.d4 exd4 6.cxd4 Bb4+",
+  "13": "Two Knights: 4.d3 d5",
+  "14": "Two Knights: 4.d3 d6",
+  "15": "Légal's Mate: 3...d6 4.d4 Bg4",
+  "16": "Classical: 4...h6 5.d4",
+  "17": "Giuoco Pianissimo: ...h6 and b4",
+  "19": "Paris Defence: 6...Be6",
+  "20": "Against 3...Qf6",
+  "22": "Against 3...a6",
+  "23": "Classical: 4...a6 5.d4",
+  "24": "Paris Defence: 5...Nf6"
+ },
+ "keep_old": [
+  "giuoco-pianissimo",
+  "two-knights-d3",
+  "hungarian"
+ ]
+}

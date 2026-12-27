@@ -9,11 +9,17 @@ explorer token is read from ../.env (LICHESS_TOKEN) and never printed. Only posi
 How a course's lines are chosen:
 - Each course starts from fixed moves (`root`), e.g. 1.e4 e5 2.Nf3 Nc6 3.Bc4 for the Italian.
 - A line follows the most played move at each position (on your moves, only moves in
-  `allowed` when a course gives it, e.g. the London's set-up moves) until it has `max_plies`
+  `allowed` (and captures) when a course gives it, e.g. the London's set-up moves) until it has `max_plies`
   moves or the position gets rare, and it always ends on your move.
 - The first line is the main line. Each next line branches where the opponent most often
   plays something the lines so far don't cover (the most played alternative anywhere in the
   tree), and follows the main moves from there. This repeats until there are `lines` lines.
+- `prefer` lists your moves to play as soon as they are possible and played often enough
+  (e.g. Bf4 in the London), before falling back to the most played move. `prefer_share`
+  (0 to 1) also asks for that share of the games in the position, so a set-up move doesn't
+  replace a needed recapture (the King's Indian uses 0.15: 2.Bg5 g6 3.Bxf6 is met by exf6).
+- `force` maps moves so far (space-separated SAN) to your move there, whatever is most played
+  (e.g. 3.Bc4 Nxe4 in the Petrov, where most players leave the Petrov with 3...Nc6).
 - `exclude` drops opponent moves right after the root (e.g. 3.Nxe5 in the Petrov, which the
   Stafford course covers).
 """
@@ -58,7 +64,12 @@ class Explorer:
         if key in self.cache:
             return self.cache[key]
         for attempt in range(6):
-            r = self.session.get(EXPLORER, params={**PARAMS, 'fen': board.fen()}, timeout=30)
+            try:
+                r = self.session.get(EXPLORER, params={**PARAMS, 'fen': board.fen()}, timeout=30)
+            except (requests.ConnectionError, requests.Timeout):
+                print('  connection dropped, waiting 30s', flush=True)   # (the explorer sometimes resets)
+                time.sleep(30)
+                continue
             if r.status_code == 429:
                 print('  rate limited, waiting 60s', flush=True)
                 time.sleep(60)
@@ -97,38 +108,68 @@ def build(spec, ex):
     want = spec.get('lines', 25)
     max_plies = spec.get('max_plies', 20)
 
+    prefer = spec.get('prefer', [])
+    prefer_share = spec.get('prefer_share', 0)
+    force = spec.get('force', {})
+
     def learner_to_move(b):
         return b.turn == side
+
+    def choose(cands, moves):
+        forced = force.get(' '.join(moves))
+        if forced:
+            return next((m for m in cands if m['san'] == forced), {'san': forced, 'n': 0})
+        if not cands:
+            return None
+        if allowed:
+            cands = [m for m in cands if m['san'] in allowed or 'x' in m['san']]
+            if not cands:
+                return None
+        total = sum(m['n'] for m in cands)
+        for want_san in prefer:
+            if want_san not in moves:
+                hit = next((m for m in cands if m['san'] == want_san and m['n'] >= MIN_GAMES
+                            and m['n'] >= prefer_share * total), None)
+                if hit:
+                    return hit
+        return cands[0]
 
     def extend(moves):
         moves = list(moves)
         b = board_after(moves)
         while len(moves) < max_plies:
-            data = ex.get(b)
-            cands = data['moves']
-            if learner_to_move(b) and allowed:
-                cands = [m for m in cands if m['san'] in allowed]
-            if not cands or cands[0]['n'] < MIN_GAMES:
+            cands = ex.get(b)['moves']
+            pick = choose(cands, moves) if learner_to_move(b) else (cands[0] if cands else None)
+            if not pick or pick['n'] < MIN_GAMES:
                 break
-            b.push_san(cands[0]['san'])
-            moves.append(cands[0]['san'])
+            b.push_san(pick['san'])
+            moves.append(pick['san'])
         # End on your move: add your most played move here, or drop the opponent's last move
         if learner_to_move(b) and len(moves) > len(root):
-            cands = ex.get(b)['moves']
-            if learner_to_move(b) and allowed:
-                cands = [m for m in cands if m['san'] in allowed]
-            if cands and len(moves) < max_plies + 1:
-                moves.append(cands[0]['san'])
+            pick = choose(ex.get(b)['moves'], moves)
+            if pick and len(moves) < max_plies + 1:
+                moves.append(pick['san'])
             else:
                 moves.pop()
         return moves
 
-    lines = [{'moves': extend(root), 'branch': len(root), 'games': None}]
-    taken = {(tuple(root[:i]), root[i]) for i in range(len(root))}
-    for line in lines:
-        for i in range(len(line['moves'])):
-            taken.add((tuple(line['moves'][:i]), line['moves'][i]))
+    def fens(moves):
+        b, out = chess.Board(), []
+        for san in moves:
+            b.push_san(san)
+            out.append(ex.key(b))
+        return out
 
+    lines = [{'moves': extend(root), 'branch': len(root), 'games': None}]
+    taken = set()
+    covered = set()
+
+    def cover(moves):
+        for i in range(len(moves)):
+            taken.add((tuple(moves[:i]), moves[i]))
+        covered.update(fens(moves))
+
+    cover(lines[0]['moves'])
     while len(lines) < want:
         best = None
         for line in lines:
@@ -147,15 +188,24 @@ def build(spec, ex):
         if not best:
             break
         prefix, san, n = best
-        new = extend(list(prefix) + [san])
         taken.add((prefix, san))
-        for i in range(len(new)):
-            taken.add((tuple(new[:i]), new[i]))
-        if len(new) <= len(prefix) + 1 and not learner_to_move(board_after(list(prefix))):
-            # too rare to go anywhere: don't make it a line, but don't offer it again either
-            continue
-        lines.append({'moves': new, 'branch': len(prefix), 'games': n})
-        print(f"  line {len(lines)}: {' '.join(new)}  ({n} games)", flush=True)
+        if fens(list(prefix) + [san])[-1] in covered:
+            continue  # this move order reaches a position a line already covers
+        new = extend(list(prefix) + [san])
+        # Transpositions: stop where the line joins a position another line covers
+        f = fens(new)
+        join = next((j for j in range(len(prefix) + 1, len(new)) if f[j] in covered), None)
+        if join is not None:
+            new = new[:join + 1]
+            if not learner_to_move(board_after(new[:-1])):
+                new = new[:-1]
+        if len(new) < len(prefix) + 2:
+            cover(new)
+            continue  # too rare or transposes at once: not worth its own line
+        cover(new)
+        lines.append({'moves': new, 'branch': len(prefix), 'games': n,
+                      'transposes': join is not None})
+        print(f"  line {len(lines)}: {' '.join(new)}  ({n} games){' (transposes)' if join is not None else ''}", flush=True)
     return lines
 
 

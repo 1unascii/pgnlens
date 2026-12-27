@@ -1,5 +1,5 @@
 import { FaChessKing, FaChessQueen, FaChessRook, FaChessBishop, FaChessKnight, FaChessPawn } from 'react-icons/fa'
-import { ELO_LABELS } from '../../utils/engineStrength'
+import { MIN_ELO, MAX_ELO } from '../../utils/engineStrength'
 
 // FontAwesome chess piece icons for the book moves list
 const PIECE_ICON_MAP: Record<string, Record<string, React.ReactNode>> = {
@@ -47,8 +47,8 @@ interface SidePanelProps {
     isBookExhausted: boolean
     playerColor: 'white' | 'black'
     isWhiteTurn: boolean
-    engineDepth: number
-    setEngineDepth: (depth: number) => void
+    engineElo: number
+    setEngineElo: (elo: number) => void
     showEval?: boolean
     onToggleEval?: () => void
     bookMoves: BookMove[]
@@ -66,7 +66,7 @@ interface SidePanelProps {
 // Side panel for the opening practice view — shows book moves, move history, and controls
 function SidePanel({
     currentOpeningName, isBookExhausted, playerColor, isWhiteTurn,
-    engineDepth, setEngineDepth, bookMoves, moveList,
+    engineElo, setEngineElo, bookMoves, moveList,
     onToggleColor, onPlayBookMove, onUndoLastMove, onResetBoard, startPly = 0, strengthNote,
     setHoveredMove, showEval = false, onToggleEval,
 }: SidePanelProps) {
@@ -86,11 +86,11 @@ function SidePanel({
 
             {isBookExhausted && (
                 <div className="text-sm">
-                    <label>Computer ELO: {ELO_LABELS[engineDepth] || engineDepth}</label>
+                    <label>Computer ELO: {engineElo}</label>
                     <input
-                        type="range" min={1} max={20}
-                        value={engineDepth}
-                        onChange={(e) => setEngineDepth(Number(e.target.value))}
+                        type="range" min={MIN_ELO} max={MAX_ELO}
+                        value={engineElo}
+                        onChange={(e) => setEngineElo(Number(e.target.value))}
                         className="w-full"
                     />
                     {strengthNote && <p className="text-xs text-gray-400">{strengthNote}</p>}

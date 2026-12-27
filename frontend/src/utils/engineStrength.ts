@@ -1,6 +1,7 @@
-// The practice engine's strength. The slider is Stockfish's search depth (1-20); each depth
-// is labelled with a rough rating. With a Chess.com username saved (it's remembered when you
-// make a report from Chess.com), the slider starts at the depth closest to your rating.
+// The practice engine's strength. The slider is a rating; each Stockfish search depth (1-20)
+// is labelled with a rough rating, and ratings in between mix the two nearest depths
+// (depthForMove). With a Chess.com username saved (it's remembered when you make a report
+// from Chess.com), the slider starts at your rating.
 
 export const ELO_LABELS: Record<number, number> = {
     1: 400, 2: 600, 3: 800, 4: 1000, 5: 1100, 6: 1200,
@@ -10,6 +11,22 @@ export const ELO_LABELS: Record<number, number> = {
 }
 
 export const DEFAULT_DEPTH = 10
+export const DEFAULT_ELO = ELO_LABELS[DEFAULT_DEPTH]
+export const MIN_ELO = ELO_LABELS[1]
+export const MAX_ELO = ELO_LABELS[20]
+
+// The depth to search for one move at a rating between two labels: a mix of the depths on
+// either side, so 693 plays depth 2 (600) about half the time and depth 3 (800) the rest,
+// and averages out near 693 instead of rounding to 600.
+export function depthForMove(elo: number, random: () => number = Math.random): number {
+    const depths = Object.keys(ELO_LABELS).map(Number).sort((a, b) => a - b)
+    if (elo <= ELO_LABELS[depths[0]]) return depths[0]
+    for (let i = 1; i < depths.length; i++) {
+        const low = ELO_LABELS[depths[i - 1]], high = ELO_LABELS[depths[i]]
+        if (elo <= high) return random() < (elo - low) / (high - low) ? depths[i] : depths[i - 1]
+    }
+    return depths[depths.length - 1]
+}
 
 // The depth whose label is closest to a rating (the lower one on a tie)
 export function depthForElo(elo: number): number {

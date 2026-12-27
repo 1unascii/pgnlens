@@ -1,0 +1,13 @@
+{% extends "admin/index.html" %}
+{% block content %}
+<div class="module" style="margin-bottom: 20px;">
+  <table style="width: 100%;">
+    <caption>Tutorials</caption>
+    <tr>
+      <th scope="row"><a href="{% url 'admin-openings-report' %}">Openings report</a></th>
+      <td>The openings every user plays that no tutorial course covers yet</td>
+    </tr>
+  </table>
+</div>
+{{ block.super }}
+{% endblock %}

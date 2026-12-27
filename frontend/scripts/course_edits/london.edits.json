@@ -1,0 +1,113 @@
+{
+ "replace": {
+  "4": {
+   "moves": [
+    "d4",
+    "e5",
+    "dxe5",
+    "Nc6",
+    "Nf3",
+    "Qe7",
+    "Bf4",
+    "Qb4+",
+    "Bd2",
+    "Qxb2",
+    "Nc3"
+   ]
+  },
+  "14": {
+   "moves": [
+    "d4",
+    "d5",
+    "Bf4",
+    "c5",
+    "e3",
+    "Nc6",
+    "c3",
+    "Nf6",
+    "Nd2",
+    "Bf5",
+    "Ngf3",
+    "e6",
+    "Bb5",
+    "Qb6",
+    "Qa4"
+   ]
+  },
+  "6": {
+   "moves": [
+    "d4",
+    "c6",
+    "Bf4",
+    "d5",
+    "e3",
+    "Nf6",
+    "Nf3",
+    "Bg4",
+    "Be2",
+    "e6",
+    "Nbd2",
+    "Bd6",
+    "Ne5",
+    "Bxe2",
+    "Qxe2"
+   ]
+  },
+  "20": {
+   "moves": [
+    "d4",
+    "d5",
+    "Bf4",
+    "Nc6",
+    "e3",
+    "Nf6",
+    "Nf3",
+    "Bg4",
+    "Be2",
+    "e6",
+    "Nbd2",
+    "Bd6",
+    "Ne5",
+    "Bxe2",
+    "Qxe2"
+   ]
+  }
+ },
+ "names": {
+  "0": "Main line: 1...d5 2.Bf4 Nf6 3.e3 e6 4.Nf3 Bd6",
+  "1": "Against the King's Indian: 1...Nf6 2.Bf4 g6",
+  "2": "1...e6 2.Bf4 d5 (transposes)",
+  "3": "Against 1...g6 2.Bf4 Bg7 with Bd3",
+  "4": "Englund Gambit: 1...e5 2.dxe5",
+  "5": "Against 1...c5 2.Bf4 cxd4",
+  "6": "Against 1...c6 2.Bf4 d5 with ...Bg4",
+  "7": "1...d6 2.Bf4 Nf6 (transposes)",
+  "8": "Against the Dutch: 1...f5",
+  "9": "Against 1...b6 2.Bf4 Bb7",
+  "10": "1...d5 2.Bf4 Nc6 3.e3 Bf5",
+  "11": "1...d5 2.Bf4 Bf5",
+  "12": "1...Nf6 2.Bf4 e6 (transposes)",
+  "13": "1...Nc6 2.Bf4 (transposes)",
+  "14": "Against 2...c5 3.e3 Nc6 with Bb5",
+  "15": "Main line with 4...c5 (transposes)",
+  "16": "1...d5 2.Bf4 Nf6 3.e3 Bf5",
+  "17": "1...Nf6 2.Bf4 c5 3.e3 cxd4",
+  "18": "3...c5 4.c3 (transposes)",
+  "19": "1...e6 2.Bf4 d5 3.e3 c5 (transposes)",
+  "20": "1...d5 2.Bf4 Nc6 3.e3 Nf6 4.Nf3 Bg4",
+  "21": "1...c6 2.Bf4 d5 3.e3 Bf5",
+  "22": "Main line with 4...Be7",
+  "23": "Against 1...a6 2.Bf4 b5",
+  "24": "1...e6 2.Bf4 c5 3.e3 cxd4"
+ },
+ "drop": [
+  12,
+  13,
+  18
+ ],
+ "keep_old": [
+  "main-setup",
+  "vs-kings-indian",
+  "vs-qb6"
+ ]
+}

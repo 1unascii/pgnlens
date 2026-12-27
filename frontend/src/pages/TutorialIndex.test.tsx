@@ -21,7 +21,7 @@ const uci = (sans: string) => {
     const chess = new Chess()
     return sans.split(' ').map(s => { const m = chess.move(s); return m.from + m.to })
 }
-// Me as Black in all three Stafford lines, one Caro-Kann, and two Englunds (no course)
+// Me as Black in all three Stafford lines, one Caro-Kann, and two Englunds (no course: not shown)
 const games = [
     { id: 1, white_player: 'x', black_player: 'Me', result: '1-0', opening_moves: uci('e4 e5 Nf3 Nf6 Nxe5 Nc6 Nxc6 dxc6'), opening_family: 'Petrov', opening_line: 'Stafford', opening_category: 'Open Game' },
     { id: 2, white_player: 'x', black_player: 'Me', result: '1-0', opening_moves: uci('e4 e5 Nf3 Nf6 Nxe5 Nc6 Nf3 Qe7'), opening_family: 'Petrov', opening_line: 'Stafford', opening_category: 'Open Game' },
@@ -60,20 +60,18 @@ describe('TutorialIndex recommendations', () => {
         expect(screen.getByText('Show fewer')).toBeInTheDocument()
     })
 
-    it('lists the openings you play that no course covers', async () => {
+    it("doesn't list openings with no course (that's in the admin, from everyone's games)", async () => {
         show()
-        expect(await screen.findByText('Your openings with no course yet')).toBeInTheDocument()
-        expect(screen.getByText('Englund Gambit')).toBeInTheDocument()
-        expect(screen.getByText(/2 games \(1W 1L 0D\)/)).toBeInTheDocument()
-        expect(screen.getByRole('link', { name: 'Practise vs Stockfish' }).getAttribute('href')).toContain('moves=d4+e5+dxe5+Nc6')
+        await screen.findByText('Show 1 more Stafford Gambit line')
+        expect(screen.queryByText('Your openings with no course yet')).not.toBeInTheDocument()
+        expect(screen.queryByText('Englund Gambit')).not.toBeInTheDocument()
     })
 
     it('filters by colour and by category', async () => {
         show()
-        await screen.findByText('Your openings with no course yet')
+        await screen.findByText('Show 1 more Stafford Gambit line')
         fireEvent.click(screen.getByRole('button', { name: 'As White' }))
         expect(screen.queryByText('Show 1 more Stafford Gambit line')).not.toBeInTheDocument()
-        expect(screen.queryByText('Englund Gambit')).not.toBeInTheDocument()
         expect(screen.getByText('London System')).toBeInTheDocument()       // its card
         fireEvent.click(screen.getByRole('button', { name: 'Both colours' }))
         fireEvent.click(screen.getByRole('button', { name: 'Semi-Open Game' }))

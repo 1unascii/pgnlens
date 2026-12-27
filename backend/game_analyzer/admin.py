@@ -21,3 +21,6 @@ admin.site.register(Game, GameAdmin)
 admin.site.register(Report, ReportAdmin)
 admin.site.register(ReportGame, ReportGameAdmin)
 admin.site.register(LiveGame)
+
+# The admin home page, with a link to Openings report (admin_views)
+admin.site.index_template = 'admin/pgnlens_index.html'

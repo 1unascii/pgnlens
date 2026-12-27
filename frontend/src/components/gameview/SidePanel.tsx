@@ -19,6 +19,7 @@ interface SidePanelProps {
     totalHalfMoves: number         // total half-moves in the game
     result: string                 // e.g. "1-0", "0-1", "1/2-1/2"
     termination: string            // e.g. "Time forfeit", "Resignation"
+    played?: string                // when the game was played, e.g. "Jan 5, 2026, 9:20 PM"
     openingFamily: string          // e.g. "Sicilian Defense"
     openingMatch: string | null    // current ECO opening name or null
     orientation: 'white' | 'black' // board orientation — flips the eval graph
@@ -32,7 +33,7 @@ interface SidePanelProps {
 
 // Right-side panel showing move classification, move list, opening info, game result, and nav buttons.
 function SidePanel({ classification, currentEval, moves, currentMoveIndex, totalHalfMoves,
-    result, termination, openingFamily, openingMatch, orientation, topMoves, onMoveClick,
+    result, termination, played, openingFamily, openingMatch, orientation, topMoves, onMoveClick,
     onStart, onBack, onForward, onEnd }: SidePanelProps) {
 
     // Format eval as +1.20 or -0.50
@@ -50,6 +51,7 @@ function SidePanel({ classification, currentEval, moves, currentMoveIndex, total
             {/* Game info — result, opening family, opening line at top */}
             <div className="text-sm border-b border-gray-700 pb-2">
                 <p className="font-semibold">{result} — {termination}</p>
+                {played && <p className="text-gray-400">{played}</p>}
                 <p className="text-gray-400">{openingFamily}</p>
                 <p className="text-gray-400">{openingDisplay}</p>
             </div>

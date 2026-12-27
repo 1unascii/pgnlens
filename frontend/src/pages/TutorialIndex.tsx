@@ -1,15 +1,14 @@
-import { useState, useEffect, useMemo } from 'react'
+import { useState, useEffect } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { Chessboard } from 'react-chessboard'
 import { usePieceSet } from '../utils/usePieceSet'
 import { loadCourses, loadProgress, statusOf, lineKey, dueLines, finalFen } from '../utils/tutorialProgress'
 import type { TutorialCourse } from '../utils/tutorialProgress'
-import { recommend, courseCategory, uncoveredOpenings, CATEGORY_ORDER } from '../utils/tutorialRecommend'
+import { recommend, courseCategory, CATEGORY_ORDER } from '../utils/tutorialRecommend'
 import type { Recommendation } from '../utils/tutorialRecommend'
 import TutorialFilters from '../components/tutorials/TutorialFilters'
 import type { Filters } from '../components/tutorials/TutorialFilters'
 import RecommendedCourse from '../components/tutorials/RecommendedCourse'
-import UncoveredOpenings from '../components/tutorials/UncoveredOpenings'
 import { useReportMatches } from '../components/tutorials/useReportMatches'
 import ReportPicker from '../components/tutorials/ReportPicker'
 
@@ -38,7 +37,7 @@ function TutorialIndex() {
         loadCourses().then(setCourses).catch(() => setError(true))
     }, [])
 
-    const { data, reportId, pick, matches, games } = useReportMatches(courses)
+    const { data, reportId, pick, matches } = useReportMatches(courses)
 
     // Both colours and all openings, or narrowed to one; remembered in this browser
     const [filters, setFiltersState] = useState<Filters>(loadFilters)
@@ -48,8 +47,6 @@ function TutorialIndex() {
     }
     const fits = (side: string, category: string) =>
         (filters.side === 'all' || filters.side === side) && (filters.category === 'all' || filters.category === category)
-
-    const uncovered = useMemo(() => (games ? uncoveredOpenings(courses, games) : []), [courses, games])
 
     if (error) return <div className="p-8">Couldn't load the tutorials.</div>
 
@@ -67,9 +64,7 @@ function TutorialIndex() {
     const recommendedGroups = byCourse.slice(0, COURSES_RECOMMENDED)
     const recommendedCourses = new Set(recommendedGroups.map(g => g[0].course.id))
     const shownCourses = courses.filter(c => fits(c.side, courseCategory(c)))
-    const shownUncovered = uncovered.filter(o => fits(o.side, o.category))
-    const categories = CATEGORY_ORDER.filter(c =>
-        courses.some(course => courseCategory(course) === c) || uncovered.some(o => o.category === c))
+    const categories = CATEGORY_ORDER.filter(c => courses.some(course => courseCategory(course) === c))
 
     return (
         <div className="max-w-7xl mx-auto p-8">
@@ -90,7 +85,7 @@ function TutorialIndex() {
 
             <TutorialFilters filters={filters} categories={categories} onChange={setFilters} />
 
-            {/* Recommended from your reports: the lines your games reach, worst-played first,
+            {/* Recommended from your reports: the lines your games reach, most lost and worst-played first,
                 grouped by course */}
             <div className="mb-6 border rounded p-4">
                 <div className="flex flex-wrap items-baseline justify-between gap-2 mb-2">
@@ -108,8 +103,6 @@ function TutorialIndex() {
                     {recommendedGroups.map(group => <RecommendedCourse key={group[0].course.id} recs={group} />)}
                 </div>
             </div>
-
-            <UncoveredOpenings openings={shownUncovered} />
 
             {shownCourses.length === 0 && <p className="text-sm text-gray-500">No courses with these filters yet.</p>}
             <div className="flex flex-wrap gap-4">

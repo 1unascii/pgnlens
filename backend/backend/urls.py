@@ -30,6 +30,7 @@ from game_analyzer.views import (
     opening_network,
 )
 from django.views.generic import TemplateView
+from game_analyzer.admin_views import openings_report_view
 
 # DefaultRouter auto-generates URL routes for all registered viewsets
 # and provides a browsable API root at /api/
@@ -38,6 +39,8 @@ router.register(r'games', GameViewSet)  # /api/games/
 router.register(r'reports', ReportViewSet)  # /api/reports/ (POST here uploads a PGN)
 
 urlpatterns = [
+    # Before admin/ so the admin's catch-all doesn't take it; staff only, like the rest of the admin
+    path('admin/openings-report/', admin.site.admin_view(openings_report_view), name='admin-openings-report'),
     path('admin/', admin.site.urls),
     path('api/', include(router.urls)),
     path('api/auth/verify-email/', verify_email),

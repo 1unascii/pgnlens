@@ -56,7 +56,8 @@ def parse_pgn(pgn_file):
             white_elo=int(headers.get("WhiteElo", 0)),
             black_elo=int(headers.get("BlackElo", 0)),
             time_control=headers.get("TimeControl", ""),
-            end_time=headers.get("EndTime", "").split(" ")[0] or None,  # Strip timezone, keep just the time (e.g. "12:34:12")
+            # UTC time: Chess.com's EndTime, else Lichess's UTCTime (when it started). Strip any timezone ("12:34:12")
+            end_time=(headers.get("EndTime", "") or headers.get("UTCTime", "")).split(" ")[0] or None,
             termination=headers.get("Termination", ""),
         )
 
@@ -159,6 +160,47 @@ def get_fen_matches(board):
                 "name": eco_lookup[fen]['name'],
             })
     return fen_matches
+
+def same_line_key(name):
+    """A key that's the same for two spellings of one line. The ECO data mixes modern and
+    older names for the same thing: "Scotch Game: Göring Gambit" and "Scotch: Goring Gambit",
+    "Petrov's Defense: ..." and "Petrov's Defence: ...". Accents and case are ignored,
+    "Defence" is "Defense", and the opening's name is cut to its first word ("Scotch",
+    "Petrov's"), which is enough to tell lines apart alongside the rest of the name."""
+    import unicodedata
+    plain = unicodedata.normalize('NFKD', name).encode('ascii', 'ignore').decode().lower()
+    plain = plain.replace('defence', 'defense')
+    opening, _, rest = plain.partition(':')
+    return opening.split()[0] if opening.split() else '', rest.strip()
+
+
+def named_line(plies):
+    """The opening line a game's moves (UCI) reach, and how many moves it takes to get there.
+
+    The line is the deepest name the game reaches, up to its first comma ("Scotch Game: Scotch
+    Gambit, Advance Variation" -> "Scotch Game: Scotch Gambit"), so sub-variations count as
+    their line. Deepest means the name that first appears latest, so a broader name later on
+    doesn't win: 1.e4 e5 2.Qh5 Nf6 3.Qxe5+ reaches the Wayward Queen Attack, then a position
+    named "King's Pawn Game, Wayward Queen Attack, ..." whose part before the comma is just
+    "King's Pawn Game". Two spellings of one line (same_line_key) count as one, under the
+    first spelling seen. The ply count is where that line first appears. ("", 0) when no
+    named position is reached.
+    """
+    board = chess.Board()
+    first = {}   # same_line_key -> (the ply it first appears at, its first spelling)
+    for uci in plies:
+        try:
+            board.push_uci(uci)
+        except ValueError:
+            break
+        hit = eco_lookup.get(board.fen())
+        if hit:
+            name = hit['name'].split(',')[0].strip()
+            first.setdefault(same_line_key(name), (len(board.move_stack), name))
+    if not first:
+        return "", 0
+    ply, line = max(first.values())
+    return line, ply
 
 # These openings are so common that they aren't statistically useful for analysis.
 # A number of openings such as Scotch Game, Scandinavian, The London, Italian etc can only be

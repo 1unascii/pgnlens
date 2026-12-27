@@ -19,6 +19,8 @@ export interface PlayerGame {
     plies: string[]            // the first moves, as UCI (e2e4, e7e5, ...)
     family?: string            // the opening's names from the report, e.g. "Englund Gambit"
     line?: string
+    variation?: string         // its opening line, up to the first comma: "Scotch Game: Scotch Gambit"
+    openingPly?: number        // the move (ply count) that reaches that line
     category?: string          // "Open Game", "Semi-Open Game", ...
 }
 
@@ -106,10 +108,19 @@ function emptyLine(): LineMatch {
     return { games: 0, wins: 0, losses: 0, draws: 0, deviations: [], followedToEnd: 0 }
 }
 
+// Opening names so broad they say nothing about which opening you play (as the backend's
+// TOO_BROAD_FAMILY_NAMES)
+const BROAD_NAMES = new Set(["King's Pawn Game", "Queen's Pawn Game", "King's Knight Opening"])
+
 // The line of a course a game follows longest, and how far, or null when the game isn't
 // in the course. A game is in the course once it follows the shared moves and your first
 // two moves are the course's (otherwise you were playing a different opening, not leaving
-// this one): 1.d4 e5 isn't a Queen's Gambit Declined gone wrong.
+// this one): 1.d4 e5 isn't a Queen's Gambit Declined gone wrong. A game that reached its
+// named opening line inside the course counts even before that. And if you left the course
+// yourself before the move that names the game's opening line, you were playing that other
+// opening: 4.Bc4 in the Scotch is the Scotch Gambit, not a Scotch Game gone wrong. (When your
+// opponent leaves it, the game still counts: the course is still your opening.)
+// The admin's Openings with no course uses the same rule (backend tutorial_coverage.follows).
 function followedLine(course: TutorialCourse, game: PlayerGame): { line: TutorialLine, uci: string[], length: number } | null {
     if (game.side !== course.side || course.lines.length === 0) return null
     const entry = Math.max(trunkLength(course), course.side === 'white' ? 3 : 4)
@@ -120,7 +131,14 @@ function followedLine(course: TutorialCourse, game: PlayerGame): { line: Tutoria
         const n = commonPrefix(game.plies, uci)
         if (n > bestLen) { best = l; bestUci = uci; bestLen = n }
     }
-    if (bestLen < Math.min(entry, bestUci.length)) return null
+    // Short of the entry, it still counts if the game's own opening line was reached inside
+    // the course: 1.d4 e5 2.Nc3 is an Englund game (named after 1...e5) that left the course early
+    // (not a name as broad as "King's Pawn Game", which every 1.e4 game has)
+    const namedInside = !!game.openingPly && game.openingPly <= bestLen
+        && !BROAD_NAMES.has((game.variation ?? '').split(':')[0].trim())
+    if (bestLen < Math.min(entry, bestUci.length) && !namedInside) return null
+    const leftOnYourMove = bestLen < bestUci.length && (bestLen % 2 === 0) === (game.side === 'white')
+    if (leftOnYourMove && game.openingPly && bestLen < game.openingPly) return null
     return { line: best, uci: bestUci, length: bestLen }
 }
 
@@ -165,59 +183,33 @@ export function courseCategory(course: TutorialCourse): string {
 
 export const CATEGORY_ORDER = ['Open Game', 'Semi-Open Game', 'Closed Game', 'Semi-Closed Game', 'Flank Game']
 
-// An opening you play that no course covers yet
-export interface UncoveredOpening {
-    family: string
-    side: Side
-    category: string
-    games: number
-    wins: number
-    losses: number
-    draws: number
-    commonLine: string         // its most common named line in your games
-    moves: string[]            // the moves (UCI) all its games share, to practise from
-}
-
-// Labels for games with nothing to teach
-const NOT_AN_OPENING = new Set(['', 'No moves played', 'Custom starting position', 'Unnamed opening'])
-
-// Your games no course covers, grouped by opening and colour, most played first
-export function uncoveredOpenings(courses: TutorialCourse[], games: PlayerGame[]): UncoveredOpening[] {
-    const groups = new Map<string, { o: UncoveredOpening, lines: Map<string, number>, plies: string[][] }>()
-    for (const game of games) {
-        const family = game.family?.trim() ?? ''
-        if (NOT_AN_OPENING.has(family)) continue
-        if (courses.some(c => followedLine(c, game))) continue
-        const key = `${family}/${game.side}`
-        let g = groups.get(key)
-        if (!g) {
-            g = {
-                o: { family, side: game.side, category: game.category || '', games: 0, wins: 0, losses: 0, draws: 0, commonLine: family, moves: [] },
-                lines: new Map(), plies: [],
-            }
-            groups.set(key, g)
-        }
-        g.o.games++
-        if (game.score === 'win') g.o.wins++
-        if (game.score === 'loss') g.o.losses++
-        if (game.score === 'draw') g.o.draws++
-        if (game.line) g.lines.set(game.line, (g.lines.get(game.line) ?? 0) + 1)
-        g.plies.push(game.plies)
-    }
-    const out: UncoveredOpening[] = []
-    for (const { o, lines, plies } of groups.values()) {
-        o.commonLine = [...lines.entries()].sort((a, b) => b[1] - a[1])[0]?.[0] ?? o.family
-        let shared = plies[0] ?? []
-        for (const p of plies.slice(1)) shared = shared.slice(0, commonPrefix(shared, p))
-        o.moves = shared.slice(0, 12)
-        out.push(o)
-    }
-    return out.sort((a, b) => b.games - a.games || a.family.localeCompare(b.family))
-}
-
+// Each game counts in one course: the one that follows it furthest. When courses tie (the
+// Scotch Game and Scotch Gambit courses both have 3...d6), it goes to the course you play
+// more, by the games only one course fits: someone who always gambits 4.Bc4 or 4.c3 after
+// 3...exd4 has their 3...d6 games in the Scotch Gambit course, not the Scotch Game's.
 export function matchAll(courses: TutorialCourse[], games: PlayerGame[]): Record<string, CourseMatch> {
+    const fits = games.map(game => {
+        let best = -1, ids: string[] = []
+        for (const c of courses) {
+            const f = followedLine(c, game)
+            if (!f) continue
+            if (f.length > best) { best = f.length; ids = [c.id] }
+            else if (f.length === best) ids.push(c.id)
+        }
+        return ids
+    })
+    const onlyOne: Record<string, number> = {}
+    for (const ids of fits) if (ids.length === 1) onlyOne[ids[0]] = (onlyOne[ids[0]] ?? 0) + 1
+    const mine: Record<string, PlayerGame[]> = {}
+    games.forEach((game, i) => {
+        const ids = fits[i]
+        if (ids.length === 0) return
+        // the first course listed wins a tie on that too
+        const id = ids.reduce((a, b) => ((onlyOne[b] ?? 0) > (onlyOne[a] ?? 0) ? b : a))
+        ;(mine[id] ??= []).push(game)
+    })
     const out: Record<string, CourseMatch> = {}
-    for (const c of courses) out[c.id] = matchCourse(c, games)
+    for (const c of courses) out[c.id] = matchCourse(c, mine[c.id] ?? [])
     return out
 }
 
@@ -238,8 +230,9 @@ export function describeLine(m: LineMatch): string {
     return parts.join(' · ')
 }
 
-// The lines most worth your time: ones you leave on your own move, then ones you lose,
-// then ones you simply meet a lot. Lines you've mastered and play cleanly sink.
+// The lines most worth your time: ones you lose (a loss counts most), then ones you leave
+// on your own move, then ones you simply meet a lot. Lines you've mastered and play cleanly sink.
+const LOSS_WEIGHT = 5, MISTAKE_WEIGHT = 3
 export function recommend(courses: TutorialCourse[], matches: Record<string, CourseMatch>, now = Date.now()): Recommendation[] {
     const progress = loadProgress()
     const recs: Recommendation[] = []
@@ -251,7 +244,7 @@ export function recommend(courses: TutorialCourse[], matches: Record<string, Cou
             if (!m || m.games === 0) continue
             const status = statusOf(progress[lineKey(course.id, line.id)], now)
             const mistakes = mistakeCount(m)
-            let score = mistakes * 3 + m.losses * 2 + m.games
+            let score = m.losses * LOSS_WEIGHT + mistakes * MISTAKE_WEIGHT + m.games
             if (status === 'new') score *= 1.5
             else if (status === 'due') score *= 1.3
             else if (status === 'mastered' && mistakes === 0) score *= 0.3
@@ -268,6 +261,7 @@ interface ReportSummary { id: number, report_name: string, player_name: string }
 interface OpeningGame {
     id: number, white_player: string, black_player: string, result: string, opening_moves: string[]
     opening_family?: string, opening_line?: string, opening_category?: string
+    opening_variation?: string, opening_ply?: number
 }
 
 export function toPlayerGame(g: OpeningGame, playerName: string): PlayerGame | null {
@@ -282,6 +276,7 @@ export function toPlayerGame(g: OpeningGame, playerName: string): PlayerGame | n
     return {
         id: g.id, side, score, plies: g.opening_moves ?? [],
         family: g.opening_family, line: g.opening_line, category: g.opening_category,
+        variation: g.opening_variation, openingPly: g.opening_ply,
     }
 }
 

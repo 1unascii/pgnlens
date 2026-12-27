@@ -53,8 +53,24 @@ describe('practice from a position', () => {
     it('starts Stockfish at the strength the link asks for', async () => {
         // out of book, so the strength slider shows
         vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ json: () => Promise.resolve({ moves: [] }) }))
-        renderAt(practiceLink({ fen: '4k3/8/8/8/8/8/4P3/4K3 w - - 0 1', elo: 1200 }))   // a FEN no other test asks the (cached) book about
-        expect(await screen.findByRole('slider')).toHaveValue('6')    // depth 6 is labelled 1200
+        renderAt(practiceLink({ fen: '4k3/8/8/8/8/8/4P3/4K3 w - - 0 1', elo: 693 }))   // a FEN no other test asks the (cached) book about
+        expect(await screen.findByRole('slider')).toHaveValue('693')    // your exact rating, not the nearest level (600)
+    })
+})
+
+describe('checkmate', () => {
+    it('goes away when you take the mating move back', async () => {
+        // Fool's mate: as Black, play Qh4# from the book list
+        vi.stubGlobal('fetch', vi.fn().mockResolvedValue({ json: () => Promise.resolve({ moves: [{ uci: 'd8h4', san: 'Qh4#', white: 1, draws: 1, black: 1 }] }) }))
+        renderAt(practiceLink({ moves: ['f3', 'e5', 'g4'], side: 'black' }))
+        fireEvent.click(await screen.findByText('Qh4#'))
+        const mate = 'Chec\u200Ckmate'
+        expect(screen.getByText(mate)).toBeInTheDocument()
+        expect(document.querySelector('.bg-red-500\\/40')).not.toBeNull()    // the red screen flash
+        const backButtons = screen.getAllByRole('button', { name: '← Back' })
+        fireEvent.click(backButtons[backButtons.length - 1])                  // the move list's Back, not the page's
+        expect(screen.queryByText(mate)).not.toBeInTheDocument()
+        expect(document.querySelector('.bg-red-500\\/40')).toBeNull()
     })
 })
 

@@ -1,0 +1,66 @@
+{
+ "keep_old": [
+  "advance",
+  "classical",
+  "exchange"
+ ],
+ "drop": [
+  2,
+  12,
+  16
+ ],
+ "replace": {
+  "19": {
+   "moves": [
+    "e4",
+    "c6",
+    "d4",
+    "d5",
+    "e5",
+    "Bf5",
+    "g4",
+    "Bg6",
+    "h4",
+    "h5",
+    "e6",
+    "fxe6"
+   ]
+  },
+  "13": {
+   "moves": [
+    "e4",
+    "c6",
+    "d4",
+    "d5",
+    "f3",
+    "dxe4",
+    "fxe4",
+    "e5"
+   ]
+  }
+ },
+ "names": {
+  "0": "Advance: Short Variation 4.Nf3 e6 5.Bd3",
+  "1": "Exchange via 2.Nf3 d5 3.exd5",
+  "3": "Two Knights set-up: 3.Nc3 dxe4 4.Nxe4 Nf6",
+  "4": "2.Nc3 d5 3.exd5 cxd5 4.d4",
+  "5": "Hillbilly Attack: 2.Bc4 d5 3.exd5 cxd5 4.Bb3",
+  "6": "2.f4 d5 3.e5",
+  "7": "2.Nf3 d5 3.e5 Bg4",
+  "8": "Two Knights: 2.Nf3 d5 3.Nc3 (transposes)",
+  "9": "Advance: 4.Bd3 (transposes)",
+  "10": "2.c4 d5 3.cxd5",
+  "11": "2.d3 d5 3.Nd2",
+  "13": "Fantasy Variation: 3.f3",
+  "14": "Advance: Tal Variation 4.h4",
+  "15": "Exchange: 2.Nf3 with 5.Bd3",
+  "17": "Exchange: 2.Nf3 with 5.Nc3 (transposes)",
+  "18": "2.f4 d5 3.exd5",
+  "19": "Advance: Bayonet Attack 4.g4",
+  "20": "Hillbilly Attack: 4.Bb5+",
+  "21": "3.Nc3 dxe4 4.Nxe4 Nf6 5.Ng3",
+  "22": "2.Nf3 d5 3.exd5 cxd5 4.Bb5+ (transposes)",
+  "23": "Advance: 4.c3 (transposes)",
+  "24": "Exchange: 2.Nf3 with 5.c3"
+ }
+}

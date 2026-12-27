@@ -1,0 +1,51 @@
+{
+ "name": "Scotch Gambit",
+ "about": "After 1.e4 e5 2.Nf3 Nc6 3.d4 exd4, gambit instead of retaking: 4.Bc4 (the Scotch Gambit) or 4.c3 (the Göring Gambit). You give a pawn, sometimes two, for fast development and attacking chances against f7 and the black king. Also covers what to play when Black doesn't take on d4 (3...d6, 3...Nf6, 3...d5, 3...Nxd4 and more).",
+ "replace": {
+  "3": {
+   "moves": [
+    "e4",
+    "e5",
+    "Nf3",
+    "Nc6",
+    "d4",
+    "exd4",
+    "Bc4",
+    "h6",
+    "Nxd4",
+    "Nxd4",
+    "Qxd4",
+    "d6",
+    "O-O",
+    "Nf6",
+    "e5",
+    "dxe5",
+    "Bxf7+"
+   ]
+  },
+  "29": {
+   "moves": [
+    "e4",
+    "e5",
+    "Nf3",
+    "Nc6",
+    "d4",
+    "f6",
+    "dxe5",
+    "fxe5",
+    "Bc4",
+    "Nf6",
+    "Ng5",
+    "d5",
+    "exd5",
+    "Na5",
+    "Bb5+",
+    "c6",
+    "dxc6",
+    "Qxd1+",
+    "Kxd1"
+   ]
+  }
+ },
+ "keep_old": []
+}

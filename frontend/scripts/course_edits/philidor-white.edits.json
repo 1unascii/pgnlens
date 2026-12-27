@@ -1,0 +1,162 @@
+{
+ "replace": {
+  "4": {
+   "moves": [
+    "e4",
+    "e5",
+    "Nf3",
+    "d6",
+    "d4",
+    "Nd7",
+    "dxe5",
+    "dxe5",
+    "Bc4",
+    "c6",
+    "O-O",
+    "Be7",
+    "Ng5",
+    "Bxg5",
+    "Qh5",
+    "Qe7",
+    "Qxg5",
+    "Qxg5",
+    "Bxg5"
+   ]
+  },
+  "8": {
+   "moves": [
+    "e4",
+    "e5",
+    "Nf3",
+    "d6",
+    "d4",
+    "f6",
+    "Bc4",
+    "Nc6",
+    "h3",
+    "Nge7",
+    "O-O",
+    "exd4",
+    "Nxd4",
+    "Nxd4",
+    "Qxd4"
+   ]
+  },
+  "12": {
+   "moves": [
+    "e4",
+    "e5",
+    "Nf3",
+    "d6",
+    "d4",
+    "Nf6",
+    "dxe5",
+    "Nxe4",
+    "Qd5",
+    "Nc5",
+    "Bg5",
+    "Be6",
+    "Qxc5",
+    "dxc5",
+    "Bxd8"
+   ]
+  },
+  "16": {
+   "moves": [
+    "e4",
+    "e5",
+    "Nf3",
+    "d6",
+    "d4",
+    "exd4",
+    "Nxd4",
+    "Nf6",
+    "Nc3",
+    "Be7",
+    "Bc4",
+    "O-O",
+    "O-O",
+    "c6",
+    "a3"
+   ]
+  },
+  "22": {
+   "moves": [
+    "e4",
+    "e5",
+    "Nf3",
+    "d6",
+    "d4",
+    "Nc6",
+    "dxe5",
+    "dxe5",
+    "Qxd8+",
+    "Nxd8",
+    "Nxe5",
+    "Bd6",
+    "Nc4",
+    "Bc5",
+    "Nc3",
+    "Nf6",
+    "Bg5",
+    "Ng4",
+    "f3"
+   ]
+  },
+  "24": {
+   "moves": [
+    "e4",
+    "e5",
+    "Nf3",
+    "d6",
+    "d4",
+    "exd4",
+    "Nxd4",
+    "Nf6",
+    "Nc3",
+    "Be7",
+    "Bc4",
+    "a6",
+    "O-O",
+    "b5",
+    "Bd5",
+    "Nxd5",
+    "Nxd5",
+    "O-O",
+    "a4"
+   ]
+  },
+  "10": {
+   "moves": [
+    "e4",
+    "e5",
+    "Nf3",
+    "d6",
+    "d4",
+    "Nc6",
+    "dxe5",
+    "Bg4",
+    "exd6",
+    "Bxd6",
+    "Nc3",
+    "Qf6",
+    "Bb5",
+    "Ne7",
+    "Bg5",
+    "Qg6",
+    "Bxe7"
+   ]
+  }
+ },
+ "names": {
+  "0": "Main line: 3...exd4 4.Nxd4 Nf6 5.Nc3 Be7 6.Bc4",
+  "4": "Hanham: 3...Nd7 4.dxe5 dxe5 5.Bc4, with 7.Ng5!",
+  "8": "3...f6? 4.Bc4",
+  "10": "3...Nc6 4.dxe5 Bg4 5.exd6 Bxd6 6.Nc3",
+  "12": "3...Nf6 4.dxe5 Nxe4 5.Qd5!",
+  "16": "Exchange: 7...c6 8.a3",
+  "22": "5...Nxd8 6.Nxe5 Bd6, with 10.f3!",
+  "24": "Exchange: 6...a6 7.O-O b5 8.Bd5!"
+ },
+ "about": "Against 2...d6, push 3.d4 and fight for the centre. Black either gives it up with 3...exd4, holds e5 with ...Nd7 or ...Nc6, or tries a counter-gambit, and each has a clear answer."
+}

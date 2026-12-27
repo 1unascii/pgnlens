@@ -1,0 +1,69 @@
+{
+ "about": "Meet 1...d6 with 2.Nf3, then d4, Nc3 and Bc4. Covers the Pirc set-ups with ...Nf6 and ...g6, the Philidor-style 2...e5 lines, and 2...c6, 2...e6, 2...Nd7 and 2...Bg4.",
+ "keep_old": [],
+ "replace": {
+  "4": {
+   "moves": [
+    "e4",
+    "d6",
+    "Nf3",
+    "e5",
+    "Bc4",
+    "Bg4",
+    "h3",
+    "Bh5",
+    "g4",
+    "Bg6",
+    "d3",
+    "Nc6",
+    "Nc3",
+    "Nf6",
+    "Bg5",
+    "Be7",
+    "Qd2",
+    "h6",
+    "Bxf6"
+   ]
+  },
+  "5": {
+   "moves": [
+    "e4",
+    "d6",
+    "Nf3",
+    "e5",
+    "Bc4",
+    "Be6",
+    "Bxe6",
+    "fxe6",
+    "d4",
+    "exd4",
+    "Nxd4",
+    "e5",
+    "Ne6"
+   ]
+  },
+  "13": {
+   "moves": [
+    "e4",
+    "d6",
+    "Nf3",
+    "e5",
+    "Bc4",
+    "f5",
+    "d3",
+    "f4",
+    "Nc3",
+    "c6",
+    "Bd2",
+    "g5",
+    "h3",
+    "h5",
+    "Qe2",
+    "Qf6",
+    "O-O-O",
+    "g4",
+    "hxg4"
+   ]
+  }
+ }
+}

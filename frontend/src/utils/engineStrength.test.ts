@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest'
-import { depthForElo, pickRating, loadMyRating } from './engineStrength'
+import { depthForElo, depthForMove, pickRating, loadMyRating } from './engineStrength'
 
 function storage() {
     const store: Record<string, string> = {}
@@ -51,5 +51,28 @@ describe('engine strength from your rating', () => {
         localStorage.setItem('chesscomUsername', '1una5cii')
         vi.stubGlobal('fetch', vi.fn().mockRejectedValue(new Error('offline')))
         expect(await loadMyRating()).toBeNull()
+    })
+})
+
+describe('depthForMove', () => {
+    it('mixes the two nearest depths in proportion to the rating', () => {
+        // 693 is 93/200 of the way from 600 (depth 2) to 800 (depth 3)
+        expect(depthForMove(693, () => 0.46)).toBe(3)
+        expect(depthForMove(693, () => 0.47)).toBe(2)
+        let deeper = 0, n = 0, seed = 1
+        const random = () => (seed = (seed * 16807) % 2147483647) / 2147483647
+        for (; n < 10000; n++) if (depthForMove(693, random) === 3) deeper++
+        expect(deeper / n).toBeCloseTo(0.465, 1)
+    })
+
+    it('plays a labelled rating at its own depth', () => {
+        expect(depthForMove(600, () => 0)).toBe(2)
+        expect(depthForMove(600, () => 0.999)).toBe(2)
+        expect(depthForMove(1800, () => 0.5)).toBe(10)
+    })
+
+    it('stays in range past either end', () => {
+        expect(depthForMove(100)).toBe(1)
+        expect(depthForMove(3500)).toBe(20)
     })
 })

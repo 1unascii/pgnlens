@@ -24,15 +24,17 @@ const STATUS_STYLE: Record<LineStatus, string> = {
 function TutorialCourse() {
     const { courseId } = useParams()
     const navigate = useNavigate()
-    const [course, setCourse] = useState<Course | null | undefined>(undefined)
+    const [courses, setCourses] = useState<Course[] | null | undefined>(undefined)
 
     useEffect(() => {
         loadCourses()
-            .then(all => setCourse(all.find(c => c.id === courseId) ?? null))
-            .catch(() => setCourse(null))
-    }, [courseId])
+            .then(all => setCourses(all))
+            .catch(() => setCourses(null))
+    }, [])
 
-    const courseList = useMemo(() => (course ? [course] : []), [course])
+    const course = courses === undefined ? undefined : courses?.find(c => c.id === courseId) ?? null
+    // Matched against every course, so a game another course fits better isn't counted here
+    const courseList = useMemo(() => courses ?? [], [courses])
     const { data, reportId, pick, matches } = useReportMatches(courseList)
 
     if (course === undefined) return <div className="p-8">Loading...</div>

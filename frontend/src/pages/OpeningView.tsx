@@ -10,7 +10,7 @@ import playSound from '../utils/playSound'
 import { getCapturedPieces, materialAdvantage } from '../utils/chessHelpers'
 import { usePieceSet } from '../utils/usePieceSet'
 import CheckmateOverlay from '../components/shared/CheckmateOverlay'
-import { DEFAULT_DEPTH, depthForElo, loadMyRating } from '../utils/engineStrength'
+import { DEFAULT_ELO, MIN_ELO, MAX_ELO, depthForMove, loadMyRating } from '../utils/engineStrength'
 import EvalBar from '../components/gameview/EvalBar'
 import { useEvalBarSetting, useLiveEval } from '../components/openingview/useLiveEval'
 import { useBoardSize } from '../components/shared/useBoardSize'
@@ -48,7 +48,8 @@ function OpeningView() {
     const [playerColor, setPlayerColor] = useState<'white' | 'black'>('white')
     // A link can ask for a strength (?elo=1500); otherwise your rating, or the default
     const linkElo = Number(search.get('elo')) || 0
-    const [engineDepth, setEngineDepthState] = useState(() => linkElo ? depthForElo(linkElo) : DEFAULT_DEPTH)
+    const clampElo = (elo: number) => Math.min(MAX_ELO, Math.max(MIN_ELO, Math.round(elo)))
+    const [engineElo, setEngineEloState] = useState(() => linkElo ? clampElo(linkElo) : DEFAULT_ELO)
     const [myRating, setMyRating] = useState<MyRating | null>(null)
     const strengthTouched = useRef(linkElo > 0)     // you moved the slider: don't override it
     const [currentOpeningName, setCurrentOpeningName] = useState(lineName)
@@ -139,13 +140,13 @@ function OpeningView() {
         loadMyRating().then(mine => {
             if (!mine) return
             setMyRating(mine)
-            if (!strengthTouched.current) setEngineDepthState(depthForElo(mine.rating))
+            if (!strengthTouched.current) setEngineEloState(clampElo(mine.rating))
         })
     }, [])
 
-    function setEngineDepth(depth: number) {
+    function setEngineElo(elo: number) {
         strengthTouched.current = true
-        setEngineDepthState(depth)
+        setEngineEloState(elo)
     }
 
     // Stockfish WASM setup
@@ -304,7 +305,7 @@ function OpeningView() {
                 moveUCI = pickBookMove(currentBookMoves)
             } else {
                 setIsBookExhausted(true)
-                moveUCI = await getStockfishMove(chess.fen(), engineDepth)
+                moveUCI = await getStockfishMove(chess.fen(), depthForMove(engineElo))
             }
 
             if (moveUCI) {
@@ -313,7 +314,7 @@ function OpeningView() {
         } catch (error) {
             console.error('Computer move failed:', error)
             setIsBookExhausted(true)
-            const moveUCI = await getStockfishMove(chess.fen(), engineDepth)
+            const moveUCI = await getStockfishMove(chess.fen(), depthForMove(engineElo))
             if (moveUCI) {
                 applyMoveAndSound(moveUCI)
             }
@@ -379,6 +380,9 @@ function OpeningView() {
         if (!chess.undo()) return
         setFen(chess.fen())
         setMoveList(prev => prev.slice(0, -1))
+        // Taking back a mating move: the game is on again, so drop the checkmate display
+        setShowCheckmate(false)
+        setActiveCheckSquare(null)
     }
 
     // Reset board back to the starting position
@@ -499,14 +503,14 @@ function OpeningView() {
                     isBookExhausted={isBookExhausted}
                     playerColor={playerColor}
                     isWhiteTurn={chess.turn() === 'w'}
-                    engineDepth={engineDepth}
-                    setEngineDepth={setEngineDepth}
+                    engineElo={engineElo}
+                    setEngineElo={setEngineElo}
                     showEval={showEval}
                     onToggleEval={toggleEval}
                     bookMoves={bookMoves}
                     moveList={moveList}
                     startPly={startPly}
-                    strengthNote={myRating && depthForElo(myRating.rating) === engineDepth
+                    strengthNote={myRating && clampElo(myRating.rating) === engineElo
                         ? `Set from your Chess.com ${myRating.timeClass} rating (${myRating.rating})`
                         : undefined}
                     onToggleColor={toggleColor}

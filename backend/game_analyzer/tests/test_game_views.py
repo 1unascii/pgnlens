@@ -105,6 +105,36 @@ def test_opening_moves_for_tutorial_matching(
     assert game['opening_family'] == 'Ruy Lopez'
     assert game['opening_category'] == 'Open Game'
     assert game['opening_line'].startswith('Ruy Lopez')
+    # its opening line (up to the first comma) and the move that reaches it: 3...a6
+    assert game['opening_variation'] == 'Ruy Lopez: Morphy Defense'
+    assert game['opening_ply'] == 6
+
+
+def test_named_line_is_the_line_its_own_moves_reach():
+    from game_analyzer.pgn_parser import named_line
+    # 3...exd4 4.Bc4 is the Scotch Gambit, its own line, reached on move 7 (4.Bc4)
+    line, ply = named_line(['e2e4', 'e7e5', 'g1f3', 'b8c6', 'd2d4', 'e5d4', 'f1c4'])
+    assert 'Scotch Gambit' in line and ',' not in line
+    assert ply == 7
+    assert named_line([]) == ('', 0)
+
+
+def test_named_line_keeps_the_deepest_name():
+    from game_analyzer.pgn_parser import named_line
+    # 1.e4 e5 2.Qh5 Nf6 3.Qxe5+ is named "King's Pawn Game, Wayward Queen Attack, Kiddie
+    # Countergambit", which cuts to plain "King's Pawn Game". The game already reached the
+    # Wayward Queen Attack on move 3, so that's its line, not the broader name.
+    assert named_line(['e2e4', 'e7e5', 'd1h5', 'g8f6', 'h5e5']) == ("King's Pawn Game: Wayward Queen Attack", 3)
+
+
+def test_named_line_treats_two_spellings_as_one_line():
+    from game_analyzer.pgn_parser import named_line, same_line_key
+    assert same_line_key('Scotch Game: Göring Gambit') == same_line_key('Scotch: Goring Gambit')
+    assert same_line_key("Petrov's Defense: Stafford Gambit") == same_line_key("Petrov's Defence: Stafford Gambit")
+    assert same_line_key('Scotch Game: Göring Gambit') != same_line_key('Scotch Game: Scotch Gambit')
+    # 4.c3 is named "Scotch Game: Göring Gambit"; 4...dxc3 is an older "Scotch: Goring Gambit"
+    # name. Same line, so it keeps the first spelling and ply.
+    assert named_line(['e2e4', 'e7e5', 'g1f3', 'b8c6', 'd2d4', 'e5d4', 'c2c3', 'd4c3']) == ('Scotch Game: Göring Gambit', 7)
 
 
 @pytest.mark.django_db

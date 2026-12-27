@@ -1,0 +1,44 @@
+{% extends "admin/base_site.html" %}
+{% block title %}Openings report | {{ site_title|default:"Django site admin" }}{% endblock %}
+{% block breadcrumbs %}
+<div class="breadcrumbs"><a href="{% url 'admin:index' %}">Home</a> &rsaquo; Openings report</div>
+{% endblock %}
+{% block content %}
+<h1>Openings report</h1>
+<p>
+  The games in every user's reports that no tutorial course covers, by opening line and colour,
+  the most lost first. {{ total_games }} games from {{ total_players }} players;
+  {{ uncovered_games }} of them have no course yet.
+</p>
+<p>
+  Side:
+  {% for value, label in side_choices %}
+    {% if value == side %}<strong>{{ label }}</strong>{% else %}<a href="?side={{ value }}">{{ label }}</a>{% endif %}{% if not forloop.last %} · {% endif %}
+  {% endfor %}
+</p>
+<table style="width: 100%;">
+  <thead>
+    <tr>
+      <th>Opening</th><th>As</th><th>Category</th><th>Games</th><th>W / L / D</th><th>Players</th>
+      <th>Most often</th><th>Moves all its games share</th><th></th>
+    </tr>
+  </thead>
+  <tbody>
+  {% for o in openings %}
+    <tr>
+      <td><strong>{{ o.opening }}</strong></td>
+      <td>{{ o.side }}</td>
+      <td>{{ o.category }}</td>
+      <td>{{ o.games }}</td>
+      <td>{{ o.wins }} / {{ o.losses }} / {{ o.draws }}</td>
+      <td>{{ o.players }}</td>
+      <td>{% if o.common_line != o.opening %}{{ o.common_line }}{% endif %}</td>
+      <td>{{ o.moves_text }}</td>
+      <td><a href="{{ o.practice_url }}" target="_blank" rel="noopener">Practise vs Stockfish</a></td>
+    </tr>
+  {% empty %}
+    <tr><td colspan="9">Every game is in a course.</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

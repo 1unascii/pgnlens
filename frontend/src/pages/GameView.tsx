@@ -15,6 +15,7 @@ import playSound from '../utils/playSound'
 import { getCapturedPieces, materialAdvantage } from '../utils/chessHelpers'
 import { usePieceSet } from '../utils/usePieceSet'
 import PlayPositionButton from '../components/shared/PlayPositionButton'
+import { formatPlayed } from '../utils/gameDate'
 
 function GameView() {
     const pieceSet = usePieceSet()
@@ -358,6 +359,7 @@ function GameView() {
                     totalHalfMoves={FENpositions.length - 1}
                     result={game.result}
                     termination={game.termination}
+                    played={formatPlayed(game.date, game.end_time)}
                     openingFamily={game.opening_family}
                     openingMatch={currentFENMatch?.name ?? null}
                     orientation={boardOrientation}

@@ -1,6 +1,6 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { Chess } from 'chess.js'
-import { matchCourse, recommend, toPlayerGame, gamesFor, describeLine, moveLabel, courseCategory, uncoveredOpenings } from './tutorialRecommend'
+import { matchCourse, matchAll, recommend, toPlayerGame, gamesFor, describeLine, moveLabel, courseCategory } from './tutorialRecommend'
 import type { PlayerGame } from './tutorialRecommend'
 import { recordLearned, recordPractice, lineKey } from './tutorialProgress'
 import type { TutorialCourse } from './tutorialProgress'
@@ -101,6 +101,15 @@ describe('recommending lines', () => {
         expect(recs.map(r => r.line.id)).toEqual(['pianissimo', 'two-knights'])
     })
 
+    it('puts a line you lost above one you only played more often', () => {
+        const games = [
+            ...[1, 2, 3, 4].map(id => game(id, 'e4 e5 Nf3 Nc6 Bc4 Nf6 d3 Be7')),       // four clean wins
+            game(5, 'e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d3', 'white', 'loss'),               // followed, but lost
+        ]
+        const recs = recommend([italian], { italian: matchCourse(italian, games) })
+        expect(recs.map(r => r.line.id)).toEqual(['pianissimo', 'two-knights'])
+    })
+
     it('sinks lines you have mastered and play cleanly', () => {
         const key = lineKey('italian', 'two-knights')
         recordLearned(key)
@@ -140,7 +149,7 @@ describe('report games', () => {
     })
 })
 
-describe('categories and openings with no course', () => {
+describe('categories and when a game is in a course', () => {
     it('puts a course in the category of its first two moves', () => {
         expect(courseCategory(italian)).toBe('Open Game')
         const caro: TutorialCourse = { id: 'caro', name: 'Caro', side: 'black', about: '', lines: [line('a', 'e4 c6 d4 d5')] }
@@ -149,22 +158,43 @@ describe('categories and openings with no course', () => {
         expect(courseCategory(london)).toBe('Closed Game')
     })
 
-    it('groups the games no course covers by opening and colour', () => {
-        const named = (g: PlayerGame, family: string, gameLine: string, category = 'Open Game'): PlayerGame => ({ ...g, family, line: gameLine, category })
+    it("doesn't count a game in a course that stops short of its opening line", () => {
+        const scotch: TutorialCourse = { id: 'scotch', name: 'Scotch', side: 'white', about: '', lines: [line('main', 'e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nxd4 Qxd4'), line('d6', 'e4 e5 Nf3 Nc6 d4 d6 dxe5')] }
+        const gambit: PlayerGame = {
+            ...game(1, 'e4 e5 Nf3 Nc6 d4 exd4 Bc4 Nf6', 'white', 'loss'),
+            family: 'Scotch Game', line: 'Scotch Game: Scotch Gambit, Two Knights Variation', variation: 'Scotch Game: Scotch Gambit', openingPly: 7,
+        }
+        expect(matchCourse(scotch, [gambit]).games).toBe(0)                    // 4.Bc4 isn't a Scotch Game gone wrong
+        const leftEarly: PlayerGame = { ...game(2, 'e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Bc5 Nxc6'), variation: 'Scotch Game: Classical Variation', openingPly: 8 }
+        expect(matchCourse(scotch, [leftEarly]).games).toBe(1)                 // named on Black's 4...Bc5, inside the course: counted
+    })
+
+    it('counts a game named inside the course even when it leaves before your second move', () => {
+        const englund: TutorialCourse = { id: 'englund', name: 'Englund', side: 'black', about: '', lines: [line('main', 'd4 e5 dxe5 Nc6 Nf3 Qe7'), line('c3', 'd4 e5 c3 exd4 cxd4 d5')] }
+        // 2.Nc3 isn't in the course, but the game was already the Englund Gambit after 1...e5
+        const nc3: PlayerGame = { ...game(1, 'd4 e5 Nc3 exd4', 'black'), variation: 'Englund Gambit', openingPly: 2 }
+        expect(matchCourse(englund, [nc3]).games).toBe(1)
+        // 1.d4 d5 2.c4 isn't a London gone wrong: its opening (the Queen's Gambit) is named after it left
+        const london: TutorialCourse = { id: 'london', name: 'London', side: 'white', about: '', lines: [line('main', 'd4 d5 Bf4 Nf6 e3'), line('kid', 'd4 Nf6 Bf4 g6 e3')] }
+        const qg: PlayerGame = { ...game(2, 'd4 d5 c4 e6'), variation: "Queen's Gambit Declined", openingPly: 4 }
+        expect(matchCourse(london, [qg]).games).toBe(0)
+        // A name as broad as "King's Pawn Game" doesn't count: 1.e4 e5 2.a3 isn't an Italian gone wrong
+        const a3: PlayerGame = { ...game(3, 'e4 e5 a3 Nf6'), variation: "King's Pawn Game", openingPly: 1 }
+        expect(matchCourse(italian, [a3]).games).toBe(0)
+    })
+
+    it('counts a game in the course that fits it best, and ties in the one you play more', () => {
+        const scotch: TutorialCourse = { id: 'scotch', name: 'Scotch', side: 'white', about: '', lines: [line('main', 'e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nxd4 Qxd4'), line('d6', 'e4 e5 Nf3 Nc6 d4 d6 dxe5')] }
+        const gambit: TutorialCourse = { id: 'gambit', name: 'Scotch Gambit', side: 'white', about: '', lines: [line('main', 'e4 e5 Nf3 Nc6 d4 exd4 Bc4 Nf6 e5'), line('d6', 'e4 e5 Nf3 Nc6 d4 d6 dxe5')] }
         const games = [
-            named(game(1, 'e4 e5 Nf3 Nc6 Bc4 Bc5'), 'Italian Game', 'Italian Game: Giuoco Piano'),        // the course covers it
-            named(game(2, 'd4 e5 dxe5 Nc6', 'black', 'loss'), 'Englund Gambit', 'Englund Gambit', 'Semi-Closed Game'),
-            named(game(3, 'd4 e5 dxe5 Nc6 Nf3 Qe7', 'black', 'win'), 'Englund Gambit', 'Englund Gambit Complex', 'Semi-Closed Game'),
-            named(game(4, 'd4 e5 d5', 'black', 'draw'), 'Englund Gambit', 'Englund Gambit', 'Semi-Closed Game'),
-            named(game(5, 'e4 e5 Nf3 Nc6 Nc3'), 'Three Knights Opening', 'Three Knights Opening'),
-            named(game(6, 'e4'), 'No moves played', ''),                                                      // nothing to teach
+            { ...game(1, 'e4 e5 Nf3 Nc6 d4 exd4 Bc4 Nf6 e5'), variation: 'Scotch Game: Scotch Gambit', openingPly: 7 },
+            { ...game(2, 'e4 e5 Nf3 Nc6 d4 exd4 Bc4 Bc5'), variation: 'Scotch Game: Scotch Gambit', openingPly: 7 },
+            { ...game(3, 'e4 e5 Nf3 Nc6 d4 d6 Bc4'), variation: 'Scotch: 3...d6', openingPly: 6 },   // both courses fit it to move 6
         ]
-        const open = uncoveredOpenings([italian], games)
-        expect(open.map(o => `${o.family}/${o.side}/${o.games}`)).toEqual(['Englund Gambit/black/3', 'Three Knights Opening/white/1'])
-        const englund = open[0]
-        expect([englund.wins, englund.losses, englund.draws]).toEqual([1, 1, 1])
-        expect(englund.commonLine).toBe('Englund Gambit')
-        expect(englund.category).toBe('Semi-Closed Game')
-        expect(englund.moves).toEqual(['d2d4', 'e7e5'])           // what all three games share
+        const m = matchAll([scotch, gambit], games)
+        expect(m.gambit.games).toBe(3)          // the tie goes to the course you play (two gambit games)
+        expect(m.scotch.games).toBe(0)
+        // With only the Scotch Game course, the 3...d6 game is still a Scotch Game game
+        expect(matchAll([scotch], games).scotch.games).toBe(1)
     })
 })

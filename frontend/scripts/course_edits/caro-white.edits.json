@@ -1,0 +1,48 @@
+{
+ "about": "Meet 1...c6 with 2.Nf3. Black usually goes 2...d5, and after 3.exd5 cxd5 4.d4 you get exchange positions with easy development. Also covers 2...d6, 2...e6 (with 3.d4 d5 4.e5), 2...g6 and the 3.Nc3 Qa5 lines.",
+ "keep_old": [],
+ "replace": {
+  "7": {
+   "moves": [
+    "e4",
+    "c6",
+    "Nf3",
+    "e6",
+    "d4",
+    "d5",
+    "e5",
+    "c5",
+    "c3",
+    "Nc6",
+    "Bb5",
+    "Bd7",
+    "Bxc6",
+    "Bxc6",
+    "O-O"
+   ]
+  },
+  "17": {
+   "moves": [
+    "e4",
+    "c6",
+    "Nf3",
+    "g6",
+    "d4",
+    "Bg7",
+    "Nc3",
+    "d5",
+    "e5",
+    "Bg4",
+    "Be2",
+    "e6",
+    "h3",
+    "Bxf3",
+    "Bxf3",
+    "Ne7",
+    "Bg5",
+    "O-O",
+    "Qd2"
+   ]
+  }
+ }
+}
