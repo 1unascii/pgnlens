@@ -43,7 +43,7 @@ function GameView() {
     const [FENMatches, setFENMatches] = useState<{ name: string, halfMove: number }[]>([])
 
     useEffect(() => {
-        fetch('/data/eco.json')
+        fetch('/data/eco.json', { cache: 'no-cache' })
             .then(response => response.json())
             .then(data => setEcoLookup(data))
     }, [])

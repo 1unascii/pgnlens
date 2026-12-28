@@ -26,7 +26,7 @@ function OpeningIndex() {
     const [columnsPerRow, setColumnsPerRow] = useState(5)
 
     useEffect(() => {
-        fetch('/data/openings.json')
+        fetch('/data/openings.json', { cache: 'no-cache' })
             .then(response => response.json())
             .then(data => setOpenings(data))
     }, [])

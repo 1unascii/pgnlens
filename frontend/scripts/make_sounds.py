@@ -1,26 +1,30 @@
 """Make PGN Lens's own board sounds into public/sound/pgnlens/ (so no third-party sound licences).
 
-Run from the frontend folder:  python scripts/make_sounds.py
-Standard library only. Move is a short wooden knock, Capture two knocks, Check a soft chime,
-Error a low buzz.
+Run from the frontend folder:  python scripts/make_sounds.py   (needs: pip install lameenc)
+Move is a short wooden knock, Capture two knocks, Check a soft chime, Error a low buzz.
+Written as MP3: the server (nginx) and whitenoise both know .mp3 as audio/mpeg, but send .wav
+as application/octet-stream, which Safari may refuse to play.
 """
 import math
 import random
 import struct
-import wave
+
+import lameenc
 
 random.seed(7)
 SR = 22050
 
 
 def write(name, samples):
-    w = wave.open(f'public/sound/pgnlens/{name}.wav', 'wb')
-    w.setnchannels(1)
-    w.setsampwidth(2)
-    w.setframerate(SR)
     peak = max(abs(s) for s in samples) or 1
-    w.writeframes(b''.join(struct.pack('<h', int(s / peak * 0.9 * 32767)) for s in samples))
-    w.close()
+    pcm = b''.join(struct.pack('<h', int(s / peak * 0.9 * 32767)) for s in samples)
+    enc = lameenc.Encoder()
+    enc.set_bit_rate(96)
+    enc.set_in_sample_rate(SR)
+    enc.set_channels(1)
+    enc.set_quality(2)
+    with open(f'public/sound/pgnlens/{name}.mp3', 'wb') as f:
+        f.write(enc.encode(pcm) + enc.flush())
 
 
 def knock(f, dur, decay, noise=0.6):

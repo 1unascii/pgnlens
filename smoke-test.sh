@@ -46,7 +46,7 @@ else
 fi
 
 # Sound files accessible (our own sounds; a missing file would get the app's HTML, so check the type)
-TYPE=$(curl -sf -o /dev/null -w "%{content_type}" "$URL/sound/pgnlens/Move.wav")
+TYPE=$(curl -sf -o /dev/null -w "%{content_type}" "$URL/sound/pgnlens/Move.mp3")
 case "$TYPE" in audio/*) true ;; *) false ;; esac
 check $? "Sound files accessible ($TYPE)"
 

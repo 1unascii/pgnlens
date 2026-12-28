@@ -94,7 +94,7 @@ function OpeningView() {
 
     useEffect(() => {
         if (fromPosition) return
-        fetch('/data/openings.json')
+        fetch('/data/openings.json', { cache: 'no-cache' })
             .then(r => r.json())
             .then(data => {
                 const lineData = data[familyName]?.lines?.[lineName]

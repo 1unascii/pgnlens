@@ -147,7 +147,7 @@ let cached: Promise<TutorialCourse[]> | null = null
 
 export function loadCourses(): Promise<TutorialCourse[]> {
     if (!cached) {
-        cached = fetch('/data/tutorials.json')
+        cached = fetch('/data/tutorials.json', { cache: 'no-cache' })   // ask the server each time: courses change with each deploy
             .then(r => r.json())
             .then(d => d.courses as TutorialCourse[])
             .catch(e => { cached = null; throw e })
