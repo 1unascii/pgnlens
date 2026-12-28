@@ -45,9 +45,14 @@ else
     echo "  ⊘ Could not find JS bundle filename (OK if SPA)"
 fi
 
-# Sound files accessible
-curl -sf "$URL/sound/lichess/standard/Move.mp3" > /dev/null
-check $? "Sound files accessible"
+# Sound files accessible (our own sounds; a missing file would get the app's HTML, so check the type)
+TYPE=$(curl -sf -o /dev/null -w "%{content_type}" "$URL/sound/pgnlens/Move.wav")
+case "$TYPE" in audio/*) true ;; *) false ;; esac
+check $? "Sound files accessible ($TYPE)"
+
+# Stockfish's GPL licence is served next to the engine (the Credits page links it)
+curl -sf "$URL/static/stockfish/Copying.txt" | grep -q "GNU GENERAL PUBLIC LICENSE"
+check $? "Stockfish licence served"
 
 # Piece images accessible
 curl -sf "$URL/piece/cburnett/wK.svg" > /dev/null 2>&1

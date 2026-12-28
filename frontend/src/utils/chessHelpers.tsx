@@ -73,8 +73,12 @@ export function makePieceSet(theme?: string, extension?: string) {
     const pieceSet: Record<string, () => React.JSX.Element> = {}
     for (const code of PIECE_CODES) {
         pieceSet[code] = () => (
-            <img src={pieceImage(code, theme ?? getPieceTheme(), extension)} alt={code}
-                style={{ width: '100%', height: '100%' }} />
+            // Not draggable and not a touch target itself: on phones a touch on an <img> starts the
+            // browser's own image drag or long-press menu, which cancels the board's drag. The
+            // touch goes to the piece's wrapper, which the board listens to.
+            <img src={pieceImage(code, theme ?? getPieceTheme(), extension)} alt={code} draggable={false}
+                style={{ width: '100%', height: '100%', pointerEvents: 'none', userSelect: 'none',
+                    WebkitUserSelect: 'none', WebkitTouchCallout: 'none' }} />
         )
     }
     return pieceSet

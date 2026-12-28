@@ -15,6 +15,7 @@ import EvalBar from '../components/gameview/EvalBar'
 import { useEvalBarSetting, useLiveEval } from '../components/openingview/useLiveEval'
 import { useBoardSize } from '../components/shared/useBoardSize'
 import type { MyRating } from '../utils/engineStrength'
+import { useTapToMove } from '../components/shared/useTapToMove'
 
 // Cache API responses so we don't re-fetch the same position
 const bookMoveCache = new Map<string, { moves: BookMove[], opening?: { name: string } }>()
@@ -403,6 +404,9 @@ function OpeningView() {
         }
     }
 
+    // Tap a piece, then a square (phones); only on your turn
+    const tap = useTapToMove(fen, onDrop, fen.split(' ')[1] === playerColor[0])
+
     if (startError) return <div className="p-4">{startError}</div>
     if (!initialized) return <div className="p-4">Loading...</div>
 
@@ -451,6 +455,7 @@ function OpeningView() {
                     <Chessboard options={{
                         position: fen,
                         onPieceDrop: onDrop,
+                        onSquareClick: tap.onSquareClick,
                         boardOrientation: playerColor,
                         pieces: pieceSet,
                         darkSquareStyle: { backgroundColor: '#999' },
@@ -473,6 +478,7 @@ function OpeningView() {
                                     backgroundColor: 'rgba(59, 130, 246, 0.4)',
                                 },
                             } : {}),
+                            ...tap.squareStyles,
                         },
                         arrows: hoveredMove ? [{
                             startSquare: hoveredMove.slice(0, 2),

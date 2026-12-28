@@ -16,6 +16,7 @@ import { getCapturedPieces, materialAdvantage } from '../utils/chessHelpers'
 import { usePieceSet } from '../utils/usePieceSet'
 import PlayPositionButton from '../components/shared/PlayPositionButton'
 import { formatPlayed } from '../utils/gameDate'
+import { useTapToMove } from '../components/shared/useTapToMove'
 
 function GameView() {
     const pieceSet = usePieceSet()
@@ -249,6 +250,9 @@ function GameView() {
         }
     }
 
+    // Tap a piece, then a square, to explore a move (phones)
+    const tap = useTapToMove(shownFen, onExploreDrop)
+
     if (!game || FENpositions.length === 0 || !shownFen) return <div>Loading...</div>
 
     // Find the most recent opening match for this position
@@ -319,18 +323,22 @@ function GameView() {
                             <Chessboard options={{
                                 position: shownFen,
                                 onPieceDrop: onExploreDrop,       // drag a piece to explore a move
+                                onSquareClick: tap.onSquareClick,
                                 arrows,
                                 pieces: pieceSet,
                                 darkSquareStyle: { backgroundColor: '#999' },
                                 lightSquareStyle: { backgroundColor: '#ddd' },
                                 boardOrientation: boardOrientation,
-                                squareStyles: activeCheckSquare ? {
-                                    [activeCheckSquare]: {
-                                        backgroundColor: 'rgba(255, 0, 0, 0.5)',
-                                        transition: 'background-color 0.8s ease-out',
-                                        animation: 'king-wiggle 0.4s ease-in-out',
-                                    }
-                                } : {},
+                                squareStyles: {
+                                    ...(activeCheckSquare ? {
+                                        [activeCheckSquare]: {
+                                            backgroundColor: 'rgba(255, 0, 0, 0.5)',
+                                            transition: 'background-color 0.8s ease-out',
+                                            animation: 'king-wiggle 0.4s ease-in-out',
+                                        }
+                                    } : {}),
+                                    ...tap.squareStyles,
+                                },
                             }} />
                         </div>
                     </div>

@@ -35,12 +35,12 @@ function Credits() {
                     in your browser, as the WebAssembly build{' '}
                     <a href="https://github.com/nmrugg/stockfish.js" target="_blank" rel="noreferrer" className="underline">stockfish.js</a>{' '}
                     by Nathan Rugg. Stockfish is free software by the Stockfish developers, licensed under the{' '}
-                    <Licence name="GPLv3+" />. You can read the licence <a href="/stockfish/Copying.txt" className="underline">here</a>,
+                    <Licence name="GPLv3+" />. You can read the licence <a href={`${import.meta.env.BASE_URL}stockfish/Copying.txt`} className="underline">here</a>,
                     and the source code is at{' '}
                     <a href="https://github.com/official-stockfish/Stockfish" target="_blank" rel="noreferrer" className="underline">github.com/official-stockfish/Stockfish</a>{' '}
                     and{' '}
                     <a href="https://github.com/nmrugg/stockfish.js" target="_blank" rel="noreferrer" className="underline">github.com/nmrugg/stockfish.js</a>.
-                    The files PGN Lens serves (<code>/stockfish/stockfish.js</code> and <code>/stockfish/stockfish.wasm</code>)
+                    The files PGN Lens serves (<code>stockfish/stockfish.js</code> and <code>stockfish/stockfish.wasm</code>)
                     are its version 18 "lite single" build (<code>stockfish-18-lite-single</code>), unchanged.
                 </p>
             </section>

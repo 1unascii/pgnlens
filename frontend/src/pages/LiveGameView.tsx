@@ -8,6 +8,7 @@ import { useBoardSize } from '../components/shared/useBoardSize'
 import playSound from '../utils/playSound'
 import { getCapturedPieces, materialAdvantage } from '../utils/chessHelpers'
 import { usePieceSet } from '../utils/usePieceSet'
+import { useTapToMove } from '../components/shared/useTapToMove'
 
 // Piece values for material score
 const PIECE_VALUES: Record<string, number> = {
@@ -327,6 +328,9 @@ function LiveGameView() {
         })
     }
 
+    // Tap a piece, then a square (phones); only on your turn
+    const tap = useTapToMove(fen, onDrop, fen.split(' ')[1] === myColor[0])
+
     return (
         <div className="max-w-6xl mx-auto p-2 sm:p-4">
             {/* Side panel beside the board on wide screens, under it on phones */}
@@ -348,17 +352,21 @@ function LiveGameView() {
                         <Chessboard options={{
                             position: fen,
                             onPieceDrop: onDrop,
+                            onSquareClick: tap.onSquareClick,
                             boardOrientation: myColor,
                             pieces: pieceSet,
                             darkSquareStyle: { backgroundColor: '#999' },
                             lightSquareStyle: { backgroundColor: '#ddd' },
-                            squareStyles: activeCheckSquare ? {
-                                [activeCheckSquare]: {
-                                    backgroundColor: 'rgba(255, 0, 0, 0.5)',
-                                    transition: 'background-color 0.8s ease-out',
-                                    animation: 'king-wiggle 0.4s ease-in-out',
-                                }
-                            } : {},
+                            squareStyles: {
+                                ...(activeCheckSquare ? {
+                                    [activeCheckSquare]: {
+                                        backgroundColor: 'rgba(255, 0, 0, 0.5)',
+                                        transition: 'background-color 0.8s ease-out',
+                                        animation: 'king-wiggle 0.4s ease-in-out',
+                                    }
+                                } : {}),
+                                ...tap.squareStyles,
+                            },
                         }} />
                     </div>
 

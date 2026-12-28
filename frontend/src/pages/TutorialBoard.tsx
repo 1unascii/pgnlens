@@ -15,6 +15,7 @@ import {
     loadCourses, dueLines, lineKey, isLearnerMove, recordLearned, recordPractice, daysUntil, nextToTrain, soonestDue,
 } from '../utils/tutorialProgress'
 import type { TutorialCourse, TutorialLine } from '../utils/tutorialProgress'
+import { useTapToMove } from '../components/shared/useTapToMove'
 
 type Mode = 'learn' | 'practice'
 interface Item { course: TutorialCourse, line: TutorialLine }
@@ -204,6 +205,7 @@ function LineRun({ item, mode, fixedMode, onMode, onAgain, next }: LineRunProps)
 
     const done = ply >= moves.length
     const yourTurn = !done && !viewing && isLearnerMove(ply, side)
+    const tap = useTapToMove(fen, onDrop, yourTurn)
 
     // Step through the moves played; going forward stops at the live position
     function goTo(n: number) {
@@ -316,6 +318,7 @@ function LineRun({ item, mode, fixedMode, onMode, onAgain, next }: LineRunProps)
                 <Chessboard options={{
                     position: shown.fen,
                     onPieceDrop: onDrop,
+                    onSquareClick: tap.onSquareClick,
                     boardOrientation: side,
                     allowDragging: yourTurn,
                     pieces: pieceSet,
@@ -333,6 +336,7 @@ function LineRun({ item, mode, fixedMode, onMode, onAgain, next }: LineRunProps)
                                 ? { animation: 'kingPulse 2.5s ease-in-out infinite' }
                                 : { backgroundColor: 'rgba(255, 0, 0, 0.5)', animation: 'king-wiggle 0.4s ease-in-out' },
                         } : {}),
+                        ...tap.squareStyles,
                     },
                     arrows: arrow ? [{ startSquare: arrow.from, endSquare: arrow.to, color: 'rgba(34, 197, 94, 0.8)' }] : [],
                 }} />
