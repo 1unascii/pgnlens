@@ -1,4 +1,4 @@
-"""Make PGN Lens's own board sounds into public/sound/pgnlens/ (so no third-party sound licences).
+"""Make PGN Lens's own board sounds into public/sound/pgnlens/ (so no third-party sound licenses).
 
 Run from the frontend folder:  python scripts/make_sounds.py   (needs: pip install lameenc)
 Move is a short wooden knock, Capture two knocks, Check a soft chime, Error a low buzz.

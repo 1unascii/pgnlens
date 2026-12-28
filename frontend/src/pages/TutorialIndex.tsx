@@ -67,7 +67,7 @@ function TutorialIndex() {
     const categories = CATEGORY_ORDER.filter(c => courses.some(course => courseCategory(course) === c))
 
     return (
-        <div className="max-w-7xl mx-auto p-8">
+        <div className="max-w-7xl mx-auto p-4 sm:p-8">
             <h1 className="text-2xl font-bold mb-2">Opening Tutorials</h1>
             <p className="text-sm text-gray-500 mb-6">
                 Learn a line move by move with explanations, then practise it from memory.
@@ -115,9 +115,10 @@ function TutorialIndex() {
                         <div
                             key={course.id}
                             onClick={() => navigate(`/tutorials/${course.id}`)}
-                            className="cursor-pointer w-64 border rounded p-3 hover:bg-gray-100 dark:hover:bg-gray-700"
+                            className="cursor-pointer w-full sm:w-64 border rounded p-3 hover:bg-gray-100 dark:hover:bg-gray-700"
                         >
-                            <div className="w-58 h-58 mb-2">
+                            {/* One course fills a phone's width; 256px cards side by side above that */}
+                            <div className="w-full aspect-square sm:w-58 sm:h-58 mb-2">
                                 <Chessboard options={{
                                     position: finalFen(course.lines[0]),
                                     pieces: pieceSet,

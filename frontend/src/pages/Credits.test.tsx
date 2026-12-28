@@ -19,7 +19,7 @@ describe('Credits', () => {
         expect(readdirSync(resolve(PUBLIC, 'piece')).sort()).toEqual([...PIECE_THEMES].sort())
     })
 
-    it('the build copies Stockfish\'s licence next to the engine', () => {
+    it('the build copies Stockfish\'s license next to the engine', () => {
         const script = readFileSync(resolve(__dirname, '../../scripts/copy-stockfish.mjs'), 'utf-8')
         expect(script).toContain("'Copying.txt'")
         expect(existsSync(resolve(__dirname, '../../node_modules/stockfish/Copying.txt'))).toBe(true)
@@ -27,7 +27,7 @@ describe('Credits', () => {
         expect(pkg.scripts.prebuild).toContain('copy-stockfish')
     })
 
-    it('shows Stockfish\'s licence and source', () => {
+    it('shows Stockfish\'s license and source', () => {
         render(<MemoryRouter><Credits /></MemoryRouter>)
         expect(screen.getByRole('link', { name: 'github.com/official-stockfish/Stockfish' })).toBeInTheDocument()
         expect(screen.getByText('Shahi Ivory')).toBeInTheDocument()

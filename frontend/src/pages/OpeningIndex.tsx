@@ -14,6 +14,9 @@ interface OpeningFamily {
     lines: Record<string, OpeningLine>
 }
 
+const CARD_PX = 160     // an opening card's width (its board is 18px less: padding and border)
+const GAP_PX = 12
+
 function OpeningIndex() {
     const pieceSet = usePieceSet()
     const navigate = useNavigate()
@@ -24,6 +27,7 @@ function OpeningIndex() {
     const [visibleRows, setVisibleRows] = useState(rowsPerPage)
     const gridRef = useRef<HTMLDivElement>(null)
     const [columnsPerRow, setColumnsPerRow] = useState(5)
+    const [cardPx, setCardPx] = useState(CARD_PX)
 
     useEffect(() => {
         fetch('/data/openings.json', { cache: 'no-cache' })
@@ -36,9 +40,15 @@ function OpeningIndex() {
         function measure() {
             if (gridRef.current) {
                 const width = gridRef.current.clientWidth
-                const cardWidth = 160 + 12 // 10rem + gap
-                const tolerance = cardWidth * 0.25 // allow cards to overlap a bit before dropping a column
-                setColumnsPerRow(Math.max(1, Math.floor((width + tolerance) / cardWidth)))
+                const cardWidth = CARD_PX + GAP_PX
+                const tolerance = cardWidth * 0.25 // squeeze the cards a little before dropping a column
+                // At least two to a row (a phone fits two smaller cards rather than one with a gap)
+                const columns = Math.max(2, Math.floor((width + tolerance) / cardWidth))
+                setColumnsPerRow(columns)
+                // Cards share the row out exactly: on a phone two fill it, and on a wider screen
+                // they shrink a little rather than the last one being cut off
+                const share = Math.floor((width - GAP_PX * (columns - 1)) / columns)
+                setCardPx(columns === 2 ? share : Math.min(CARD_PX, share))
             }
         }
         measure()
@@ -46,7 +56,7 @@ function OpeningIndex() {
         return () => window.removeEventListener('resize', measure)
     }, [])
 
-    const contentWidth = columnsPerRow * 160 + (columnsPerRow - 1) * 12
+    const contentWidth = columnsPerRow * cardPx + (columnsPerRow - 1) * GAP_PX
 
 
     function startPractice(familyName: string, lineName: string) {
@@ -54,7 +64,7 @@ function OpeningIndex() {
     }
 
     return (
-        <div className="max-w-7xl mx-auto p-8">
+        <div className="max-w-7xl mx-auto p-4 sm:p-8">
             <h1 className="text-2xl font-bold mb-4">Practice Openings</h1>
 
             {/* Search filter */}
@@ -89,11 +99,12 @@ function OpeningIndex() {
                                         onClick={() => setExpandedFamily(
                                             expandedFamily === familyName ? null : familyName
                                         )}
-                                        className={`cursor-pointer shrink-0 w-40 border rounded p-2
+                                        style={{ width: cardPx }}
+                                        className={`cursor-pointer shrink-0 border rounded p-2
                                                     hover:bg-gray-100 dark:hover:bg-gray-700
                                                     ${expandedFamily === familyName ? 'ring-2 ring-blue-500' : ''}`}
                                     >
-                                        <div className="w-36 h-36 mb-1">
+                                        <div className="mb-1" style={{ width: cardPx - 18, height: cardPx - 18 }}>
                                             <Chessboard options={{
                                                 position: Object.values(family.lines)[0].fen,
                                                 pieces: pieceSet,

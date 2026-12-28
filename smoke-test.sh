@@ -50,9 +50,9 @@ TYPE=$(curl -sf -o /dev/null -w "%{content_type}" "$URL/sound/pgnlens/Move.mp3")
 case "$TYPE" in audio/*) true ;; *) false ;; esac
 check $? "Sound files accessible ($TYPE)"
 
-# Stockfish's GPL licence is served next to the engine (the Credits page links it)
+# Stockfish's GPL license is served next to the engine (the Credits page links it)
 curl -sf "$URL/static/stockfish/Copying.txt" | grep -q "GNU GENERAL PUBLIC LICENSE"
-check $? "Stockfish licence served"
+check $? "Stockfish license served"
 
 # Piece images accessible
 curl -sf "$URL/piece/cburnett/wK.svg" > /dev/null 2>&1

@@ -7,8 +7,8 @@ const DEFAULT_THEME = 'damask'
 const THEME_KEY = 'pieceSet'
 
 // Every set in public/piece/. The first four are drawn for PGN Lens
-// (scripts/make_piece_sets.py and damask); the rest are open-licence sets from Lichess that
-// allow commercial use. Their authors and licences are on the Credits page (pages/Credits.tsx).
+// (scripts/make_piece_sets.py and damask); the rest are open-license sets from Lichess that
+// allow commercial use. Their authors and licenses are on the Credits page (pages/Credits.tsx).
 export const PIECE_THEMES = [
     'artdeco', 'artnouveau', 'gothic', 'damask',
     'cburnett', 'celtic', 'chessnut', 'fantasy', 'firi', 'kiwen-suwi', 'letter', 'merida',

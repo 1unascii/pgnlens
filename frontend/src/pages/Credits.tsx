@@ -1,9 +1,9 @@
 import { pieceThemeName } from '../utils/chessHelpers'
 import { PIECE_CREDITS } from '../utils/pieceCredits'
 
-// Who made the things PGN Lens uses, and under which licence.
+// Who made the things PGN Lens uses, and under which license.
 
-const LICENCES: Record<string, string> = {
+const LICENSES: Record<string, string> = {
     'GPLv2+': 'https://www.gnu.org/licenses/old-licenses/gpl-2.0.html',
     'GPLv3+': 'https://www.gnu.org/licenses/gpl-3.0.html',
     'AGPLv3+': 'https://www.gnu.org/licenses/agpl-3.0.html',
@@ -17,15 +17,15 @@ const LICENCES: Record<string, string> = {
 }
 
 
-function Licence({ name }: { name: string }) {
-    const url = LICENCES[name]
+function License({ name }: { name: string }) {
+    const url = LICENSES[name]
     return url ? <a href={url} target="_blank" rel="noreferrer" className="underline">{name}</a> : <>{name}</>
 }
 
 function Credits() {
     return (
         <div className="max-w-3xl mx-auto p-8 space-y-8">
-            <h1 className="text-2xl font-bold">Credits and licences</h1>
+            <h1 className="text-2xl font-bold">Credits and licenses</h1>
 
             <section className="space-y-2">
                 <h2 className="text-xl font-semibold">Stockfish</h2>
@@ -35,7 +35,7 @@ function Credits() {
                     in your browser, as the WebAssembly build{' '}
                     <a href="https://github.com/nmrugg/stockfish.js" target="_blank" rel="noreferrer" className="underline">stockfish.js</a>{' '}
                     by Nathan Rugg. Stockfish is free software by the Stockfish developers, licensed under the{' '}
-                    <Licence name="GPLv3+" />. You can read the licence <a href={`${import.meta.env.BASE_URL}stockfish/Copying.txt`} className="underline">here</a>,
+                    <License name="GPLv3+" />. You can read the license <a href={`${import.meta.env.BASE_URL}stockfish/Copying.txt`} className="underline">here</a>,
                     and the source code is at{' '}
                     <a href="https://github.com/official-stockfish/Stockfish" target="_blank" rel="noreferrer" className="underline">github.com/official-stockfish/Stockfish</a>{' '}
                     and{' '}
@@ -51,7 +51,7 @@ function Credits() {
                 <table className="w-full text-sm">
                     <thead>
                         <tr className="text-left border-b border-gray-300 dark:border-gray-700">
-                            <th className="py-1 pr-4">Set</th><th className="py-1 pr-4">Author</th><th className="py-1">Licence</th>
+                            <th className="py-1 pr-4">Set</th><th className="py-1 pr-4">Author</th><th className="py-1">License</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -59,7 +59,7 @@ function Credits() {
                             <tr key={c.set} className="border-b border-gray-200 dark:border-gray-800">
                                 <td className="py-1 pr-4">{pieceThemeName(c.set)}</td>
                                 <td className="py-1 pr-4">{c.author}</td>
-                                <td className="py-1"><Licence name={c.licence} /></td>
+                                <td className="py-1"><License name={c.license} /></td>
                             </tr>
                         ))}
                     </tbody>
@@ -77,15 +77,15 @@ function Credits() {
                     <a href="https://github.com/lichess-org/chess-openings" target="_blank" rel="noreferrer" className="underline">Lichess opening list</a>{' '}
                     and the Lichess opening explorer (games from the{' '}
                     <a href="https://database.lichess.org/" target="_blank" rel="noreferrer" className="underline">Lichess database</a>),
-                    released as <Licence name="CC0 1.0" />. Thank you, Lichess.
+                    released as <License name="CC0 1.0" />. Thank you, Lichess.
                 </p>
             </section>
 
             <section className="space-y-2">
                 <h2 className="text-xl font-semibold">Libraries</h2>
                 <ul className="list-disc pl-6">
-                    <li><a href="https://github.com/jhlywa/chess.js" target="_blank" rel="noreferrer" className="underline">chess.js</a> by Jeff Hlywa, <Licence name="BSD-2-Clause" /></li>
-                    <li><a href="https://github.com/Clariity/react-chessboard" target="_blank" rel="noreferrer" className="underline">react-chessboard</a> by Ryan Gregory, <Licence name="MIT" /></li>
+                    <li><a href="https://github.com/jhlywa/chess.js" target="_blank" rel="noreferrer" className="underline">chess.js</a> by Jeff Hlywa, <License name="BSD-2-Clause" /></li>
+                    <li><a href="https://github.com/Clariity/react-chessboard" target="_blank" rel="noreferrer" className="underline">react-chessboard</a> by Ryan Gregory, <License name="MIT" /></li>
                 </ul>
             </section>
 

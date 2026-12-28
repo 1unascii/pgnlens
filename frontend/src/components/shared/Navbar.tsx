@@ -156,7 +156,7 @@ function Navbar() {
                 <Outlet />
             </main>
             <footer className="bg-white dark:bg-gray-900 text-gray-500 text-xs text-center py-3">
-                <Link to="/credits" className="hover:underline">Credits and licences</Link>
+                <Link to="/credits" className="hover:underline">Credits and licenses</Link>
             </footer>
         </div>
     )

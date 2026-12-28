@@ -7,7 +7,7 @@ import { usePieceTheme } from '../../utils/usePieceSet'
 
 interface MiniBoardProps {
     fen: string
-    size?: number
+    size?: number | string     // px, or a CSS width such as '100%' (the board stays square)
     pieceTheme?: string
     flipped?: boolean          // Black at the bottom
 }
@@ -34,7 +34,7 @@ function MiniBoard({ fen, size = 96, pieceTheme, flipped = false }: MiniBoardPro
             data-testid="mini-board"
             style={{
                 width: size,
-                height: size,
+                aspectRatio: '1',
                 display: 'grid',
                 gridTemplateColumns: 'repeat(8, 1fr)',
                 gridTemplateRows: 'repeat(8, 1fr)',

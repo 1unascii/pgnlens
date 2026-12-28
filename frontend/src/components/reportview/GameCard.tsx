@@ -8,7 +8,7 @@ interface GameCardProps {
     playerName?: string
 }
 
-const THUMB_PX = 168
+// On wider screens: a 168px board (+ 2 x 8px padding + 2 x 2px border = 188px card)
 
 // One game as a thumbnail tile: the board one move past its named opening (so games in the
 // same opening look different), seen from the report player's side, with the players and result.
@@ -32,14 +32,12 @@ function GameCard({ game, variant = 'child', playerName }: GameCardProps) {
     const background = variant === 'childOfChild' ? 'bg-gray-100 dark:bg-gray-700' : 'bg-gray-50 dark:bg-gray-800'
 
     return (
-        <Link to={linkTarget} className="block">
-            <div
-                className={`border-2 ${border} ${background} rounded p-2 hover:shadow-md transition-shadow`}
-                style={{ width: THUMB_PX + 18 }}
-            >
+        <Link to={linkTarget} className="block w-[calc(50%-6px)] sm:w-[188px]">
+            {/* Two to a row on a phone (half the row less half the gap), 168px boards above that */}
+            <div className={`border-2 ${border} ${background} rounded p-2 hover:shadow-md transition-shadow`}>
                 {game.preview && (
                     <div className="mb-1">
-                        <MiniBoard fen={game.preview.fen} size={THUMB_PX} flipped={playerColor === 'black' && !!playerName} />
+                        <MiniBoard fen={game.preview.fen} size="100%" flipped={playerColor === 'black' && !!playerName} />
                         {game.preview.move && (
                             <p className="text-xs text-gray-500 mt-1">after {game.preview.move}</p>
                         )}
