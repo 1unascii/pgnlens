@@ -107,7 +107,9 @@
  ],
  "keep_old": [
   "main-setup",
-  "vs-kings-indian",
   "vs-qb6"
- ]
+ ],
+ "ids": {
+  "1": "vs-kings-indian"
+ }
 }

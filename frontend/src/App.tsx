@@ -16,6 +16,7 @@ import OpeningNetwork from './pages/OpeningNetwork'
 import TutorialIndex from './pages/TutorialIndex'
 import TutorialCourse from './pages/TutorialCourse'
 import TutorialBoard from './pages/TutorialBoard'
+import Credits from './pages/Credits'
 
 function App() {
     return (
@@ -48,6 +49,7 @@ function App() {
                     <Route path="/tutorials/:courseId" element={<TutorialCourse />} />
                     <Route path="/tutorials/:courseId/train" element={<TutorialBoard train />} />
                     <Route path="/tutorials/:courseId/:lineId" element={<TutorialBoard />} />
+                    <Route path="/credits" element={<Credits />} />
                     <Route path="/login" element={<Login />} />
                     <Route path="/register" element={<Register />} />
                     <Route path="/confirm-email/:key/" element={<ConfirmEmail />} />

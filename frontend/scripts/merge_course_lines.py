@@ -101,6 +101,21 @@ assert not dups, dups
 course['lines'] = old + [l for l in out if l['id'] not in taken]
 for l in sorted((l for l in out if l['id'] in taken), key=lambda l: orig_pos.get(l['id'], 10**6)):
     course['lines'].insert(min(orig_pos.get(l['id'], 10**6), len(course['lines'])), l)
+# A course teaches one move per position: two lines that reach the same position (by any move
+# order) must play the same move there on your turn.
+learner = chess.WHITE if course['side'] == 'white' else chess.BLACK
+taught = {}
+for l in course['lines']:
+    b = chess.Board()
+    for san, _ in l['moves']:
+        if b.turn == learner:
+            taught.setdefault(' '.join(b.fen().split(' ')[:4]), {}).setdefault(san, []).append(l['id'])
+        b.push_san(san)
+clashes = {k: v for k, v in taught.items() if len(v) > 1}
+if clashes:
+    for k, v in clashes.items():
+        print('TWO MOVES IN ONE POSITION', k, '|', ' ; '.join(f"{san}: {', '.join(ids)}" for san, ids in v.items()))
+    sys.exit(f'{cid}: {len(clashes)} positions with more than one move for you; fix the lines first')
 def dump(t):
     d = lambda x: json.dumps(x, ensure_ascii=False)
     o = ['{', '  "courses": [']

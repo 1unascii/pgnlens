@@ -6,8 +6,10 @@
  ],
  "drop": [
   2,
+  3,
   12,
-  16
+  16,
+  21
  ],
  "replace": {
   "19": {
@@ -23,7 +25,15 @@
     "h4",
     "h5",
     "e6",
-    "fxe6"
+    "fxe6",
+    "Bd3",
+    "Bxd3",
+    "Qxd3",
+    "hxg4",
+    "Qg6+",
+    "Kd7",
+    "Qxg4",
+    "Nf6"
    ]
   },
   "13": {
@@ -35,7 +45,19 @@
     "f3",
     "dxe4",
     "fxe4",
-    "e5"
+    "e5",
+    "Nf3",
+    "Bg4",
+    "Bc4",
+    "Nd7",
+    "O-O",
+    "Ngf6",
+    "c3",
+    "Bd6",
+    "Bg5",
+    "O-O",
+    "Nbd2",
+    "Qc7"
    ]
   }
  },
@@ -51,7 +73,7 @@
   "9": "Advance: 4.Bd3 (transposes)",
   "10": "2.c4 d5 3.cxd5",
   "11": "2.d3 d5 3.Nd2",
-  "13": "Fantasy Variation: 3.f3",
+  "13": "Fantasy Variation: 3.f3 dxe4 4.fxe4 e5",
   "14": "Advance: Tal Variation 4.h4",
   "15": "Exchange: 2.Nf3 with 5.Bd3",
   "17": "Exchange: 2.Nf3 with 5.Nc3 (transposes)",
@@ -62,5 +84,8 @@
   "22": "2.Nf3 d5 3.exd5 cxd5 4.Bb5+ (transposes)",
   "23": "Advance: 4.c3 (transposes)",
   "24": "Exchange: 2.Nf3 with 5.c3"
+ },
+ "ids": {
+  "8": "nc3-dxe4-nxe4-2"
  }
 }

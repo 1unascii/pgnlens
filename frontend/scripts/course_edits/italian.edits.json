@@ -66,9 +66,10 @@
   "23": "Classical: 4...a6 5.d4",
   "24": "Paris Defence: 5...Nf6"
  },
- "keep_old": [
-  "giuoco-pianissimo",
-  "two-knights-d3",
-  "hungarian"
- ]
+ "keep_old": [],
+ "ids": {
+  "10": "giuoco-pianissimo",
+  "8": "two-knights-d3",
+  "4": "hungarian"
+ }
 }

@@ -134,4 +134,25 @@ describe('tutorials.json', () => {
             expect(new Set(lineIds).size).toBe(lineIds.length)
         }
     })
+
+    // Two lines that reach the same position (by any move order) must teach the same move there
+    for (const course of courses) {
+        it(`${course.name} teaches one move per position`, () => {
+            const taught = new Map<string, string>()
+            const clashes: string[] = []
+            for (const line of course.lines) {
+                const chess = new Chess()
+                line.moves.forEach(([san], i) => {
+                    if (isLearnerMove(i, course.side)) {
+                        const pos = chess.fen().split(' ').slice(0, 4).join(' ')
+                        const before = taught.get(pos)
+                        if (before === undefined) taught.set(pos, `${san} (${line.id})`)
+                        else if (before.split(' ')[0] !== san) clashes.push(`${before} vs ${san} (${line.id})`)
+                    }
+                    chess.move(san)
+                })
+            }
+            expect(clashes).toEqual([])
+        })
+    }
 })

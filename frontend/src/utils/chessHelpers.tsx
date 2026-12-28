@@ -6,22 +6,20 @@ const PIECE_CODES = ['wK', 'wQ', 'wR', 'wB', 'wN', 'wP', 'bK', 'bQ', 'bR', 'bB',
 const DEFAULT_THEME = 'damask'
 const THEME_KEY = 'pieceSet'
 
-// Every set in public/piece/. The first three are drawn for PGN Lens
-// (scripts/make_piece_sets.py); the rest are open-licence sets, mostly from Lichess.
+// Every set in public/piece/. The first four are drawn for PGN Lens
+// (scripts/make_piece_sets.py and damask); the rest are open-licence sets from Lichess that
+// allow commercial use. Their authors and licences are on the Credits page (pages/Credits.tsx).
 export const PIECE_THEMES = [
-    'artdeco', 'artnouveau', 'gothic',
-    'alpha', 'anarcandy', 'caliente', 'california', 'cardinal', 'cburnett', 'celtic', 'chess7',
-    'chessnut', 'companion', 'cooke', 'damask', 'disguised', 'dubrovny', 'fantasy', 'firi',
-    'fresca', 'gioco', 'governor', 'horsey', 'icpieces', 'kiwen-suwi', 'kosal', 'leipzig',
-    'letter', 'maestro', 'merida', 'monarchy', 'mono', 'mpchess', 'papercut', 'pirouetti',
-    'pixel', 'reillycraig', 'rhosgfx', 'riohacha', 'shahi-ivory-brown', 'shapes', 'spatial', 'staunty',
-    'tatiana', 'totoy', 'xkcd'
+    'artdeco', 'artnouveau', 'gothic', 'damask',
+    'cburnett', 'celtic', 'chessnut', 'fantasy', 'firi', 'kiwen-suwi', 'letter', 'merida',
+    'mono', 'mpchess', 'papercut', 'pirouetti', 'pixel', 'rhosgfx', 'shahi-ivory-brown',
+    'shapes', 'spatial', 'totoy'
 ]
 
 const THEME_NAMES: Record<string, string> = {
     artdeco: 'Art Deco', artnouveau: 'Art Nouveau', gothic: 'Gothic', cburnett: 'Classic (cburnett)',
-    'kiwen-suwi': 'Kiwen Suwi', 'shahi-ivory-brown': 'Shahi Ivory', icpieces: 'IC Pieces', mpchess: 'MP Chess',
-    rhosgfx: 'Rhosgfx', reillycraig: 'Reilly Craig', chess7: 'Chess7',
+    'kiwen-suwi': 'Kiwen Suwi', 'shahi-ivory-brown': 'Shahi Ivory', mpchess: 'MP Chess',
+    rhosgfx: 'Rhosgfx',
 }
 
 export function pieceThemeName(theme: string): string {
@@ -60,7 +58,7 @@ export function subscribePieceTheme(listener: () => void): () => void {
     }
 }
 
-export function pieceImage(code: string, theme = getPieceTheme(), extension = theme === 'monarchy' ? 'webp' : 'svg') {
+export function pieceImage(code: string, theme = getPieceTheme(), extension = 'svg') {
     return `/piece/${theme}/${code}.${extension}`
 }
 

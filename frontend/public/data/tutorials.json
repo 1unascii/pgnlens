@@ -8,63 +8,83 @@
       "lines": [
         {
           "id": "giuoco-pianissimo",
-          "name": "Giuoco Pianissimo: 3...Bc5",
+          "name": "Giuoco Pianissimo: 4.d3 Bc5 5.O-O O-O",
           "moves": [
             ["e4", "Take the centre and open lines for the queen and the light-squared bishop."],
             ["e5", "Black stakes an equal claim to the centre."],
             ["Nf3", "Develop with a threat: the knight attacks e5."],
             ["Nc6", "Black defends e5 and develops."],
             ["Bc4", "The Italian bishop: it eyes f7, the weakest square in Black's camp (only the king guards it)."],
-            ["Bc5", "Black copies: the bishop points at f2."],
-            ["c3", "Prepares d4 to build a big centre, and gives the bishop a retreat square on c2 later."],
-            ["Nf6", "Black develops and hits e4."],
-            ["d3", "The calm Pianissimo: defend e4 and keep a solid centre. White aims for a slow kingside build-up rather than an early fight."],
-            ["d6", ""],
-            ["O-O", "King to safety before anything else."],
-            ["O-O", ""],
-            ["Re1", "The rook backs up e4 and gets ready for a later d4 break."],
-            ["a6", "Black makes room for the bishop on a7, away from a pawn attack."],
-            ["a4", "Gains space on the queenside and stops ...b5 chasing the Italian bishop."],
-            ["Ba7", ""],
-            ["h3", "Takes g4 away from Black's bishop and knight. Next White plays Nbd2-f1-g3, the standard knight route."]
+            ["Nf6", "The Two Knights: Black counterattacks e4 straight away."],
+            ["d3", "Simply defend e4. This avoids the sharp theory of 4.Ng5 and keeps the same Italian plans."],
+            ["Bc5", "The best square for the bishop: it points at f2, just like yours points at f7."],
+            ["O-O", "Castle early. In these slow lines your king is safe and the rook can come to e1."],
+            ["O-O", "Black castles."],
+            ["c3", "Prepare d4 and make the c2 square for the bishop."],
+            ["d6", "Black supports e5."],
+            ["h3", "Stop ...Bg4 and ...Ng4."],
+            ["Be6", "Black offers to trade bishops."],
+            ["Bb5", "Dodge the trade by heading for c2."],
+            ["a6", "Black asks the bishop to move."],
+            ["Ba4", "Head for c2 by way of a4."],
+            ["b5", "Black gains space on the queenside."],
+            ["Bc2", "The bishop is safe on c2 and still aims at the kingside."],
+            ["d5", "Black hits the centre."],
+            ["exd5", "Take, opening the e-file."]
           ]
         },
         {
           "id": "two-knights-d3",
-          "name": "Two Knights: 3...Nf6 4.d3",
+          "name": "Two Knights: 4.d3 Be7 5.O-O O-O",
           "moves": [
-            ["e4", ""],
-            ["e5", ""],
-            ["Nf3", ""],
-            ["Nc6", ""],
-            ["Bc4", ""],
+            ["e4", "Take the centre and open lines for the queen and the light-squared bishop."],
+            ["e5", "Black stakes an equal claim to the centre."],
+            ["Nf3", "Develop with a threat: the knight attacks e5."],
+            ["Nc6", "Black defends e5 and develops."],
+            ["Bc4", "The Italian bishop: it eyes f7, the weakest square in Black's camp (only the king guards it)."],
             ["Nf6", "The Two Knights: Black counterattacks e4 straight away."],
             ["d3", "Simply defend e4. This avoids the sharp theory of 4.Ng5 and keeps the same Italian plans."],
             ["Be7", "A modest set-up: Black keeps the bishop behind the pawns."],
-            ["O-O", ""],
-            ["O-O", ""],
-            ["Re1", "Same idea as always: the rook supports e4 and a later d4."],
-            ["d6", ""],
-            ["c3", "Now d4 is ready when the time is right, and the bishop can drop back to c2 or b3."]
+            ["O-O", "Castle. In the 4.d3 Two Knights you play slowly and keep Black's tricks away."],
+            ["O-O", "Black castles too."],
+            ["c3", "Make room for the bishop to drop back and prepare d4 later."],
+            ["d6", "Black supports e5."],
+            ["h3", "Stop ...Bg4 and ...Ng4."],
+            ["Be6", "Black offers to trade your strong bishop."],
+            ["Bb5", "Avoid the trade by going to b5 and later c2."],
+            ["a6", "Black asks the bishop to move."],
+            ["Ba4", "Retreat towards c2, keeping the bishop."],
+            ["b5", "Black gains space but loosens the queenside."],
+            ["Bc2", "The bishop has made it to c2. It is safe and still points at the kingside."],
+            ["d5", "Black strikes in the centre."],
+            ["exd5", "Take, opening the e-file for your rook."]
           ]
         },
         {
           "id": "hungarian",
-          "name": "Hungarian Defence: 3...Be7",
+          "name": "Hungarian Defence: 3...Be7 4.O-O",
           "moves": [
-            ["e4", ""],
-            ["e5", ""],
-            ["Nf3", ""],
-            ["Nc6", ""],
-            ["Bc4", ""],
+            ["e4", "Take the centre and open lines for the queen and the light-squared bishop."],
+            ["e5", "Black stakes an equal claim to the centre."],
+            ["Nf3", "Develop with a threat: the knight attacks e5."],
+            ["Nc6", "Black defends e5 and develops."],
+            ["Bc4", "The Italian bishop: it eyes f7, the weakest square in Black's camp (only the king guards it)."],
             ["Be7", "The Hungarian: very solid, but passive. Black isn't putting any pressure on White's centre."],
-            ["d4", "Against a passive set-up, take the centre at once."],
-            ["d6", "Black holds e5."],
-            ["Nc3", "Develop and add another guard to e4."],
-            ["Nf6", ""],
-            ["h3", "A useful pause: no ...Bg4 pin on the f3 knight."],
-            ["O-O", ""],
-            ["O-O", "White has more space and easier development: a comfortable edge."]
+            ["O-O", "Castle against the Hungarian: Black's set-up is quiet, so there is no hurry in the centre."],
+            ["Nf6", "Black develops and hits e4."],
+            ["Re1", "Defend e4 with the rook and get ready for c3 and d4."],
+            ["O-O", "Black castles."],
+            ["c3", "Prepare d4 so you can recapture with a pawn and keep a big centre."],
+            ["d6", "Black supports e5."],
+            ["d4", "Open the centre now that everything is ready."],
+            ["exd4", "Black takes, giving you the centre."],
+            ["cxd4", "Recapture with the c-pawn. Pawns on d4 and e4 give you space."],
+            ["Bg4", "Black pins your knight to stop d5 and e5 ideas."],
+            ["Nc3", "Develop and add support to e4 and d5."],
+            ["Bxf3", "Black gives up the bishop to break up your kingside."],
+            ["gxf3", "Take with the g-pawn. Your king loses a pawn shield, but you get the open g-file and more control of the centre."],
+            ["Qd7", "Black eyes your king through h3."],
+            ["Kh1", "Step off the diagonal and free g1 for a rook. The open g-file becomes your attack."]
           ]
         },
         {
@@ -176,33 +196,6 @@
           ]
         },
         {
-          "id": "be7-o-o-nf6",
-          "name": "Hungarian Defence: 3...Be7 4.O-O",
-          "moves": [
-            ["e4", "Take the centre and open lines for the queen and the light-squared bishop."],
-            ["e5", "Black stakes an equal claim to the centre."],
-            ["Nf3", "Develop with a threat: the knight attacks e5."],
-            ["Nc6", "Black defends e5 and develops."],
-            ["Bc4", "The Italian bishop: it eyes f7, the weakest square in Black's camp (only the king guards it)."],
-            ["Be7", "The Hungarian: very solid, but passive. Black isn't putting any pressure on White's centre."],
-            ["O-O", "Castle against the Hungarian: Black's set-up is quiet, so there is no hurry in the centre."],
-            ["Nf6", "Black develops and hits e4."],
-            ["Re1", "Defend e4 with the rook and get ready for c3 and d4."],
-            ["O-O", "Black castles."],
-            ["c3", "Prepare d4 so you can recapture with a pawn and keep a big centre."],
-            ["d6", "Black supports e5."],
-            ["d4", "Open the centre now that everything is ready."],
-            ["exd4", "Black takes, giving you the centre."],
-            ["cxd4", "Recapture with the c-pawn. Pawns on d4 and e4 give you space."],
-            ["Bg4", "Black pins your knight to stop d5 and e5 ideas."],
-            ["Nc3", "Develop and add support to e4 and d5."],
-            ["Bxf3", "Black gives up the bishop to break up your kingside."],
-            ["gxf3", "Take with the g-pawn. Your king loses a pawn shield, but you get the open g-file and more control of the centre."],
-            ["Qd7", "Black eyes your king through h3."],
-            ["Kh1", "Step off the diagonal and free g1 for a rook. The open g-file becomes your attack."]
-          ]
-        },
-        {
           "id": "nd4-nxd4-exd4",
           "name": "Blackburne Shilling: 3...Nd4",
           "moves": [
@@ -282,33 +275,6 @@
           ]
         },
         {
-          "id": "be7-o-o-o-o",
-          "name": "Two Knights: 4.d3 Be7 5.O-O O-O",
-          "moves": [
-            ["e4", "Take the centre and open lines for the queen and the light-squared bishop."],
-            ["e5", "Black stakes an equal claim to the centre."],
-            ["Nf3", "Develop with a threat: the knight attacks e5."],
-            ["Nc6", "Black defends e5 and develops."],
-            ["Bc4", "The Italian bishop: it eyes f7, the weakest square in Black's camp (only the king guards it)."],
-            ["Nf6", "The Two Knights: Black counterattacks e4 straight away."],
-            ["d3", "Simply defend e4. This avoids the sharp theory of 4.Ng5 and keeps the same Italian plans."],
-            ["Be7", "A modest set-up: Black keeps the bishop behind the pawns."],
-            ["O-O", "Castle. In the 4.d3 Two Knights you play slowly and keep Black's tricks away."],
-            ["O-O", "Black castles too."],
-            ["c3", "Make room for the bishop to drop back and prepare d4 later."],
-            ["d6", "Black supports e5."],
-            ["h3", "Stop ...Bg4 and ...Ng4."],
-            ["Be6", "Black offers to trade your strong bishop."],
-            ["Bb5", "Avoid the trade by going to b5 and later c2."],
-            ["a6", "Black asks the bishop to move."],
-            ["Ba4", "Retreat towards c2, keeping the bishop."],
-            ["b5", "Black gains space but loosens the queenside."],
-            ["Bc2", "The bishop has made it to c2. It is safe and still points at the kingside."],
-            ["d5", "Black strikes in the centre."],
-            ["exd5", "Take, opening the e-file for your rook."]
-          ]
-        },
-        {
           "id": "h6-o-o-bc5",
           "name": "Two Knights: 4.d3 h6",
           "moves": [
@@ -333,33 +299,6 @@
             ["Ba4", "Keep the bishop: it heads for c2 by way of a4."],
             ["b5", "Black gains space on the queenside, but it also loosens c6 and the a-file."],
             ["Bc2", "The bishop arrives on c2. It now points at the kingside from a safe square, and you can play Nbd2-f1-g3 next."]
-          ]
-        },
-        {
-          "id": "o-o-c3-d6",
-          "name": "Giuoco Pianissimo: 4.d3 Bc5 5.O-O O-O",
-          "moves": [
-            ["e4", "Take the centre and open lines for the queen and the light-squared bishop."],
-            ["e5", "Black stakes an equal claim to the centre."],
-            ["Nf3", "Develop with a threat: the knight attacks e5."],
-            ["Nc6", "Black defends e5 and develops."],
-            ["Bc4", "The Italian bishop: it eyes f7, the weakest square in Black's camp (only the king guards it)."],
-            ["Nf6", "The Two Knights: Black counterattacks e4 straight away."],
-            ["d3", "Simply defend e4. This avoids the sharp theory of 4.Ng5 and keeps the same Italian plans."],
-            ["Bc5", "The best square for the bishop: it points at f2, just like yours points at f7."],
-            ["O-O", "Castle early. In these slow lines your king is safe and the rook can come to e1."],
-            ["O-O", "Black castles."],
-            ["c3", "Prepare d4 and make the c2 square for the bishop."],
-            ["d6", "Black supports e5."],
-            ["h3", "Stop ...Bg4 and ...Ng4."],
-            ["Be6", "Black offers to trade bishops."],
-            ["Bb5", "Dodge the trade by heading for c2."],
-            ["a6", "Black asks the bishop to move."],
-            ["Ba4", "Head for c2 by way of a4."],
-            ["b5", "Black gains space on the queenside."],
-            ["Bc2", "The bishop is safe on c2 and still aims at the kingside."],
-            ["d5", "Black hits the centre."],
-            ["exd5", "Take, opening the e-file."]
           ]
         },
         {
@@ -676,21 +615,29 @@
         },
         {
           "id": "vs-kings-indian",
-          "name": "Against ...g6 (King's Indian set-up)",
+          "name": "Against the King's Indian: 1...Nf6 2.Bf4 g6",
           "moves": [
-            ["d4", ""],
-            ["Nf6", ""],
+            ["d4", "Take the centre with the queen's pawn."],
+            ["Nf6", "Black develops and controls e4."],
             ["Bf4", "Same move as always."],
             ["g6", "Black plans to fianchetto the bishop on g7."],
-            ["e3", ""],
-            ["Bg7", ""],
-            ["Nf3", ""],
-            ["O-O", ""],
+            ["e3", "Support d4 and open your light-squared bishop."],
+            ["Bg7", "Black puts the bishop on the long diagonal (a King's Indian set-up)."],
+            ["Nf3", "Develop the knight."],
+            ["O-O", "Black castles."],
             ["Be2", "Against ...g6 the bishop goes to e2, not d3. Black's ...e5 break would hit a bishop on d3 with tempo, and there's no h7 target to aim at."],
             ["d6", "Black prepares ...e5."],
-            ["h3", "Gives the f4 bishop a retreat on h2, so ...Nh5 can't trade it off."],
-            ["Nbd7", ""],
-            ["O-O", "Solid and flexible. Next come c4 or c3 depending on Black's set-up."]
+            ["O-O", "Castle. Against the fianchetto, keep things solid."],
+            ["Nbd7", "Black prepares ...e5."],
+            ["h3", "Give the bishop a retreat square on h2, so ...Nh5 can't hunt it."],
+            ["Re8", "Black backs up ...e5 with the rook."],
+            ["c3", "Make the London triangle with c3, d4, e3."],
+            ["e5", "Black pushes ...e5 at last."],
+            ["dxe5", "Take, opening the d-file."],
+            ["dxe5", "Black recaptures with the pawn."],
+            ["Nxe5", "Take the pawn. Black can win it back with ...Nxe5 Bxe5 Qxd1 and ...Rxe5, but must see that ...Rxe5 at once loses the queen to Qxd8+."],
+            ["Nxe5", "Black takes the knight."],
+            ["Bxe5", "Retake with the bishop. Black has to trade queens first with ...Qxd1 to win the pawn back; the queenless middlegame is comfortable for you."]
           ]
         },
         {
@@ -735,33 +682,6 @@
             ["Ndf3", "Bring the d2-knight to f3 to support e5."],
             ["Ne7", "Black reroutes the knight towards the kingside."],
             ["O-O", "Castle. Your set-up is complete and your pieces aim at Black's king."]
-          ]
-        },
-        {
-          "id": "nf6-bf4-g6",
-          "name": "Against the King's Indian: 1...Nf6 2.Bf4 g6",
-          "moves": [
-            ["d4", "Take the centre with the queen's pawn."],
-            ["Nf6", "Black develops and controls e4."],
-            ["Bf4", "Same move as always."],
-            ["g6", "Black plans to fianchetto the bishop on g7."],
-            ["e3", "Support d4 and open your light-squared bishop."],
-            ["Bg7", "Black puts the bishop on the long diagonal (a King's Indian set-up)."],
-            ["Nf3", "Develop the knight."],
-            ["O-O", "Black castles."],
-            ["Be2", "Against ...g6 the bishop goes to e2, not d3. Black's ...e5 break would hit a bishop on d3 with tempo, and there's no h7 target to aim at."],
-            ["d6", "Black prepares ...e5."],
-            ["O-O", "Castle. Against the fianchetto, keep things solid."],
-            ["Nbd7", "Black prepares ...e5."],
-            ["h3", "Give the bishop a retreat square on h2, so ...Nh5 can't hunt it."],
-            ["Re8", "Black backs up ...e5 with the rook."],
-            ["c3", "Make the London triangle with c3, d4, e3."],
-            ["e5", "Black pushes ...e5 at last."],
-            ["dxe5", "Take, opening the d-file."],
-            ["dxe5", "Black recaptures with the pawn."],
-            ["Nxe5", "Take the pawn. Black can win it back with ...Nxe5 Bxe5 Qxd1 and ...Rxe5, but must see that ...Rxe5 at once loses the queen to Qxd8+."],
-            ["Nxe5", "Black takes the knight."],
-            ["Bxe5", "Retake with the bishop. Black has to trade queens first with ...Qxd1 to win the pawn back; the queenless middlegame is comfortable for you."]
           ]
         },
         {
@@ -1353,32 +1273,6 @@
           ]
         },
         {
-          "id": "nc3-dxe4-nxe4",
-          "name": "Two Knights set-up: 3.Nc3 dxe4 4.Nxe4 Nf6",
-          "moves": [
-            ["e4", "Take the centre and open lines for the queen and the light-squared bishop."],
-            ["c6", "Prepares ...d5 with a pawn to back it up."],
-            ["d4", "White takes the full centre with two pawns."],
-            ["d5", "Challenge the centre."],
-            ["Nc3", "White develops and defends e4."],
-            ["dxe4", "Trade off White's centre pawn."],
-            ["Nxe4", "White recaptures in the centre."],
-            ["Nf6", "Challenge the strong knight on e4."],
-            ["Nxf6+", "White trades."],
-            ["exf6", "Recapture towards the centre with the e-pawn. Your pawns are a little broken, but your pieces come out fast."],
-            ["Nf3", "White develops."],
-            ["Bd6", "Develop the bishop on a good square."],
-            ["Bd3", "White develops."],
-            ["O-O", "Castle."],
-            ["O-O", "White castles."],
-            ["Bg4", "Pin the knight."],
-            ["h3", "White asks the bishop."],
-            ["Bh5", "Keep the pin."],
-            ["c3", "White supports d4."],
-            ["Nd7", "Develop the last minor piece."]
-          ]
-        },
-        {
           "id": "nc3-d5-exd5",
           "name": "2.Nc3 d5 3.exd5 cxd5 4.d4",
           "moves": [
@@ -1743,32 +1637,6 @@
           ]
         },
         {
-          "id": "ng3-bg4-be2",
-          "name": "3.Nc3 dxe4 4.Nxe4 Nf6 5.Ng3",
-          "moves": [
-            ["e4", "Take the centre and open lines for the queen and the light-squared bishop."],
-            ["c6", "Prepares ...d5 with a pawn to back it up."],
-            ["d4", "White takes the full centre with two pawns."],
-            ["d5", "Challenge the centre."],
-            ["Nc3", "White develops and defends e4."],
-            ["dxe4", "Trade off White's centre pawn."],
-            ["Nxe4", "White recaptures in the centre."],
-            ["Nf6", "Challenge the strong knight on e4."],
-            ["Ng3", "White keeps the knights on."],
-            ["Bg4", "Develop the bishop."],
-            ["Be2", "White offers to trade."],
-            ["Bxe2", "Take."],
-            ["N1xe2", "White recaptures."],
-            ["e6", "Open your bishop."],
-            ["O-O", "White castles."],
-            ["Bd6", "Develop."],
-            ["c3", "White supports d4."],
-            ["O-O", "Castle."],
-            ["Bg5", "White pins."],
-            ["Nbd7", "Develop the last minor piece."]
-          ]
-        },
-        {
           "id": "bb5-nc6-o-o",
           "name": "2.Nf3 d5 3.exd5 cxd5 4.Bb5+ (transposes)",
           "moves": [
@@ -1868,62 +1736,6 @@
         },
         {
           "id": "exchange",
-          "name": "Exchange: 4.cxd5",
-          "moves": [
-            ["d4", ""],
-            ["d5", ""],
-            ["c4", ""],
-            ["e6", ""],
-            ["Nc3", ""],
-            ["Nf6", ""],
-            ["cxd5", "The Exchange: White fixes the pawn structure."],
-            ["exd5", "Take back with the e-pawn. Black's light-squared bishop is now free."],
-            ["Bg5", ""],
-            ["c6", "Supports d5 and gives the queen a path to c7 or b6."],
-            ["e3", ""],
-            ["Be7", ""],
-            ["Bd3", ""],
-            ["Nbd7", ""],
-            ["Qc2", ""],
-            ["O-O", "A solid position. Black plays ...Re8, ...Nf8 and ...Ne6 or ...Ng6, and can aim for the kingside."]
-          ]
-        },
-        {
-          "id": "catalan",
-          "name": "Against the Catalan: 3.Nf3 and 4.g3",
-          "moves": [
-            ["d4", ""],
-            ["Nf6", ""],
-            ["c4", ""],
-            ["e6", ""],
-            ["Nf3", ""],
-            ["d5", ""],
-            ["g3", "The Catalan: White's bishop goes to g2 to press on the long diagonal."],
-            ["Be7", "Simple development."],
-            ["Bg2", ""],
-            ["O-O", ""],
-            ["O-O", ""],
-            ["dxc4", "Take the pawn. White will spend time winning it back, and Black uses that time to free the game with ...c5 or ...b5."]
-          ]
-        },
-        {
-          "id": "nf3-nf6-nc3",
-          "name": "3.Nf3 Nf6 4.Nc3 Be7 5.Bg5 (transposes)",
-          "moves": [
-            ["d4", "Take the centre with the queen's pawn."],
-            ["d5", "Claim the centre."],
-            ["c4", "The Queen's Gambit: White offers a pawn to pull Black's d-pawn away."],
-            ["e6", "Decline it: the d5 pawn is held firmly."],
-            ["Nf3", "White develops the king's knight first."],
-            ["Nf6", "Develop and guard d5."],
-            ["Nc3", "The second knight comes out."],
-            ["Be7", "Develop calmly and get ready to castle."],
-            ["Bg5", "White develops the bishop and presses on your f6 knight."],
-            ["O-O", "Castle. After 6.e3 this is the Orthodox line."]
-          ]
-        },
-        {
-          "id": "cxd5-exd5-bg5",
           "name": "Exchange: 4.cxd5 exd5 5.Bg5 Be7 with Nge2",
           "moves": [
             ["d4", "Take the centre with the queen's pawn."],
@@ -1949,21 +1761,7 @@
           ]
         },
         {
-          "id": "cxd5-exd5-nc3",
-          "name": "Exchange via 3.cxd5 exd5 4.Nc3 (transposes)",
-          "moves": [
-            ["d4", "Take the centre with the queen's pawn."],
-            ["d5", "Claim the centre."],
-            ["c4", "The Queen's Gambit: White offers a pawn to pull Black's d-pawn away."],
-            ["e6", "Decline it: the d5 pawn is held firmly."],
-            ["cxd5", "White exchanges at once."],
-            ["exd5", "Recapture with the pawn. Your c8 bishop now has an open diagonal."],
-            ["Nc3", "White develops."],
-            ["Nf6", "Develop. This is the usual Exchange Variation."]
-          ]
-        },
-        {
-          "id": "g3-be7-bg2",
+          "id": "catalan",
           "name": "Catalan: 3.Nf3 Nf6 4.g3 Be7 with ...dxc4",
           "moves": [
             ["d4", "Take the centre with the queen's pawn."],
@@ -1986,6 +1784,36 @@
             ["Bc6", "Oppose the Catalan bishop on the long diagonal."],
             ["Bg5", "White develops and presses on f6."],
             ["Nbd7", "Develop and keep f6 protected. Level."]
+          ]
+        },
+        {
+          "id": "nf3-nf6-nc3",
+          "name": "3.Nf3 Nf6 4.Nc3 Be7 5.Bg5 (transposes)",
+          "moves": [
+            ["d4", "Take the centre with the queen's pawn."],
+            ["d5", "Claim the centre."],
+            ["c4", "The Queen's Gambit: White offers a pawn to pull Black's d-pawn away."],
+            ["e6", "Decline it: the d5 pawn is held firmly."],
+            ["Nf3", "White develops the king's knight first."],
+            ["Nf6", "Develop and guard d5."],
+            ["Nc3", "The second knight comes out."],
+            ["Be7", "Develop calmly and get ready to castle."],
+            ["Bg5", "White develops the bishop and presses on your f6 knight."],
+            ["O-O", "Castle. After 6.e3 this is the Orthodox line."]
+          ]
+        },
+        {
+          "id": "cxd5-exd5-nc3",
+          "name": "Exchange via 3.cxd5 exd5 4.Nc3 (transposes)",
+          "moves": [
+            ["d4", "Take the centre with the queen's pawn."],
+            ["d5", "Claim the centre."],
+            ["c4", "The Queen's Gambit: White offers a pawn to pull Black's d-pawn away."],
+            ["e6", "Decline it: the d5 pawn is held firmly."],
+            ["cxd5", "White exchanges at once."],
+            ["exd5", "Recapture with the pawn. Your c8 bishop now has an open diagonal."],
+            ["Nc3", "White develops."],
+            ["Nf6", "Develop. This is the usual Exchange Variation."]
           ]
         },
         {
@@ -4924,7 +4752,7 @@
       "id": "scotch-gambit",
       "name": "Scotch Gambit",
       "side": "white",
-      "about": "After 1.e4 e5 2.Nf3 Nc6 3.d4 exd4, gambit instead of retaking: 4.Bc4 (the Scotch Gambit) or 4.c3 (the Göring Gambit). You give a pawn, sometimes two, for fast development and attacking chances against f7 and the black king. Also covers what to play when Black doesn't take on d4 (3...d6, 3...Nf6, 3...d5, 3...Nxd4 and more).",
+      "about": "After 1.e4 e5 2.Nf3 Nc6 3.d4 exd4, gambit with 4.Bc4 instead of retaking. You give a pawn, sometimes two, for fast development and attacking chances against f7 and the black king. Also covers what to play when Black doesn't take on d4 (3...d6, 3...Nf6, 3...d5, 3...Nxd4 and more). The other gambit here, 4.c3, has its own course: the Göring Gambit.",
       "lines": [
         {
           "id": "main",
@@ -5459,7 +5287,40 @@
           ]
         },
         {
-          "id": "goring",
+          "id": "f6-dxe5-fxe5",
+          "name": "3...f6 4.dxe5 fxe5",
+          "moves": [
+            ["e4", "Take the centre and open lines for the queen and the light-squared bishop."],
+            ["e5", "Black stakes an equal claim to the centre."],
+            ["Nf3", "Develop with a threat: the knight attacks e5."],
+            ["Nc6", "Black defends e5 and develops."],
+            ["d4", "The Scotch: hit e5 at once and open the centre."],
+            ["f6", "Black guards e5 with a pawn. It weakens the king's diagonal."],
+            ["dxe5", "Take on e5."],
+            ["fxe5", "Black recaptures."],
+            ["Bc4", "Aim at g8: Black can't castle easily."],
+            ["Nf6", "Black develops."],
+            ["Ng5", "Stockfish's move. Most players play 6.Nc3, which lets Black off. 6.Ng5 hits f7 at once, with the bishop on c4 aimed at it too."],
+            ["d5", "Black blocks the bishop."],
+            ["exd5", "Take the pawn."],
+            ["Na5", "Black hits your bishop."],
+            ["Bb5+", "Get the bishop out of the knight's attack with check."],
+            ["c6", "Black blocks."],
+            ["dxc6", "Take, opening the d-file."],
+            ["Qxd1+", "Black trades queens with check."],
+            ["Kxd1", "Take back. After ...bxc6 you are a pawn up, and Black's pawns are split. Next, Stockfish's 11.Bd3 keeps the edge; the popular 11.Ba4 lets Black back in."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "goring-gambit",
+      "name": "Göring Gambit",
+      "side": "white",
+      "about": "After 1.e4 e5 2.Nf3 Nc6 3.d4 exd4, offer a pawn with 4.c3. If Black takes again with 4...dxc3, 5.Bc4 offers a second pawn for a big lead in development (the double pawn sacrifice). Also covers 4...d5, 4...Nf6 and 4...d6. For 4.Bc4 instead, see the Scotch Gambit course.",
+      "lines": [
+        {
+          "id": "main",
           "name": "Main line: Double Pawn Sacrifice",
           "moves": [
             ["e4", "Take the centre and open lines for the queen and the light-squared bishop."],
@@ -5486,7 +5347,7 @@
           ]
         },
         {
-          "id": "goring-d6-o-o-nf6",
+          "id": "d6-o-o-nf6",
           "name": "Double Pawn Sacrifice: 5...d6 6.O-O Nf6",
           "moves": [
             ["e4", "Take the centre and open lines for the queen and the light-squared bishop."],
@@ -5513,7 +5374,7 @@
           ]
         },
         {
-          "id": "goring-d5-exd5-qxd5",
+          "id": "d5-exd5-qxd5",
           "name": "Göring Gambit Declined: 4...d5 5.exd5 Qxd5",
           "moves": [
             ["e4", "Take the centre and open lines for the queen and the light-squared bishop."],
@@ -5540,7 +5401,7 @@
           ]
         },
         {
-          "id": "goring-nf6-nxc3-bb4",
+          "id": "nf6-nxc3-bb4",
           "name": "Bardeleben Variation: 5...Nf6 6.Nxc3 Bb4",
           "moves": [
             ["e4", "Take the centre and open lines for the queen and the light-squared bishop."],
@@ -5567,7 +5428,7 @@
           ]
         },
         {
-          "id": "goring-nf6-e5-nd5",
+          "id": "nf6-e5-nd5",
           "name": "Göring Gambit: 4...Nf6 5.e5 Nd5",
           "moves": [
             ["e4", "Take the centre and open lines for the queen and the light-squared bishop."],
@@ -5594,7 +5455,7 @@
           ]
         },
         {
-          "id": "goring-ng4-cxd4-bb4",
+          "id": "ng4-cxd4-bb4",
           "name": "Göring Gambit: 5...Ng4 6.cxd4 Bb4+",
           "moves": [
             ["e4", "Take the centre and open lines for the queen and the light-squared bishop."],
@@ -5621,7 +5482,7 @@
           ]
         },
         {
-          "id": "goring-qe7-cxd4-d6",
+          "id": "qe7-cxd4-d6",
           "name": "Göring Gambit: 5...Qe7 6.cxd4 d6",
           "moves": [
             ["e4", "Take the centre and open lines for the queen and the light-squared bishop."],
@@ -5648,7 +5509,7 @@
           ]
         },
         {
-          "id": "goring-d6-cxd4-bg4",
+          "id": "d6-cxd4-bg4",
           "name": "Göring Gambit: 4...d6 5.cxd4 Bg4",
           "moves": [
             ["e4", "Take the centre and open lines for the queen and the light-squared bishop."],
@@ -5675,7 +5536,7 @@
           ]
         },
         {
-          "id": "goring-ne4-cxd4-d5",
+          "id": "ne4-cxd4-d5",
           "name": "Göring Gambit: 5...Ne4 6.cxd4 d5",
           "moves": [
             ["e4", "Take the centre and open lines for the queen and the light-squared bishop."],
@@ -5699,31 +5560,6 @@
             ["Bb5", "Stockfish's move. Most players castle here, but after 10.O-O, ...Nxd4 wins a pawn, because the f3 knight is pinned to your queen. 10.Bb5 pins the c6 knight, which is the one attacking d4."],
             ["O-O", "Black castles."],
             ["Bxc6", "Take the knight, which was attacking d4."]
-          ]
-        },
-        {
-          "id": "f6-dxe5-fxe5",
-          "name": "3...f6 4.dxe5 fxe5",
-          "moves": [
-            ["e4", "Take the centre and open lines for the queen and the light-squared bishop."],
-            ["e5", "Black stakes an equal claim to the centre."],
-            ["Nf3", "Develop with a threat: the knight attacks e5."],
-            ["Nc6", "Black defends e5 and develops."],
-            ["d4", "The Scotch: hit e5 at once and open the centre."],
-            ["f6", "Black guards e5 with a pawn. It weakens the king's diagonal."],
-            ["dxe5", "Take on e5."],
-            ["fxe5", "Black recaptures."],
-            ["Bc4", "Aim at g8: Black can't castle easily."],
-            ["Nf6", "Black develops."],
-            ["Ng5", "Stockfish's move. Most players play 6.Nc3, which lets Black off. 6.Ng5 hits f7 at once, with the bishop on c4 aimed at it too."],
-            ["d5", "Black blocks the bishop."],
-            ["exd5", "Take the pawn."],
-            ["Na5", "Black hits your bishop."],
-            ["Bb5+", "Get the bishop out of the knight's attack with check."],
-            ["c6", "Black blocks."],
-            ["dxc6", "Take, opening the d-file."],
-            ["Qxd1+", "Black trades queens with check."],
-            ["Kxd1", "Take back. After ...bxc6 you are a pawn up, and Black's pawns are split. Next, Stockfish's 11.Bd3 keeps the edge; the popular 11.Ba4 lets Black back in."]
           ]
         }
       ]
@@ -6382,7 +6218,7 @@
             ["dxe4", "Black takes the pawn and hits your knight."],
             ["Ng5", "Don't retreat. The knight eyes the e4 pawn and f7."],
             ["Nf6", "Black protects the pawn."],
-            ["Bc4", "Stockfish's move. Most players play 4.d3 here, which lets Black hit your queen with ...Bg4 and keep the pawn. 4.Bc4 aims at f7 instead."],
+            ["Bc4", "Stockfish's move. Most players play 4.d3 here, which lets Black hit your queen with ...Bg4 and keep the pawn. 4.Bc4 aims at f7 instead. (The Tennison Gambit (4.d3) course covers 4.d3 and its trap.)"],
             ["e6", "Black blocks your bishop's view of f7."],
             ["Nc3", "Develop and hit the e4 pawn again."],
             ["Qd4", "Black hits your bishop and the f2 pawn."],
@@ -8894,6 +8730,374 @@
             ["g3", "Keep the knight out of f4 and h4."],
             ["g4", "Black hits your knight."],
             ["hxg4", "Take."]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tennison",
+      "name": "Tennison Gambit (4.d3)",
+      "side": "white",
+      "about": "The Tennison Gambit with 4.d3: after 1.e4 d5 2.Nf3 dxe4 3.Ng5 Nf6, give a second pawn with 4.d3 so your bishop comes to d3 with tempo. The famous trap is 4...exd3 5.Bxd3 h6? 6.Nxf7! Kxf7 7.Bg6+! Kxg6 8.Qxd8, winning the queen. Stockfish thinks White is a bit worse after 2.Nf3 and 4.d3 (4.Bc4 is the engine's move, and the Refute the Scandinavian (2.Nf3) course plays that). This course is for when you want the trap. The lines cover the trap, the ways Black declines or avoids it, and what to do in each.",
+      "lines": [
+        {
+          "id": "main",
+          "name": "The trap: 5...h6? 6.Nxf7! Kxf7 7.Bg6+! Kxg6",
+          "moves": [
+            ["e4", "Take the centre and open lines for the queen and the light-squared bishop."],
+            ["d5", "Black hits e4 straight away. This is the Scandinavian."],
+            ["Nf3", "Develop and leave the e4 pawn for Black to take. Stockfish prefers 2.exd5, but this gambit sets Black real problems."],
+            ["dxe4", "Black takes the pawn and hits your knight."],
+            ["Ng5", "Don't retreat. The knight eyes the e4 pawn and f7."],
+            ["Nf6", "Black protects the pawn."],
+            ["d3", "Offer a second pawn. If Black takes, your bishop comes to d3 with a hit on h7, and the trap is set. Stockfish prefers 4.Bc4, so this is a gamble on Black not knowing the trap."],
+            ["exd3", "Black takes the second pawn."],
+            ["Bxd3", "Take back and develop. The bishop points at h7 and g6, and that's the whole trick."],
+            ["h6", "Black kicks the knight. This is the mistake you're hoping for: with the h-pawn gone from h7, only the king can take a bishop on g6."],
+            ["Nxf7", "Don't retreat. Take on f7 and hit the queen and the rook on h8."],
+            ["Kxf7", "Black takes the knight. Now comes the point."],
+            ["Bg6+", "Give the bishop with check. The h-pawn is on h6, so it can't take on g6."],
+            ["Kxg6", "Black takes the bishop, and the queen on d8 is left with nothing between it and yours."],
+            ["Qxd8", "Take the queen. You gave a knight and a bishop for a queen and a pawn, so you're well ahead."],
+            ["Nc6", "Black develops and hits your queen."],
+            ["Qd1", "Stockfish's move. Most players take 9.Qxc7 here, which lets Black chase the queen around with tempo and win back a lot. 9.Qd1 brings the queen home safely and keeps you well ahead."],
+            ["e5", "Black takes the centre and opens the bishop."],
+            ["O-O", "Castle. Your king is safe, and the rook can come to the centre."],
+            ["Bd6", "Black develops."],
+            ["Nc3", "Develop. Bring your pieces out and trade when you can: every trade makes your extra queen count for more."]
+          ]
+        },
+        {
+          "id": "nc6-o-o-h6",
+          "name": "5...Nc6 6.O-O h6",
+          "moves": [
+            ["e4", "Take the centre and open lines for the queen and the light-squared bishop."],
+            ["d5", "Black hits e4 straight away. This is the Scandinavian."],
+            ["Nf3", "Develop and leave the e4 pawn for Black to take. Stockfish prefers 2.exd5, but this gambit sets Black real problems."],
+            ["dxe4", "Black takes the pawn and hits your knight."],
+            ["Ng5", "Don't retreat. The knight eyes the e4 pawn and f7."],
+            ["Nf6", "Black protects the pawn."],
+            ["d3", "Offer a second pawn. If Black takes, your bishop comes to d3 with a hit on h7, and the trap is set. Stockfish prefers 4.Bc4, so this is a gamble on Black not knowing the trap."],
+            ["exd3", "Black takes the second pawn."],
+            ["Bxd3", "Take back and develop. The bishop points at h7 and g6, and that's the whole trick."],
+            ["Nc6", "Black develops and guards d8 with the knight. This is the best defence against the trap."],
+            ["O-O", "Castle. The trap doesn't work now, so just develop."],
+            ["h6", "Black kicks the knight."],
+            ["Nf3", "Retreat. Don't take on f7 here: after ...Kxf7 Bg6+ Kxg6 Qxd8 the knight on c6 takes back, and you're just a piece down."],
+            ["Bg4", "Black pins your knight to the queen."],
+            ["h3", "Ask the bishop what it wants."],
+            ["Bh5", "Black keeps the pin."],
+            ["g4", "Break the pin. Your king is a little looser, but the bishop has to go."],
+            ["Bg6", "Black offers to trade bishops."],
+            ["Bxg6", "Take. Black takes back with the f-pawn or the h-pawn."],
+            ["fxg6", "Black takes back and opens the f-file for the rook."],
+            ["Qe2", "Develop the queen and connect your rooks. You're a pawn down, but with an easy position."]
+          ]
+        },
+        {
+          "id": "h6-nxe4-nxe4",
+          "name": "4...h6 5.Nxe4",
+          "moves": [
+            ["e4", "Take the centre and open lines for the queen and the light-squared bishop."],
+            ["d5", "Black hits e4 straight away. This is the Scandinavian."],
+            ["Nf3", "Develop and leave the e4 pawn for Black to take. Stockfish prefers 2.exd5, but this gambit sets Black real problems."],
+            ["dxe4", "Black takes the pawn and hits your knight."],
+            ["Ng5", "Don't retreat. The knight eyes the e4 pawn and f7."],
+            ["Nf6", "Black protects the pawn."],
+            ["d3", "Offer a second pawn. If Black takes, your bishop comes to d3 with a hit on h7, and the trap is set. Stockfish prefers 4.Bc4, so this is a gamble on Black not knowing the trap."],
+            ["h6", "Black kicks the knight before taking anything."],
+            ["Nxe4", "Take back the pawn. Material is level again."],
+            ["Nxe4", "Black trades knights."],
+            ["dxe4", "Take back. The queens are about to come off."],
+            ["Qxd1+", "Black trades queens with check."],
+            ["Kxd1", "Take back. Your king can't castle, but with the queens off it's safe in the middle."],
+            ["Nc6", "Black develops."],
+            ["Nc3", "Develop and guard e4."],
+            ["Bg4+", "Check."],
+            ["f3", "Block with the pawn and hit the bishop."],
+            ["O-O-O+", "Black castles with check."],
+            ["Bd3", "Block with the bishop and guard e4 again."],
+            ["Bh5", "Black keeps the bishop on the pin line."],
+            ["Be3", "Develop the last minor piece. The game is level, and your king is fine in the middle."]
+          ]
+        },
+        {
+          "id": "e6-o-o-be7",
+          "name": "5...e6 6.O-O",
+          "moves": [
+            ["e4", "Take the centre and open lines for the queen and the light-squared bishop."],
+            ["d5", "Black hits e4 straight away. This is the Scandinavian."],
+            ["Nf3", "Develop and leave the e4 pawn for Black to take. Stockfish prefers 2.exd5, but this gambit sets Black real problems."],
+            ["dxe4", "Black takes the pawn and hits your knight."],
+            ["Ng5", "Don't retreat. The knight eyes the e4 pawn and f7."],
+            ["Nf6", "Black protects the pawn."],
+            ["d3", "Offer a second pawn. If Black takes, your bishop comes to d3 with a hit on h7, and the trap is set. Stockfish prefers 4.Bc4, so this is a gamble on Black not knowing the trap."],
+            ["exd3", "Black takes the second pawn."],
+            ["Bxd3", "Take back and develop. The bishop points at h7 and g6, and that's the whole trick."],
+            ["e6", "Black closes in the light-squared bishop and gets ready to castle. With the h-pawn still on h7, the trap doesn't work."],
+            ["O-O", "Castle first. You're a pawn down for quick development."],
+            ["Be7", "Black develops."],
+            ["Nc3", "Develop."],
+            ["O-O", "Black castles."],
+            ["Qf3", "Bring the queen over towards the black king and aim at b7."],
+            ["h6", "Black kicks the knight."],
+            ["Nge4", "Go to e4 and offer a trade on f6."],
+            ["Nbd7", "Black develops."],
+            ["Qg3", "Swing the queen to the king side. Stockfish thinks trading on f6 is a little better, but this keeps up the pressure."],
+            ["Kh8", "Black steps the king out of the queen's line."],
+            ["Qh3", "Keep the queen pointed at h6. Watch for sacrifices on h6 and attack with your pieces."]
+          ]
+        },
+        {
+          "id": "bf5-nc3-exd3",
+          "name": "4...Bf5 5.Nc3",
+          "moves": [
+            ["e4", "Take the centre and open lines for the queen and the light-squared bishop."],
+            ["d5", "Black hits e4 straight away. This is the Scandinavian."],
+            ["Nf3", "Develop and leave the e4 pawn for Black to take. Stockfish prefers 2.exd5, but this gambit sets Black real problems."],
+            ["dxe4", "Black takes the pawn and hits your knight."],
+            ["Ng5", "Don't retreat. The knight eyes the e4 pawn and f7."],
+            ["Nf6", "Black protects the pawn."],
+            ["d3", "Offer a second pawn. If Black takes, your bishop comes to d3 with a hit on h7, and the trap is set. Stockfish prefers 4.Bc4, so this is a gamble on Black not knowing the trap."],
+            ["Bf5", "Black develops the bishop, guards e4 and doesn't take the second pawn."],
+            ["Nc3", "Hit e4 again."],
+            ["exd3", "Black takes the second pawn."],
+            ["Bxd3", "Take back. Black's bishop is hit. Stockfish likes 6.Qf3 here, but this is fine."],
+            ["Bxd3", "Black trades bishops."],
+            ["cxd3", "Take back with the pawn."],
+            ["h6", "Black kicks the knight."],
+            ["Nge4", "Offer a knight trade."],
+            ["Nxe4", "Black takes."],
+            ["Nxe4", "Take back. The knight is strong on e4."],
+            ["e6", "Black opens the bishop."],
+            ["O-O", "Castle."],
+            ["Be7", "Black develops."],
+            ["Qg4", "Hit g7. You're a pawn down, but Black still has to castle into your queen and knight."]
+          ]
+        },
+        {
+          "id": "bg4-f3-bh5",
+          "name": "5...Bg4 6.f3 Bh5",
+          "moves": [
+            ["e4", "Take the centre and open lines for the queen and the light-squared bishop."],
+            ["d5", "Black hits e4 straight away. This is the Scandinavian."],
+            ["Nf3", "Develop and leave the e4 pawn for Black to take. Stockfish prefers 2.exd5, but this gambit sets Black real problems."],
+            ["dxe4", "Black takes the pawn and hits your knight."],
+            ["Ng5", "Don't retreat. The knight eyes the e4 pawn and f7."],
+            ["Nf6", "Black protects the pawn."],
+            ["d3", "Offer a second pawn. If Black takes, your bishop comes to d3 with a hit on h7, and the trap is set. Stockfish prefers 4.Bc4, so this is a gamble on Black not knowing the trap."],
+            ["exd3", "Black takes the second pawn."],
+            ["Bxd3", "Take back and develop. The bishop points at h7 and g6, and that's the whole trick."],
+            ["Bg4", "Black hits your queen."],
+            ["f3", "Hit the bishop."],
+            ["Bh5", "Black keeps the bishop."],
+            ["O-O", "Castle."],
+            ["e6", "Black closes the centre and gets ready to castle."],
+            ["g4", "Stockfish's move. Most players play 8.Nc3 here, which gives Black time to finish developing. 8.g4 chases the bishop before it can settle."],
+            ["Bg6", "Black offers a bishop trade."],
+            ["Bxg6", "Take."],
+            ["hxg6", "Black takes back towards the centre."],
+            ["Qxd8+", "Trade queens with check."],
+            ["Kxd8", "Black takes back."],
+            ["Nxf7+", "Take the pawn with check, and hit the rook on h8."]
+          ]
+        },
+        {
+          "id": "bg4-f3-exf3",
+          "name": "4...Bg4 5.f3 exf3",
+          "moves": [
+            ["e4", "Take the centre and open lines for the queen and the light-squared bishop."],
+            ["d5", "Black hits e4 straight away. This is the Scandinavian."],
+            ["Nf3", "Develop and leave the e4 pawn for Black to take. Stockfish prefers 2.exd5, but this gambit sets Black real problems."],
+            ["dxe4", "Black takes the pawn and hits your knight."],
+            ["Ng5", "Don't retreat. The knight eyes the e4 pawn and f7."],
+            ["Nf6", "Black protects the pawn."],
+            ["d3", "Offer a second pawn. If Black takes, your bishop comes to d3 with a hit on h7, and the trap is set. Stockfish prefers 4.Bc4, so this is a gamble on Black not knowing the trap."],
+            ["Bg4", "Black hits your queen and keeps the pawn on e4. This is Black's best answer to 4.d3, and you'll be worse whatever you play."],
+            ["f3", "Hit the bishop. Stockfish prefers 5.Qd2, but you're worse either way."],
+            ["exf3", "Black takes."],
+            ["gxf3", "Take back and open the g-file."],
+            ["Bh5", "Black keeps the bishop."],
+            ["Nc3", "Develop."],
+            ["e6", "Black opens the bishop."],
+            ["Bf4", "Develop."],
+            ["Bd6", "Black offers a bishop trade."],
+            ["Bg3", "Keep your bishop. You're a pawn down with a loose king side, so play actively with the open g-file."]
+          ]
+        },
+        {
+          "id": "e5-bb5-bd7",
+          "name": "5...e5 6.Bb5+",
+          "moves": [
+            ["e4", "Take the centre and open lines for the queen and the light-squared bishop."],
+            ["d5", "Black hits e4 straight away. This is the Scandinavian."],
+            ["Nf3", "Develop and leave the e4 pawn for Black to take. Stockfish prefers 2.exd5, but this gambit sets Black real problems."],
+            ["dxe4", "Black takes the pawn and hits your knight."],
+            ["Ng5", "Don't retreat. The knight eyes the e4 pawn and f7."],
+            ["Nf6", "Black protects the pawn."],
+            ["d3", "Offer a second pawn. If Black takes, your bishop comes to d3 with a hit on h7, and the trap is set. Stockfish prefers 4.Bc4, so this is a gamble on Black not knowing the trap."],
+            ["exd3", "Black takes the second pawn."],
+            ["Bxd3", "Take back and develop. The bishop points at h7 and g6, and that's the whole trick."],
+            ["e5", "Black opens the bishop and grabs the centre."],
+            ["Bb5+", "Stockfish's move. Most players castle 6.O-O here, which lets Black finish developing with a better game. After 6.Bb5+: if 6...c6 or 6...Nc6, 7.Qxd8+ Kxd8 8.Nxf7+ forks the king and rook. If 6...Bd7, play 7.Bc4 (not 7.Bxd7+) and hit f7 again."]
+          ]
+        },
+        {
+          "id": "bf5-qxc7-nbd7",
+          "name": "The trap: 8...Bf5 9.Qxc7",
+          "moves": [
+            ["e4", "Take the centre and open lines for the queen and the light-squared bishop."],
+            ["d5", "Black hits e4 straight away. This is the Scandinavian."],
+            ["Nf3", "Develop and leave the e4 pawn for Black to take. Stockfish prefers 2.exd5, but this gambit sets Black real problems."],
+            ["dxe4", "Black takes the pawn and hits your knight."],
+            ["Ng5", "Don't retreat. The knight eyes the e4 pawn and f7."],
+            ["Nf6", "Black protects the pawn."],
+            ["d3", "Offer a second pawn. If Black takes, your bishop comes to d3 with a hit on h7, and the trap is set. Stockfish prefers 4.Bc4, so this is a gamble on Black not knowing the trap."],
+            ["exd3", "Black takes the second pawn."],
+            ["Bxd3", "Take back and develop. The bishop points at h7 and g6, and that's the whole trick."],
+            ["h6", "Black kicks the knight. This is the mistake you're hoping for: with the h-pawn gone from h7, only the king can take a bishop on g6."],
+            ["Nxf7", "Don't retreat. Take on f7 and hit the queen and the rook on h8."],
+            ["Kxf7", "Black takes the knight. Now comes the point."],
+            ["Bg6+", "Give the bishop with check. The h-pawn is on h6, so it can't take on g6."],
+            ["Kxg6", "Black takes the bishop, and the queen on d8 is left with nothing between it and yours."],
+            ["Qxd8", "Take the queen. You gave a knight and a bishop for a queen and a pawn, so you're well ahead."],
+            ["Bf5", "Black develops with tempo."],
+            ["Qxc7", "Take another pawn. You're ahead by a lot."],
+            ["Nbd7", "Black develops."],
+            ["O-O", "Castle."],
+            ["e6", "Black opens the bishop."],
+            ["Nc3", "Develop. Bring your pieces out and trade where you can."]
+          ]
+        },
+        {
+          "id": "e5-nc3-c6",
+          "name": "4...h6 5.Nxe4: 7...e5",
+          "moves": [
+            ["e4", "Take the centre and open lines for the queen and the light-squared bishop."],
+            ["d5", "Black hits e4 straight away. This is the Scandinavian."],
+            ["Nf3", "Develop and leave the e4 pawn for Black to take. Stockfish prefers 2.exd5, but this gambit sets Black real problems."],
+            ["dxe4", "Black takes the pawn and hits your knight."],
+            ["Ng5", "Don't retreat. The knight eyes the e4 pawn and f7."],
+            ["Nf6", "Black protects the pawn."],
+            ["d3", "Offer a second pawn. If Black takes, your bishop comes to d3 with a hit on h7, and the trap is set. Stockfish prefers 4.Bc4, so this is a gamble on Black not knowing the trap."],
+            ["h6", "Black kicks the knight before taking anything."],
+            ["Nxe4", "Take back the pawn. Material is level again."],
+            ["Nxe4", "Black trades knights."],
+            ["dxe4", "Take back. The queens are about to come off."],
+            ["Qxd1+", "Black trades queens with check."],
+            ["Kxd1", "Take back. Your king can't castle, but with the queens off it's safe in the middle."],
+            ["e5", "Black takes the centre."],
+            ["Nc3", "Develop and guard e4."],
+            ["c6", "Black guards d5 and b5."],
+            ["Be3", "Develop."],
+            ["Be6", "Black develops."],
+            ["Bd3", "Develop the last minor piece."],
+            ["Nd7", "Black develops."],
+            ["Ke2", "Bring the king up and connect the rooks. The game is level."]
+          ]
+        },
+        {
+          "id": "qd5-nxh8-qxg2",
+          "name": "The trap: 6...Qd5 7.Nxh8",
+          "moves": [
+            ["e4", "Take the centre and open lines for the queen and the light-squared bishop."],
+            ["d5", "Black hits e4 straight away. This is the Scandinavian."],
+            ["Nf3", "Develop and leave the e4 pawn for Black to take. Stockfish prefers 2.exd5, but this gambit sets Black real problems."],
+            ["dxe4", "Black takes the pawn and hits your knight."],
+            ["Ng5", "Don't retreat. The knight eyes the e4 pawn and f7."],
+            ["Nf6", "Black protects the pawn."],
+            ["d3", "Offer a second pawn. If Black takes, your bishop comes to d3 with a hit on h7, and the trap is set. Stockfish prefers 4.Bc4, so this is a gamble on Black not knowing the trap."],
+            ["exd3", "Black takes the second pawn."],
+            ["Bxd3", "Take back and develop. The bishop points at h7 and g6, and that's the whole trick."],
+            ["h6", "Black kicks the knight. This is the mistake you're hoping for: with the h-pawn gone from h7, only the king can take a bishop on g6."],
+            ["Nxf7", "Don't retreat. Take on f7 and hit the queen and the rook on h8."],
+            ["Qd5", "Black hits the bishop on d3 and the knight on f7 at the same time. It looks strong, but it isn't."],
+            ["Nxh8", "Take the rook."],
+            ["Qxg2", "Black takes a pawn and hits your rook."],
+            ["Bg6+", "Check, and the bishop blocks the queen's line."],
+            ["Qxg6", "Black takes the bishop with the queen."],
+            ["Nxg6", "Take the queen."],
+            ["Kf7", "Black hits the knight."],
+            ["Nxf8", "Take the bishop."],
+            ["Kxf8", "Black takes back."],
+            ["Qd8+", "Check. You're far ahead: trade pieces and the win is easy."]
+          ]
+        },
+        {
+          "id": "kg8-qxd8-nc6",
+          "name": "The trap: 7...Kg8 8.Qxd8",
+          "moves": [
+            ["e4", "Take the centre and open lines for the queen and the light-squared bishop."],
+            ["d5", "Black hits e4 straight away. This is the Scandinavian."],
+            ["Nf3", "Develop and leave the e4 pawn for Black to take. Stockfish prefers 2.exd5, but this gambit sets Black real problems."],
+            ["dxe4", "Black takes the pawn and hits your knight."],
+            ["Ng5", "Don't retreat. The knight eyes the e4 pawn and f7."],
+            ["Nf6", "Black protects the pawn."],
+            ["d3", "Offer a second pawn. If Black takes, your bishop comes to d3 with a hit on h7, and the trap is set. Stockfish prefers 4.Bc4, so this is a gamble on Black not knowing the trap."],
+            ["exd3", "Black takes the second pawn."],
+            ["Bxd3", "Take back and develop. The bishop points at h7 and g6, and that's the whole trick."],
+            ["h6", "Black kicks the knight. This is the mistake you're hoping for: with the h-pawn gone from h7, only the king can take a bishop on g6."],
+            ["Nxf7", "Don't retreat. Take on f7 and hit the queen and the rook on h8."],
+            ["Kxf7", "Black takes the knight. Now comes the point."],
+            ["Bg6+", "Give the bishop with check. The h-pawn is on h6, so it can't take on g6."],
+            ["Kg8", "Black steps away from the bishop instead of taking it."],
+            ["Qxd8", "Take the queen anyway."],
+            ["Nc6", "Black develops and hits your queen."],
+            ["Qxc7", "Take another pawn."],
+            ["Nd5", "Black hits your queen again."],
+            ["Qg3", "Move the queen to safety."],
+            ["e5", "Black takes the centre."],
+            ["Qf3", "Hit the knight. You're a queen up for a knight; keep your queen safe and develop."]
+          ]
+        },
+        {
+          "id": "bg4-f3-bh5-2",
+          "name": "5...Nc6 6.O-O Bg4",
+          "moves": [
+            ["e4", "Take the centre and open lines for the queen and the light-squared bishop."],
+            ["d5", "Black hits e4 straight away. This is the Scandinavian."],
+            ["Nf3", "Develop and leave the e4 pawn for Black to take. Stockfish prefers 2.exd5, but this gambit sets Black real problems."],
+            ["dxe4", "Black takes the pawn and hits your knight."],
+            ["Ng5", "Don't retreat. The knight eyes the e4 pawn and f7."],
+            ["Nf6", "Black protects the pawn."],
+            ["d3", "Offer a second pawn. If Black takes, your bishop comes to d3 with a hit on h7, and the trap is set. Stockfish prefers 4.Bc4, so this is a gamble on Black not knowing the trap."],
+            ["exd3", "Black takes the second pawn."],
+            ["Bxd3", "Take back and develop. The bishop points at h7 and g6, and that's the whole trick."],
+            ["Nc6", "Black develops and guards d8 with the knight. This is the best defence against the trap."],
+            ["O-O", "Castle. The trap doesn't work now, so just develop."],
+            ["Bg4", "Black pins your knight to the queen."],
+            ["f3", "Hit the bishop."],
+            ["Bh5", "Black keeps the pin."],
+            ["Nc3", "Develop."],
+            ["e6", "Black opens the bishop."],
+            ["Be3", "Develop."],
+            ["Be7", "Black develops."],
+            ["Qe2", "Unpin and connect your rooks."],
+            ["O-O", "Black castles."],
+            ["Rad1", "Take the open file. You're a pawn down for quicker development."]
+          ]
+        },
+        {
+          "id": "nc6-nxe4-nxe4",
+          "name": "4...Nc6 5.Nxe4",
+          "moves": [
+            ["e4", "Take the centre and open lines for the queen and the light-squared bishop."],
+            ["d5", "Black hits e4 straight away. This is the Scandinavian."],
+            ["Nf3", "Develop and leave the e4 pawn for Black to take. Stockfish prefers 2.exd5, but this gambit sets Black real problems."],
+            ["dxe4", "Black takes the pawn and hits your knight."],
+            ["Ng5", "Don't retreat. The knight eyes the e4 pawn and f7."],
+            ["Nf6", "Black protects the pawn."],
+            ["d3", "Offer a second pawn. If Black takes, your bishop comes to d3 with a hit on h7, and the trap is set. Stockfish prefers 4.Bc4, so this is a gamble on Black not knowing the trap."],
+            ["Nc6", "Black develops and guards e4 without taking d3."],
+            ["Nxe4", "Stockfish's move. Most players play 5.Nc3 here, which lets Black hit your queen with ...Bg4 and keep the pawn. 5.Nxe4 wins the pawn back at once."],
+            ["Nxe4", "Black trades knights."],
+            ["dxe4", "Take back."],
+            ["Qxd1+", "Black trades queens with check."],
+            ["Kxd1", "Take back."],
+            ["e5", "Black grabs the centre."],
+            ["Bb5", "Pin the knight."],
+            ["Bd7", "Black breaks the pin."],
+            ["Nc3", "Develop. If Black castles next, don't step the king to e2: ...Nd4+ forks your king and the bishop on b5. Stockfish likes 10.Be3."]
           ]
         }
       ]

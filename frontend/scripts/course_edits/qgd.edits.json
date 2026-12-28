@@ -1,8 +1,5 @@
 {
- "keep_old": [
-  "exchange",
-  "catalan"
- ],
+ "keep_old": [],
  "drop": [
   13,
   16
@@ -79,6 +76,8 @@
   "0": "Orthodox: 4.Bg5 with ...h6 and ...b6"
  },
  "ids": {
-  "0": "orthodox"
+  "0": "orthodox",
+  "4": "catalan",
+  "2": "exchange"
  }
 }
