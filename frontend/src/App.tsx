@@ -12,7 +12,6 @@ import Profile from './pages/Profile'
 import LiveGameView from './pages/LiveGameView'
 import OpeningIndex from './pages/OpeningIndex'
 import OpeningView from './pages/OpeningView'
-import OpeningNetwork from './pages/OpeningNetwork'
 import TutorialIndex from './pages/TutorialIndex'
 import TutorialCourse from './pages/TutorialCourse'
 import TutorialBoard from './pages/TutorialBoard'
@@ -43,7 +42,7 @@ function App() {
                     <Route path="/practice" element={<OpeningIndex />} />
                     <Route path="/practice/board/:family/:line" element={<OpeningView />} />
                     <Route path="/practice/position" element={<OpeningView />} />
-                    <Route path="/openings/network" element={<OpeningNetwork />} />
+                    <Route path="/openings/network" element={<Navigate to="/practice" replace />} />
                     <Route path="/tutorials" element={<TutorialIndex />} />
                     <Route path="/tutorials/review" element={<TutorialBoard />} />
                     <Route path="/tutorials/:courseId" element={<TutorialCourse />} />

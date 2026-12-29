@@ -1,6 +1,6 @@
 import { Outlet, Link, useLocation } from 'react-router-dom'
 import { useState, useEffect } from 'react'
-import { FaSun, FaMoon, FaBookOpen, FaProjectDiagram, FaGraduationCap } from 'react-icons/fa'
+import { FaSun, FaMoon, FaBookOpen, FaGraduationCap } from 'react-icons/fa'
 import { GiCrossedSwords } from 'react-icons/gi'
 import authHeaders from '../../utils/authHeaders'
 import { sectionOf } from '../../utils/navSections'
@@ -95,10 +95,6 @@ function Navbar() {
                     <Link to="/tutorials" className={tabClass('/tutorials')} aria-current={section === '/tutorials' ? 'page' : undefined}>
                         <FaGraduationCap />
                         Tutorials
-                    </Link>
-                    <Link to="/openings/network" className={tabClass('/openings/network')} aria-current={section === '/openings/network' ? 'page' : undefined}>
-                        <FaProjectDiagram />
-                        Network
                     </Link>
                     <Link to="/play" className={tabClass('/play')} aria-current={section === '/play' ? 'page' : undefined}>
                         <GiCrossedSwords />

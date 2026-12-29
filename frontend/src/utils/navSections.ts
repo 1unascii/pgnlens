@@ -3,7 +3,6 @@ const SECTIONS: [string, string[]][] = [
     ['/reports', ['/reports', '/games']],
     ['/practice', ['/practice']],
     ['/tutorials', ['/tutorials']],
-    ['/openings/network', ['/openings']],
     ['/play', ['/play']],
     ['/profile', ['/profile']],
 ]
