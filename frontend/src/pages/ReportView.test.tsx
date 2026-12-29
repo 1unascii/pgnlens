@@ -112,11 +112,11 @@ beforeEach(() => {
     global.fetch = vi.fn().mockImplementation((url: string) => {
         if (url.includes('/api/games/')) {
             return Promise.resolve({
-                json: () => Promise.resolve(mockGameCards),
+                ok: true, json: () => Promise.resolve(mockGameCards),
             })
         }
         return Promise.resolve({
-            json: () => Promise.resolve(mockReport),
+            ok: true, json: () => Promise.resolve(mockReport),
         })
     })
 })
@@ -217,6 +217,12 @@ describe('ReportView', () => {
         await userEvent.clear(input)
         await userEvent.type(input, '5')
         // Openings with fewer than 5 games should be filtered out
+    })
+
+    it("says so when the report isn't yours", async () => {
+        global.fetch = vi.fn().mockResolvedValue({ ok: false, status: 404, json: () => Promise.resolve({ detail: 'Not found.' }) })
+        renderReportView()
+        expect(await screen.findByText(/This report isn't one of yours/)).toBeInTheDocument()
     })
 
     it('can type in the search input', async () => {

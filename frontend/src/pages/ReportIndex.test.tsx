@@ -82,6 +82,26 @@ describe('ReportIndex', () => {
         expect(screen.getByText(/Win Rate: 60%/)).toBeInTheDocument()
     })
 
+    it('tells a guest to log in to save their reports', async () => {
+        vi.mocked(localStorage.getItem).mockReturnValue(null)
+        document.cookie = 'guestToken=g1; path=/'
+        global.fetch = vi.fn().mockResolvedValue({
+            status: 200,
+            json: () => Promise.resolve([{
+                id: 1, report_name: 'Guest Report', player_name: 'P', created_at: '2024-01-01',
+                all_games_stats: { total_games: 5, win_rate: 60.0, opening_family_count: 3 },
+            }]),
+        })
+        render(
+            <MemoryRouter>
+                <ReportIndex />
+            </MemoryRouter>
+        )
+        expect(await screen.findByText('Guest Report')).toBeInTheDocument()
+        expect(screen.getByText(/last for this session only/)).toBeInTheDocument()
+        document.cookie = 'guestToken=; path=/; max-age=0'
+    })
+
     it('handles 401 by removing token', async () => {
         global.fetch = vi.fn().mockResolvedValue({
             status: 401,

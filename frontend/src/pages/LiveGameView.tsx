@@ -9,6 +9,7 @@ import playSound from '../utils/playSound'
 import { getCapturedPieces, materialAdvantage } from '../utils/chessHelpers'
 import { usePieceSet } from '../utils/usePieceSet'
 import { useTapToMove } from '../components/shared/useTapToMove'
+import { ensureToken } from '../utils/session'
 
 // Piece values for material score
 const PIECE_VALUES: Record<string, number> = {
@@ -120,89 +121,97 @@ function LiveGameView() {
             ws.current.close()
         }
 
-        // In dev, connect directly to Django (Vite proxy doesn't reliably forward WS data frames)
-        // Build WebSocket URL — dev uses localhost, production uses the same host
-        const isDev = window.location.port === '5173'
-        const authToken = localStorage.getItem('authToken')
+        // Someone opening a shared link with no account gets a guest one before connecting
+        let cancelled = false
+        let socket: WebSocket | null = null
+        const connect = (authToken: string) => {
+            if (cancelled) return
+            // In dev, connect directly to Django (Vite proxy doesn't reliably forward WS data frames)
+            // Build WebSocket URL — dev uses localhost, production uses the same host
+            const isDev = window.location.port === '5173'
 
-        let wsProtocol = 'ws'
-        let wsHost = 'localhost:8002'
-        if (!isDev) {
-            wsProtocol = window.location.protocol === 'https:' ? 'wss' : 'ws'
-            wsHost = window.location.host
-        }
-        const wsUrl = `${wsProtocol}://${wsHost}/ws/game/${gameId}/?token=${authToken}`
-        const socket = new WebSocket(wsUrl)
-
-        // Set the ref immediately so handlers always use the latest socket
-        ws.current = socket
-
-        socket.onopen = () => console.log('WebSocket connected')
-
-        socket.onmessage = (event) => {
-            const data = JSON.parse(event.data)
-            console.log('[WS] Received:', data.type, data)
-
-            if (data.type === 'game_state') {
-                chess.load(data.fen)
-                setFen(data.fen)
-                setStatus(data.status)
-                setWhite(data.white)
-                setBlack(data.black)
-                if (data.moves) setMoveList(data.moves)
-                if (data.time_mode) setTimeMode(data.time_mode)
-                const username = localStorage.getItem('username')
-                if (data.black === username) setMyColor('black')
-                // Show time_control before game starts, actual times after
-                const initialWhite = data.white_time > 0 ? data.white_time : data.time_control
-                const initialBlack = data.black_time > 0 ? data.black_time : data.time_control
-                whiteTimeRef.current = initialWhite
-                blackTimeRef.current = initialBlack
-                setDisplayWhiteTime(initialWhite)
-                setDisplayBlackTime(initialBlack)
-                if (data.status === 'active') syncClock(data)
+            let wsProtocol = 'ws'
+            let wsHost = 'localhost:8002'
+            if (!isDev) {
+                wsProtocol = window.location.protocol === 'https:' ? 'wss' : 'ws'
+                wsHost = window.location.host
             }
+            const wsUrl = `${wsProtocol}://${wsHost}/ws/game/${gameId}/?token=${authToken}`
+            socket = new WebSocket(wsUrl)
 
-            if (data.type === 'game_move') {
-                // If the board already matches (we made this move locally), skip applyMove
-                if (chess.fen() === data.fen) {
+            // Set the ref immediately so handlers always use the latest socket
+            ws.current = socket
+
+            socket.onopen = () => console.log('WebSocket connected')
+
+            socket.onmessage = (event) => {
+                const data = JSON.parse(event.data)
+                console.log('[WS] Received:', data.type, data)
+
+                if (data.type === 'game_state') {
+                    chess.load(data.fen)
+                    setFen(data.fen)
                     setStatus(data.status)
-                    setMoveList(prev => [...prev, data.move])
+                    setWhite(data.white)
+                    setBlack(data.black)
+                    if (data.moves) setMoveList(data.moves)
+                    if (data.time_mode) setTimeMode(data.time_mode)
+                    const username = localStorage.getItem('username')
+                    if (data.black === username) setMyColor('black')
+                    // Show time_control before game starts, actual times after
+                    const initialWhite = data.white_time > 0 ? data.white_time : data.time_control
+                    const initialBlack = data.black_time > 0 ? data.black_time : data.time_control
+                    whiteTimeRef.current = initialWhite
+                    blackTimeRef.current = initialBlack
+                    setDisplayWhiteTime(initialWhite)
+                    setDisplayBlackTime(initialBlack)
+                    if (data.status === 'active') syncClock(data)
+                }
+
+                if (data.type === 'game_move') {
+                    // If the board already matches (we made this move locally), skip applyMove
+                    if (chess.fen() === data.fen) {
+                        setStatus(data.status)
+                        setMoveList(prev => [...prev, data.move])
+                        syncClock(data)
+                    } else {
+                        const result = applyMove(data.move)
+                        setStatus(data.status)
+                        setMoveList(prev => [...prev, data.move])
+                        playSound(
+                            result?.san.startsWith('O-O') ? 'Castle'
+                            : result?.captured ? 'Capture'
+                            : 'Move',
+                            chess.isCheck()
+                        )
+                        flashCheckHighlight()
+                        syncClock(data)
+                    }
+                }
+
+                if (data.type === 'player_joined') {
+                    setWhite(data.white)
+                    setBlack(data.black)
+                    setStatus('active')
+                    const username = localStorage.getItem('username')
+                    setMyColor(data.black === username ? 'black' : 'white')
                     syncClock(data)
-                } else {
-                    const result = applyMove(data.move)
+                }
+
+                if (data.type === 'game_over') {
                     setStatus(data.status)
-                    setMoveList(prev => [...prev, data.move])
-                    playSound(
-                        result?.san.startsWith('O-O') ? 'Castle'
-                        : result?.captured ? 'Capture'
-                        : 'Move',
-                        chess.isCheck()
-                    )
-                    flashCheckHighlight()
-                    syncClock(data)
+                    alert(data.message)
                 }
             }
 
-            if (data.type === 'player_joined') {
-                setWhite(data.white)
-                setBlack(data.black)
-                setStatus('active')
-                const username = localStorage.getItem('username')
-                setMyColor(data.black === username ? 'black' : 'white')
-                syncClock(data)
-            }
-
-            if (data.type === 'game_over') {
-                setStatus(data.status)
-                alert(data.message)
-            }
+            socket.onclose = () => console.log('WebSocket disconnected')
         }
 
-        socket.onclose = () => console.log('WebSocket disconnected')
+        ensureToken().then(connect).catch(() => setStatus("couldn't connect, please refresh"))
 
         return () => {
-            socket.close()
+            cancelled = true
+            socket?.close()
         }
     }, [gameId])
 

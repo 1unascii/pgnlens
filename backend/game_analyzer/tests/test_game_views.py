@@ -3,6 +3,7 @@ import pytest
 from rest_framework.test import APIClient
 from django.contrib.auth.models import User
 from rest_framework.authtoken.models import Token
+from game_analyzer.models import Report, ReportGame
 
 
 FIXTURE_DIR = os.path.join(
@@ -41,8 +42,8 @@ def report_with_games(authenticated_client):
 
 
 @pytest.mark.django_db
-def test_list_all_games(report_with_games):
-    client = APIClient()
+def test_list_all_games(authenticated_client, report_with_games):
+    client = authenticated_client
     response = client.get('/api/games/')
     assert response.status_code == 200
     assert len(response.data) > 0
@@ -52,7 +53,7 @@ def test_list_all_games(report_with_games):
 def test_filter_games_by_report(
     authenticated_client, report_with_games
 ):
-    client = APIClient()
+    client = authenticated_client
     response = client.get(
         f'/api/games/?report={report_with_games}'
     )
@@ -66,7 +67,7 @@ def test_filter_games_by_report(
 def test_game_detail_includes_moves(
     authenticated_client, report_with_games
 ):
-    client = APIClient()
+    client = authenticated_client
     # Get list first to find a game ID
     list_response = client.get('/api/games/')
     game_id = list_response.data[0]['id']
@@ -78,8 +79,8 @@ def test_game_detail_includes_moves(
 
 
 @pytest.mark.django_db
-def test_filter_by_nonexistent_report():
-    client = APIClient()
+def test_filter_by_nonexistent_report(authenticated_client):
+    client = authenticated_client
     response = client.get('/api/games/?report=99999')
     assert response.status_code == 200
     assert len(response.data) == 0
@@ -88,7 +89,7 @@ def test_filter_by_nonexistent_report():
 def test_opening_moves_for_tutorial_matching(
     authenticated_client, report_with_games
 ):
-    client = APIClient()
+    client = authenticated_client
     response = client.get(
         f'/api/games/?report={report_with_games}&opening=1'
     )
@@ -108,6 +109,49 @@ def test_opening_moves_for_tutorial_matching(
     # its opening line (up to the first comma) and the move that reaches it: 3...a6
     assert game['opening_variation'] == 'Ruy Lopez: Morphy Defense'
     assert game['opening_ply'] == 6
+
+
+@pytest.fixture
+def other_client(db):
+    """Someone else, logged in, with no reports."""
+    user = User.objects.create_user(username='other', password='testpass123')
+    client = APIClient()
+    client.credentials(HTTP_AUTHORIZATION=f'Token {Token.objects.create(user=user).key}')
+    return client
+
+
+def game_urls(client, report_id):
+    game_id = client.get('/api/games/').data[0]['id']
+    return game_id, f'/api/games/{game_id}/', f'/api/games/{game_id}/analyze/?depth=8'
+
+
+@pytest.mark.django_db
+def test_games_need_a_login(authenticated_client, report_with_games):
+    _, detail, analyze = game_urls(authenticated_client, report_with_games)
+    anonymous = APIClient()
+    for url in ['/api/games/', f'/api/games/?report={report_with_games}',
+                f'/api/games/?report={report_with_games}&opening=1', detail, analyze]:
+        assert anonymous.get(url).status_code == 401, url
+
+
+@pytest.mark.django_db
+def test_other_users_games_are_hidden(authenticated_client, report_with_games, other_client):
+    _, detail, analyze = game_urls(authenticated_client, report_with_games)
+    assert other_client.get('/api/games/').data == []
+    assert other_client.get(f'/api/games/?report={report_with_games}').data == []
+    assert other_client.get(f'/api/games/?report={report_with_games}&opening=1').data == []
+    assert other_client.get(detail).status_code == 404
+    assert other_client.get(analyze).status_code == 404
+
+
+@pytest.mark.django_db
+def test_a_game_in_two_reports_is_listed_once(authenticated_client, report_with_games):
+    before = [g['id'] for g in authenticated_client.get('/api/games/').data]
+    user = User.objects.get(username='testuser')
+    second = Report.objects.create(user=user, player_name='Alice')
+    ReportGame.objects.create(report=second, game_id=before[0], outcome='win')
+    after = [g['id'] for g in authenticated_client.get('/api/games/').data]
+    assert sorted(after) == sorted(before)
 
 
 def test_named_line_is_the_line_its_own_moves_reach():
@@ -143,7 +187,7 @@ def test_game_cards_have_a_preview_past_the_opening(
 ):
     # The fixture game is 1. e4 e5 2. Nf3 Nc6 3. Bb5 a6: the Ruy Lopez: Morphy Defense is
     # named after 3...a6, the game's last move, so the preview is that position
-    client = APIClient()
+    client = authenticated_client
     response = client.get(f'/api/games/?report={report_with_games}')
     preview = response.data[0]['preview']
     assert preview['move'] == '3... a6'

@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import authHeaders from '../utils/authHeaders'
+import { ensureToken } from '../utils/session'
 
 const BLITZ_PRESETS = [
     { value: 60, label: '1 min' },
@@ -23,6 +24,7 @@ const DAILY_PRESETS = [
 function GameLobby() {
     const navigate = useNavigate()
     const [creating, setCreating] = useState(false)
+    const [error, setError] = useState('')
     const [timeControl, setTimeControl] = useState(600)
     const [timeMode, setTimeMode] = useState<'total' | 'per_move'>('total')
 
@@ -33,16 +35,24 @@ function GameLobby() {
 
     async function createGame() {
         setCreating(true)
-        const response = await fetch('/api/live-games/', {
-            method: 'POST',
-            headers: {
-                ...authHeaders(),
-                'Content-Type': 'application/json',
-            },
-            body: JSON.stringify({ time_control: timeControl, time_mode: timeMode }),
-        })
-        const data = await response.json()
-        navigate(`/play/${data.game_id}`)
+        setError('')
+        try {
+            await ensureToken()
+            const response = await fetch('/api/live-games/', {
+                method: 'POST',
+                headers: {
+                    ...authHeaders(),
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({ time_control: timeControl, time_mode: timeMode }),
+            })
+            if (!response.ok) throw new Error(`Status ${response.status}`)
+            const data = await response.json()
+            navigate(`/play/${data.game_id}`)
+        } catch {
+            setCreating(false)
+            setError("Couldn't create the game. Please try again.")
+        }
     }
 
     const isSelected = (value: number, mode: 'total' | 'per_move') =>
@@ -106,6 +116,7 @@ function GameLobby() {
             >
                 {creating ? 'Creating...' : 'Create Game'}
             </button>
+            {error && <p className="text-red-500 mt-4 text-sm">{error}</p>}
             <p className="text-gray-500 mt-4 text-sm">
                 Create a game and share the link with a friend.
             </p>

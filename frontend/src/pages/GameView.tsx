@@ -1,5 +1,5 @@
 import { useState, useEffect, useMemo } from 'react'
-import { useParams, useSearchParams } from 'react-router-dom'
+import { Link, useParams, useSearchParams } from 'react-router-dom'
 import { Chess } from 'chess.js'
 import { Chessboard } from 'react-chessboard'
 import type { Game } from '../types'
@@ -17,6 +17,13 @@ import { usePieceSet } from '../utils/usePieceSet'
 import PlayPositionButton from '../components/shared/PlayPositionButton'
 import { formatPlayed } from '../utils/gameDate'
 import { useTapToMove } from '../components/shared/useTapToMove'
+import { getToken } from '../utils/session'
+
+// Games are private to the account (or guest) whose report they're in
+function gameHeaders(): Record<string, string> {
+    const token = getToken()
+    return token ? { Authorization: `Token ${token}` } : {}
+}
 
 function GameView() {
     const pieceSet = usePieceSet()
@@ -26,6 +33,7 @@ function GameView() {
     const boardOrientation = searchParams.get('color') === 'black' ? 'black' : 'white'
     const playerColor = searchParams.get('color') || 'white'
     const [game, setGame] = useState<Game | null>(null)
+    const [loadError, setLoadError] = useState<'login' | 'missing' | 'failed' | null>(null)
     const playerName = playerColor === 'white' ? game?.white_player : game?.black_player
     const opponentName = playerColor === 'white' ? game?.black_player : game?.white_player
     const playerElo = playerColor === 'white' ? game?.white_elo : game?.black_elo
@@ -72,10 +80,17 @@ function GameView() {
     }
 
     useEffect(() => {
-        fetch(`/api/games/${id}/`)
-            .then(response => response.json())
-            .then(data => setGame(data))
-            .catch(error => console.error('Error fetching game data:', error))
+        fetch(`/api/games/${id}/`, { headers: gameHeaders() })
+            .then(async response => {
+                if (response.ok) {
+                    setGame(await response.json())
+                    setLoadError(null)
+                } else setLoadError(response.status === 401 ? 'login' : response.status === 404 ? 'missing' : 'failed')
+            })
+            .catch(error => {
+                console.error('Error fetching game data:', error)
+                setLoadError('failed')
+            })
     }, [id])
 
     useEffect(() => {
@@ -150,12 +165,12 @@ function GameView() {
         if (alreadyAnalyzed) return
 
         // Pass 1: depth 8 — synchronous, quick evals
-        fetch(`/api/games/${id}/analyze/?depth=8`)
+        fetch(`/api/games/${id}/analyze/?depth=8`, { headers: gameHeaders() })
             .then(r => { if (!r.ok) throw new Error(`Depth 8 failed: ${r.status}`); return r.json() })
             .then(data => {
                 if (data.moves) setGame(prev => prev ? { ...prev, moves: data.moves } : prev)
                 // Pass 2: 1.5M nodes — background thread, poll for progressive updates
-                fetch(`/api/games/${id}/analyze/?nodes=1500000`)
+                fetch(`/api/games/${id}/analyze/?nodes=1500000`, { headers: gameHeaders() })
                 setPolling(true)
             })
             .catch(error => console.error('Analysis error:', error))
@@ -167,7 +182,7 @@ function GameView() {
         if (!polling || !game) return
 
         const poll = setInterval(() => {
-            fetch(`/api/games/${id}/`)
+            fetch(`/api/games/${id}/`, { headers: gameHeaders() })
                 .then(r => r.json())
                 .then(data => {
                     if (data.moves) setGame(prev => prev ? { ...prev, moves: data.moves } : prev)
@@ -253,6 +268,11 @@ function GameView() {
     // Tap a piece, then a square, to explore a move (phones)
     const tap = useTapToMove(shownFen, onExploreDrop)
 
+    if (loadError === 'login') {
+        return <div className="p-8"><Link to="/login" className="underline">Log in</Link> to see this game.</div>
+    }
+    if (loadError === 'missing') return <div className="p-8">This game isn't in any of your reports.</div>
+    if (loadError === 'failed') return <div className="p-8">Couldn't load this game.</div>
     if (!game || FENpositions.length === 0 || !shownFen) return <div>Loading...</div>
 
     // Find the most recent opening match for this position

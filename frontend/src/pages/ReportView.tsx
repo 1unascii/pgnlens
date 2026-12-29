@@ -11,6 +11,7 @@ import StatCard from '../components/reportview/StatCard'
 import GameCard from '../components/reportview/GameCard'
 import filterSortPaginate from '../utils/filterSortPaginate'
 import authHeaders from '../utils/authHeaders'
+import SaveReportsPrompt from '../components/shared/SaveReportsPrompt'
 
 
 function ReportView() {
@@ -19,6 +20,7 @@ function ReportView() {
     const { id } = useParams()
     // report holds the fetched report data, starts as null until the API responds
     const [report, setReport] = useState<Report | null>(null)
+    const [missing, setMissing] = useState(false)
     // sortBy controls how the bar chart is ordered — by total games or by win rate
     const [sortBy, setSortBy] = useState({ 
         barChart: 'total' as 'total' | 'win_rate',
@@ -84,12 +86,13 @@ function ReportView() {
         const headers = authHeaders()
     
         fetch(`/api/reports/${id}/`, { headers })
-            .then(response => response.json())
-            .then(data => setReport(data))
+            .then(async response => {
+                setMissing(!response.ok)
+                if (response.ok) setReport(await response.json())
+            })
     
         fetch(`/api/games/?report=${id}`, { headers })
-            .then(response => response.json())
-            .then(data => setGameCards(data))
+            .then(async response => { if (response.ok) setGameCards(await response.json()) })
     }, [id])
 
     const handleLineCardClick = (line: string) => {
@@ -97,6 +100,8 @@ function ReportView() {
     }
 
     const [colorFilter, setColorFilter] = useState<'all' | 'white' | 'black'>('all')
+
+    if (missing) return <div className="p-8">This report isn't one of yours. <Link to="/reports" className="underline">Your reports</Link></div>
 
     // Show loading text until the API response arrives
     if (!report) return <div>Loading...</div>
@@ -150,6 +155,8 @@ function ReportView() {
     // Render the report view
     return (
         <div className="max-w-6xl mx-auto p-4">
+
+            <SaveReportsPrompt>This report lasts for this session only.</SaveReportsPrompt>
 
             {/* Filter by the minimum number of games played for that opening family or line */}
             <div className="flex items-center gap-6 mb-4">

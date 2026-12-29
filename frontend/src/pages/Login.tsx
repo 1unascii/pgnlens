@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { claimGuest } from '../utils/session'
 
 function Login() {
     // Form input state
@@ -39,6 +40,7 @@ function Login() {
             const data = await response.json()
             localStorage.setItem('authToken', data.key)
             localStorage.setItem('username', username) // live game needs this
+            await claimGuest()   // keep the reports made before logging in
             window.location.href = '/reports'
         } else {
             // Login failed — parse the error response to determine why.

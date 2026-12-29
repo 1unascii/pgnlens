@@ -56,6 +56,29 @@ describe('ReportCreate', () => {
         vi.unstubAllGlobals()
     })
 
+    it('makes a report without a login, as a guest', async () => {
+        vi.mocked(localStorage.getItem).mockReturnValue(null)
+        document.cookie = 'guestToken=; path=/; max-age=0'
+        const fetchMock = vi.fn((url: string) => Promise.resolve({
+            ok: true,
+            json: () => Promise.resolve(url === '/api/auth/guest/' ? { key: 'g1', username: 'guest-1' } : { games_created: 5 }),
+        }))
+        vi.stubGlobal('fetch', fetchMock)
+        render(
+            <MemoryRouter>
+                <ReportCreate />
+            </MemoryRouter>
+        )
+        await userEvent.type(screen.getByPlaceholderText('Chess.com username'), 'someone')
+        await userEvent.click(screen.getByText('Get Games and Create Report'))
+        expect(await screen.findByText('Report created from 5 games!')).toBeInTheDocument()
+        const [url, options] = fetchMock.mock.calls[1] as unknown as [string, { headers: Record<string, string> }]
+        expect(url).toBe('/api/reports/')
+        expect(options.headers.Authorization).toBe('Token g1')
+        document.cookie = 'guestToken=; path=/; max-age=0'
+        vi.unstubAllGlobals()
+    })
+
     it('renders the upload form', async () => {
         render(
             <MemoryRouter>

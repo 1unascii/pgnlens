@@ -66,6 +66,11 @@ const mockGame = {
 beforeEach(() => {
     vi.restoreAllMocks()
     vi.stubGlobal('Worker', FakeStockfish)
+    vi.stubGlobal('localStorage', {
+        getItem: (key: string) => (key === 'authToken' ? 'abc' : null),
+        setItem: () => {},
+        removeItem: () => {},
+    })
     clearEvalCache()
     // Mock fetch to return game data and eco.json
     // eco.json needs at least one entry so the FEN computation loop runs
@@ -85,6 +90,7 @@ beforeEach(() => {
             })
         }
         return Promise.resolve({
+            ok: true,
             json: () => Promise.resolve(mockGame),
         })
     })
@@ -110,6 +116,21 @@ describe('GameView', () => {
         renderGameView()
         expect(screen.getByText('Loading...')).toBeInTheDocument()
     })
+
+    it('sends the login token, since games are private', async () => {
+        renderGameView()
+        await screen.findByTestId('chessboard')
+        expect(global.fetch).toHaveBeenCalledWith('/api/games/1/', { headers: { Authorization: 'Token abc' } })
+    })
+
+    it.each([[401, /to see this game/], [404, /isn't in any of your reports/], [500, /Couldn't load/]])(
+        'explains a %i instead of loading forever', async (status, message) => {
+            global.fetch = vi.fn().mockImplementation((url: string) => Promise.resolve({
+                ok: !url.includes('/api/'), status, json: () => Promise.resolve({}),
+            }))
+            renderGameView()
+            expect(await screen.findByText(message)).toBeInTheDocument()
+        })
 
     it('renders the chessboard after data loads', async () => {
         renderGameView()

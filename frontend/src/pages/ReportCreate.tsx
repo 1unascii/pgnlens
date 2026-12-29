@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import authHeaders from '../utils/authHeaders'
+import { dropToken, ensureToken } from '../utils/session'
 
 type Source = 'chesscom' | 'file'
 const TIME_CLASSES = ['bullet', 'blitz', 'rapid', 'daily'] as const
@@ -49,20 +50,9 @@ function ReportsCreate() {
             localStorage.setItem(USERNAME_KEY, username.trim())
         }
 
-        // Check for auth token before making the request.
-        // authHeaders() redirects to /login if no token exists,
-        // which causes a flash. Handle it gracefully instead.
-        const token = localStorage.getItem('authToken')
-        if (!token) {
-            setUploading(false)
-            setError('You must be logged in to create a report.')
-            setMessage('')
-            setTimeout(() => setFading(true), 1500)
-            setTimeout(() => { setFading(false); navigate('/login') }, 2500)
-            return
-        }
-
         try {
+            // No login needed: without one, the report lasts for this session
+            await ensureToken()
             const response = await fetch('/api/reports/', {
                 method: 'POST',
                 headers: authHeaders(),
@@ -79,11 +69,11 @@ function ReportsCreate() {
                 setTimeout(() => navigate('/reports'), 2500)
             } else if (response.status === 401 || response.status === 403) {
                 // Token exists but is invalid/expired
-                localStorage.removeItem('authToken')
-                setError('Your session has expired. Please log in again.')
+                const wasAccount = dropToken()
+                setError(wasAccount ? 'Your session has expired. Please log in again.' : 'Something went wrong. Please try again.')
                 setMessage('')
                 setTimeout(() => setFading(true), 1500)
-                setTimeout(() => { setFading(false); navigate('/login') }, 2500)
+                setTimeout(() => { setError(''); setFading(false); if (wasAccount) navigate('/login') }, 2500)
             } else {
                 let errorMessage = 'Something went wrong.'
                 try {

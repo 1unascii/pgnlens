@@ -1,5 +1,6 @@
 from rest_framework import viewsets, status
-from rest_framework.decorators import api_view, permission_classes
+from rest_framework.authtoken.models import Token
+from rest_framework.decorators import api_view, authentication_classes, permission_classes
 from rest_framework.permissions import AllowAny, IsAuthenticated
 from rest_framework.parsers import MultiPartParser
 from rest_framework.response import Response
@@ -16,16 +17,72 @@ from .opening_network import get_network as get_opening_network
 from django.db import transaction
 from django.contrib.auth.models import User
 from allauth.account.models import EmailConfirmation, EmailAddress
+from datetime import timedelta
+from django.utils import timezone
 import threading
+import uuid
 
-# ModelViewSet gives you full CRUD at /api/games/ automatically:
-# GET /api/games/       — list all games
-# POST /api/games/      — create a game
+GUEST_PREFIX = 'guest-'
+GUEST_LIFETIME = timedelta(days=1)
+
+# Only a guest: registered accounts always have an email and a password
+def is_guest(user):
+    return user.username.startswith(GUEST_PREFIX) and not user.email and not user.has_usable_password()
+
+# Reports made without logging in aren't saved: delete them, and their guests, after a day.
+# A guest who has played a live game stays, because the opponent's copy of the game needs them.
+def delete_old_guests():
+    old = User.objects.filter(username__startswith=GUEST_PREFIX, email='',
+                              date_joined__lt=timezone.now() - GUEST_LIFETIME)
+    for user in old:
+        if not is_guest(user):
+            continue
+        if user.white_games.exists() or user.black_games.exists():
+            user.reports.all().delete()
+        else:
+            user.delete()
+
+# POST /api/auth/guest/ -> {"key": token, "username": "guest-1a2b3c4d5e"}
+# Making a report doesn't need a login, only saving it does: a visitor gets a temporary account
+# with no email or password, so their reports and games stay private to them. Ignores any old session cookie or token sent along.
+@api_view(['POST'])
+@authentication_classes([])
+@permission_classes([AllowAny])
+def create_guest(request):
+    delete_old_guests()
+    user = User.objects.create_user(username=GUEST_PREFIX + uuid.uuid4().hex[:10])
+    return Response({'key': Token.objects.create(user=user).key, 'username': user.username},
+                    status=status.HTTP_201_CREATED)
+
+# POST /api/auth/claim-guest/ {"guest_token": ...}
+# After logging in: save what was made as a guest to the account, and delete the guest.
+@api_view(['POST'])
+@permission_classes([IsAuthenticated])
+def claim_guest(request):
+    token = Token.objects.select_related('user').filter(key=str(request.data.get('guest_token', ''))).first()
+    guest = token.user if token else None
+    if not guest or guest == request.user or not is_guest(guest):
+        return Response({'detail': 'Guest not found.'}, status=status.HTTP_404_NOT_FOUND)
+    with transaction.atomic():
+        moved = Report.objects.filter(user=guest).update(user=request.user)
+        LiveGame.objects.filter(white_player=guest).update(white_player=request.user)
+        LiveGame.objects.filter(black_player=guest).update(black_player=request.user)
+        guest.delete()
+    return Response({'reports_moved': moved})
+
+# The games in this user's own reports (or in one of them). Games are private to the account.
+def games_for(user, report_id=None):
+    links = ReportGame.objects.filter(report__user=user)
+    if report_id:
+        links = links.filter(report_id=report_id)
+    # A subquery, not a join, so a game in two of the user's reports comes back once
+    return Game.objects.filter(id__in=links.values('game_id'))
+
+# GET /api/games/       — list your games (?report=1 for one report's)
 # GET /api/games/1/     — get one game
-# PUT /api/games/1/     — update a game
-# DELETE /api/games/1/  — delete a game
 class GameViewSet(viewsets.ReadOnlyModelViewSet):
     queryset = Game.objects.all()
+    permission_classes = [IsAuthenticated]
 
     def get_serializer_class(self):
         """Use GameCardSerializer when filtering by report (card display),
@@ -38,10 +95,7 @@ class GameViewSet(viewsets.ReadOnlyModelViewSet):
         return GameSerializer
 
     def get_queryset(self):
-        report_id = self.request.query_params.get('report')
-        if report_id:
-            return Game.objects.filter(reports__id=report_id)
-        return Game.objects.all()
+        return games_for(self.request.user, self.request.query_params.get('report'))
 
 def _get_outcome(game, player_name):
     if game.white_player == player_name:
@@ -246,13 +300,13 @@ def verify_email(request):
     return Response({'detail': 'Email verified successfully.'}, status=status.HTTP_200_OK)
 
 @api_view(['GET'])
-@permission_classes([AllowAny])
+@permission_classes([IsAuthenticated])
 def analyze_game(request, game_id):
     """Analyze all moves in a game at the requested depth.
     Depths <= 15 run synchronously (fast, frontend waits for results).
     Depth > 15 runs in a background thread (slow, frontend polls for results)."""
     try:
-        game = Game.objects.get(id=game_id)
+        game = games_for(request.user).get(id=game_id)
     except Game.DoesNotExist:
         return Response({'detail': 'Game not found.'}, status=status.HTTP_404_NOT_FOUND)
 
@@ -332,6 +386,8 @@ def resend_verification_for_username(request):
             user = User.objects.get(email=email)
     except User.DoesNotExist:
         # Don't reveal whether the user exists
+        return Response({'detail': 'ok', 'masked_email': ''})
+    if not user.email:   # a guest
         return Response({'detail': 'ok', 'masked_email': ''})
 
     email_obj = EmailAddress.objects.filter(

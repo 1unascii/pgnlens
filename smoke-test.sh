@@ -22,9 +22,10 @@ check() {
 curl -sf "$URL/" > /dev/null
 check $? "Homepage loads"
 
-# API responds
-curl -sf "$URL/api/games/" > /dev/null
-check $? "Games API responds"
+# API responds, and refuses games to anyone not logged in (401)
+STATUS=$(curl -s -o /dev/null -w "%{http_code}" "$URL/api/games/")
+[ "$STATUS" = "401" ]
+check $? "Games API responds and needs a login (got $STATUS)"
 
 # Registration endpoint exists (405 = Method Not Allowed for GET, which is correct)
 STATUS=$(curl -sf -o /dev/null -w "%{http_code}" "$URL/api/auth/registration/")

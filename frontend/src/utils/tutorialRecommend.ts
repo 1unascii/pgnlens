@@ -1,4 +1,5 @@
 import { Chess } from 'chess.js'
+import { getToken } from './session'
 import { loadProgress, statusOf, lineKey, isLearnerMove } from './tutorialProgress'
 import type { TutorialCourse, TutorialLine, Side, LineStatus } from './tutorialProgress'
 
@@ -285,11 +286,11 @@ export interface ReportGames {
     games: Record<number, PlayerGame[]>   // by report id
 }
 
-// null when not logged in. Cached for the session; pass refresh to fetch again.
+// null when this browser has no account or guest yet. Cached for the session; pass refresh to fetch again.
 let cachedGames: Promise<ReportGames | null> | null = null
 
 export function loadReportGames(refresh = false): Promise<ReportGames | null> {
-    const token = localStorage.getItem('authToken')
+    const token = getToken()
     if (!token) return Promise.resolve(null)
     if (cachedGames && !refresh) return cachedGames
     const headers = { Authorization: `Token ${token}` }

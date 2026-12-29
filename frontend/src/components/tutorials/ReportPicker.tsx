@@ -1,21 +1,14 @@
 import { Link } from 'react-router-dom'
 import type { ReportGames } from '../../utils/tutorialRecommend'
 
-// "Based on: [All reports ▾]", or a prompt to log in / make a report
+// "Based on: [All reports ▾]", or a prompt to make a report
 function ReportPicker({ data, reportId, pick }: {
     data: ReportGames | null | undefined
     reportId: number | 'all'
     pick: (id: number | 'all') => void
 }) {
     if (data === undefined) return <p className="text-sm text-gray-500">Looking at your reports…</p>
-    if (data === null) {
-        return (
-            <p className="text-sm text-gray-500">
-                <Link to="/login" className="underline">Log in</Link> and make a report to get tutorials picked from your own games.
-            </p>
-        )
-    }
-    if (data.reports.length === 0) {
+    if (data === null || data.reports.length === 0) {
         return (
             <p className="text-sm text-gray-500">
                 <Link to="/reports/create" className="underline">Make a report</Link> from your games to get tutorials picked for you.

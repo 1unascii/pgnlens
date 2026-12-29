@@ -2,7 +2,9 @@ import { useState, useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import type { Report } from '../types.ts'
 import { FaTrash, FaFolderOpen } from 'react-icons/fa'
+import SaveReportsPrompt from '../components/shared/SaveReportsPrompt'
 import authHeaders from '../utils/authHeaders.ts'
+import { dropToken, getToken, isGuest } from '../utils/session.ts'
 
 /* ========================================================
 This page is the main page for the report index. It displays
@@ -23,14 +25,14 @@ function ReportIndex() {
   const [reports, setReports] = useState<Report[]>([])
 
   useEffect(() => {
-    if (!localStorage.getItem('authToken')) return
+    if (!getToken()) return
     fetch('/api/reports/', {
         headers: authHeaders(),
     })
       .then(response => {                                                                  
         if (response.status === 401) {
-            localStorage.removeItem('authToken')
-            window.location.href = '/login'
+            // An expired login goes to the login page; a guest just starts over
+            if (dropToken()) window.location.href = '/login'
             return
         }
         return response.json()
@@ -52,7 +54,7 @@ function ReportIndex() {
 
   return (
     <div className="max-w-md mx-auto p-4">
-      <h1 className="text-2xl font-bold mb-6">Saved Reports</h1>
+      <h1 className="text-2xl font-bold mb-6">{isGuest() ? 'Your Reports' : 'Saved Reports'}</h1>
       {reports.length === 0 && (
         <p className="text-sm text-gray-500 text-center mb-4">No saved reports. Upload a PGN file to get started.</p>
       )}
@@ -62,6 +64,7 @@ function ReportIndex() {
       >
         Upload PGN File
       </Link>
+      {reports.length > 0 && <SaveReportsPrompt>These reports last for this session only.</SaveReportsPrompt>}
 
       <div className="space-y-4">
         {reports.map(report => (

@@ -1,5 +1,7 @@
+import { getToken } from './session'
+
 function authHeaders() {
-    const token = localStorage.getItem('authToken')
+    const token = getToken()
     if (!token) {
         window.location.href = '/login'
         throw new Error('Not authenticated')
